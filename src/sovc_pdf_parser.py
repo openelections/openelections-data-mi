@@ -152,6 +152,14 @@ PLAUSIBLE_LABEL = re.compile(r'(Precinct|Township|City|Village|County|Ward|Commi
 # Label wrap fragment when the first line ends with 'Ward' (Kent's
 # 'East Grand Rapids City, Ward' + '1, Precinct 1').
 WARD_FRAG = re.compile(r'^\d+, Precinct \d+$')
+
+
+def label_strip_code(label):
+    """Allegan 2026's contest-table labels trail a fused AVCB code
+    ('Laketown Township, Precinct 1HOL') — the code names the shared
+    counting board, not the precinct, and it repeats across distinct
+    precincts.  The plain label is the repo convention."""
+    return re.sub(r'(?<=\d)[A-Z]{2,4}$', '', label)
 # Local offices printed as "<Office> ... for <Jurisdiction>" with the
 # jurisdiction's Township suffix omitted (Cass-style); flipped to
 # jurisdiction-first. "Nauganee" is the source's misspelling of Negaunee.
@@ -962,6 +970,12 @@ class Contest:
                         or label in ('County', 'Michigan')
                         or re.match(r'^\w+ County$', label)):
                     continue  # header remnants / summary labels
+                if (_ACTIVE['g2up']
+                        and re.fullmatch(r'\([A-Za-z ]+ County\)', label)
+                        and merged and merged[-1][0].endswith(')')):
+                    # Alpena 2026's dup-label copies reprint the cross-county
+                    # suffix on its own cell-less line; it is not a new block
+                    continue
                 if label in ('City', 'Township', 'Village'):
                     # Gladwin 2024's ballot-style section headers: label-only
                     # lines that must stand alone so _add_precinct_page sees
@@ -1126,17 +1140,55 @@ class Contest:
                     flush()
                     continue
                 if not cells:
+                    if _ACTIVE['g2up'] and \
+                            re.fullmatch(r'\d+ \([A-Za-z ]+ County\)', label) \
+                            and pending[0].rstrip(', ').endswith('Precinct') \
+                            and not pending[0].rstrip().endswith(')'):
+                        # Alpena 2026 (college contest): 'Presque Isle
+                        # Township, Precinct' + '1 (Presque Isle County)'
+                        # whose number line also carries the TC/RV cells.
+                        pending[0] += ' ' + label
+                        for i, v in aux_cells.items():
+                            pending[2][i] = pending[2].get(i) or v
+                        flush()
+                        continue
                     # Alpena 2026: 'Presque Isle Township, Precinct' +
                     # '(Presque Isle County)' where the wrap digit prints as
                     # a single 1-2 digit aux value on the truncated right
                     # copies; rebuild it into the label.
                     if _ACTIVE['g2up'] and \
                             pending[0].rstrip(', ').endswith('Precinct') and \
-                            re.fullmatch(r'\([A-Za-z ]+ County\)', label) and \
-                            len(aux_cells) == 1 and \
-                            0 < max(aux_cells.values(), default=0) <= 99:
-                        digit = next(iter(aux_cells.values()))
-                        pending[0] += f' {digit} {label}'
+                            re.fullmatch(r'\([A-Za-z ]+ County\)', label):
+                        if len(aux_cells) == 1 and \
+                                0 < max(aux_cells.values(), default=0) <= 99:
+                            digit = next(iter(aux_cells.values()))
+                            pending[0] += f' {digit} {label}'
+                            pending[2] = {}
+                            flush()
+                        else:
+                            # the suffix line carries TC/RV (Krakow/Presque
+                            # Isle Township): weld it but keep the block open
+                            # for the '1 (X County)' number line.
+                            pending[0] += ' ' + label
+                            for i, v in aux_cells.items():
+                                pending[2][i] = pending[2].get(i) or v
+                        continue
+                    if _ACTIVE['g2up'] and re.fullmatch(
+                            r'\d+ \([A-Za-z ]+ County\)', label) and \
+                            re.search(r'\([A-Za-z ]+ County\)$',
+                                      pending[0].rstrip()):
+                        # 'Presque Isle Township, Precinct (Presque Isle
+                        # County)' + '1 (Presque Isle County)': the number
+                        # completes the suffix the last line appended — and
+                        # in the college-contest shape that line also
+                        # carries the TC/RV aux cells.
+                        m = re.match(r'(\d+) \(([A-Za-z ]+) County\)$', label)
+                        base = pending[0].rstrip()
+                        idx = base.rfind(' (')
+                        pending[0] = (f'{base[:idx]} {m.group(1)} '
+                                      f'({m.group(2)} County)')
+                        for i, v in aux_cells.items():
+                            pending[2][i] = pending[2].get(i) or v
                         flush()
                         continue
                     if (_ACTIVE['g2up'] and cells and not pending[1]
@@ -1223,6 +1275,35 @@ class Contest:
                     else:
                         if merged[-1][2].get(i) in (None, 0):
                             merged[-1][2][i] = v
+                continue
+            if _ACTIVE['g2up'] and merged and not cells and \
+                    re.fullmatch(r'\([A-Za-z ]+ County\)', label) and \
+                    merged[-1][1] and not merged[-1][0].endswith(')') and \
+                    re.search(r'\d$', merged[-1][0]):
+                # Alpena 2026's ESD proposal: a cross-county precinct's
+                # '(Krakow Township, Precinct 1)' row carries its cells
+                # while the '(Presque Isle County)' suffix line that follows
+                # carries the TC/RV aux cells — weld both onto the row
+                # (Wexford's non-gated variant above drops the aux).
+                merged[-1][0] += ' ' + label
+                for i, v in aux_cells.items():
+                    if merged[-1][2].get(i) in (None, 0):
+                        merged[-1][2][i] = v
+                continue
+            if _ACTIVE['g2up'] and merged and not cells and \
+                    re.fullmatch(r'\d+ \([A-Za-z ]+ County\)', label) and \
+                    re.search(r' \([A-Za-z ]+ County\)$', merged[-1][0]) and \
+                    not merged[-1][0].endswith('Precinct'):
+                # ... and its wrapped '1 (Presque Isle County)' number line
+                # completes the suffix the previous line already appended.
+                m = re.match(r'(\d+) \(([A-Za-z ]+) County\)$', label)
+                base = merged[-1][0].rstrip()
+                idx = base.rfind(' (')
+                merged[-1][0] = \
+                    f'{base[:idx]} {m.group(1)} ({m.group(2)} County)'
+                for i, v in aux_cells.items():
+                    if merged[-1][2].get(i) in (None, 0):
+                        merged[-1][2][i] = v
                 continue
             if wrap.match(label) or (merged
                                      and merged[-1][0].endswith('Ward')
@@ -1409,12 +1490,6 @@ class Contest:
                     label = self.precinct_seq[self._seq_i]
                 self._seq_i += 1
             votes = self.votes.setdefault(label, {})
-            if self.general2up and missing and \
-                    self.aux.get(label, {}).get('Times Cast') is not None:
-                # '****' privacy-masked row (Calhoun 2026): the RV/TC print
-                # but every candidate cell is masked; the county totals
-                # include its unknowable votes — budget them for the check.
-                self.masked_tc[label] = self.aux[label]['Times Cast']
             # track the contest's precinct sequence: labeled data rows
             # append (in order); county/summary rows reset nothing.
             if self.general2up and cells \
@@ -1435,6 +1510,12 @@ class Contest:
                     self.aux.setdefault(label, {}).setdefault(
                         aux_names[i], v)
             missing = [names[i] for i in range(len(names)) if i not in cells]
+            if self.general2up and missing and \
+                    self.aux.get(label, {}).get('Times Cast') is not None:
+                # '****' privacy-masked row (Calhoun 2026): the RV/TC print
+                # but every candidate cell is masked; the county totals
+                # include its unknowable votes — budget them for the check.
+                self.masked_tc[label] = self.aux[label]['Times Cast']
             if missing and self.general2up:
                 # A label-only row of the same precinct can precede its
                 # cells row (Alpena 2026); the finish pass prunes problems
@@ -1498,14 +1579,31 @@ class Contest:
                     # Wrapped labels print on two lines; the continuation is
                     # a "Precinct N"/bare "N" fragment following an
                     # incomplete label (Gogebic's suffixes: "1A", "2B").
-                    if (re.match(r'^(Precinct )?\d+[A-Z]?$', label) and precinct
+                    # Allegan 2026's fragments carry fused AVCB codes
+                    # ('1SAU' — 'Leighton Township, Precinct 1' shares the
+                    # Wayland counting board): up to 4 letters weld.
+                    frag = (r'^(Precinct )?\d+[A-Z]{0,4}$' if _ACTIVE['g2up']
+                            else r'^(Precinct )?\d+[A-Z]?$')
+                    if (re.match(frag, label) and precinct
                             and precinct.endswith((',', 'Precinct', 'Township'))):
+                        precinct = label_strip_code(f'{precinct} {label}')
+                    elif (_ACTIVE['g2up'] and precinct
+                            and precinct.endswith(',')
+                            and re.match(r'^Precinct \d+ \([A-Za-z .]+\)$', label)):
+                        # 'City of Holland, Ward 4,' + 'Precinct 7 (Ottawa)'
                         precinct = f'{precinct} {label}'
+                    elif (_ACTIVE['g2up'] and precinct
+                            and not self.method_votes.get(precinct)
+                            and precinct.rstrip().endswith(' of')):
+                        # 'City of the Village of' + 'Douglas, Precinct 1SAU'
+                        precinct = label_strip_code(f'{precinct} {label}')
                     elif (precinct and precinct.endswith('Ward')
                             and WARD_FRAG.match(label)):
                         precinct = f'{precinct} {label}'
                     elif PLAUSIBLE_LABEL.search(label):
                         precinct = label
+                        if _ACTIVE['g2up']:
+                            precinct = label_strip_code(precinct)
                         self.after_county = False
                     # else: rotated-header remnant (e.g. 'r ( T'); ignore
                 continue
@@ -1517,6 +1615,8 @@ class Contest:
                 # (Ingham's wrap fragments); the precinct's method rows
                 # follow.
                 precinct = label
+                if _ACTIVE['g2up']:
+                    precinct = label_strip_code(precinct)
                 self.after_county = False
                 continue
             if label in METHOD_LABELS:
@@ -1888,7 +1988,8 @@ def page_title(page):
     parts = []
 
     def collect(texts):
-        for text in texts:
+        texts = list(texts)
+        for pos, text in enumerate(texts):
             if PARTY_TOKEN.fullmatch(text):
                 return False  # truncated title ended; the party line follows
             if _ACTIVE['g2up'] and sum(
@@ -1907,6 +2008,14 @@ def page_title(page):
                 return False
             parts.append(text)
             if text.endswith(')'):
+                # Allegan 2026 wraps a ballot-language paren group before a
+                # standalone '(Vote for 1)' line: keep joining when the
+                # next zone line is that vote-for tail.
+                nxt = texts[pos + 1] if pos + 1 < len(texts) else None
+                if _ACTIVE['g2up'] and 'Vote' not in text and nxt is not None:
+                    tail = nxt.split('****', 1)[0].strip()
+                    if tail and re.fullmatch(r'\(Vote for \d+\)', tail):
+                        continue
                 return False
         return True  # title still open
 
@@ -1931,6 +2040,18 @@ def page_title(page):
     if parts and not rotated_blocks(page) and not parts[-1].endswith(')'):
         return None
     title = ' '.join(parts)
+    if _ACTIVE['g2up'] and title:
+        # Allegan 2026's wrapped labels' second lines end in ')' — the
+        # '(Ottawa)' AVCB-code suffix — and pass the join-until-')' check,
+        # spawning a pseudo-contest off every precinct-label line.  A
+        # zone-collected line that is a precinct label never carries '(Vote
+        # for N)' and its paren suffix is a jurisdiction name, not ballot
+        # language, so both shapes are rejected.
+        if 'Vote' not in title and (
+                'Precinct' in title
+                or re.search(r'\([A-Z][a-z]+(?: County)?(?: [A-Z][a-z]+)?\)$',
+                             title)):
+            return None
     # Calhoun 2026 prefixes 'General Election Calhoun County, Michigan
     # November 03, 2026 SOVC for: All Contests, All Districts, All
     # Counting Groups ' — everything before ' OFFICIAL ' is banner.

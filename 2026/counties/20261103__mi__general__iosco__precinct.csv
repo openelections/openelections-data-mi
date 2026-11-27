@@ -1,0 +1,1845 @@
+county,precinct,office,district,party,candidate,election_day,av_counting_boards,early_voting,votes
+Iosco,"Alabaster Township, Precinct 1",Ballots Cast,,,,,,,320
+Iosco,"Alabaster Township, Precinct 1",Straight Party,,DEM,Democratic Party,45,0,8,53
+Iosco,"Alabaster Township, Precinct 1",Straight Party,,REP,Republican Party,130,0,17,147
+Iosco,"Alabaster Township, Precinct 1",Straight Party,,LIB,Libertarian Party,2,0,1,3
+Iosco,"Alabaster Township, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Straight Party,,WCP,Working Class Party,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,95,0,11,106
+Iosco,"Alabaster Township, Precinct 1",Governor,,REP,John James/Jay DeBoyer,178,0,30,208
+Iosco,"Alabaster Township, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,3,0,0,3
+Iosco,"Alabaster Township, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",Governor,,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,84,0,12,96
+Iosco,"Alabaster Township, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,181,0,27,208
+Iosco,"Alabaster Township, Precinct 1",Secretary of State,,LIB,Christine Sloan,5,0,1,6
+Iosco,"Alabaster Township, Precinct 1",Secretary of State,,UST,Scott E. Aughney,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",Secretary of State,,GRN,Eric Borregard,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Secretary of State,,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Attorney General,,DEM,Eli Savit,80,0,10,90
+Iosco,"Alabaster Township, Precinct 1",Attorney General,,REP,Doug Lloyd,181,0,29,210
+Iosco,"Alabaster Township, Precinct 1",Attorney General,,LIB,Jason Dye,6,0,1,7
+Iosco,"Alabaster Township, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",Attorney General,,GRN,Jeff Polonowski,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",Attorney General,,NLP,Doug Dern,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Attorney General,,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,88,0,9,97
+Iosco,"Alabaster Township, Precinct 1",U.S. Senate,,REP,Mike Rogers,179,0,30,209
+Iosco,"Alabaster Township, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,5,0,0,5
+Iosco,"Alabaster Township, Precinct 1",U.S. Senate,,UST,Tim Long,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",U.S. Senate,,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",U.S. House,1,DEM,Callie Barr,89,0,10,99
+Iosco,"Alabaster Township, Precinct 1",U.S. House,1,REP,Jack Bergman,178,0,28,206
+Iosco,"Alabaster Township, Precinct 1",U.S. House,1,LIB,Arnett Satterla,2,0,1,3
+Iosco,"Alabaster Township, Precinct 1",U.S. House,1,UST,Doc Kovaly,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",U.S. House,1,WCP,Liz Hakola,3,0,0,3
+Iosco,"Alabaster Township, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,0,0,1,1
+Iosco,"Alabaster Township, Precinct 1",U.S. House,1,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,82,0,11,93
+Iosco,"Alabaster Township, Precinct 1",State Senate,36,REP,Michele Hoitenga,185,0,29,214
+Iosco,"Alabaster Township, Precinct 1",State Senate,36,,Write-In,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",State House,99,DEM,David Forgione,78,0,10,88
+Iosco,"Alabaster Township, Precinct 1",State House,99,REP,Mike Hoadley,189,0,30,219
+Iosco,"Alabaster Township, Precinct 1",State House,99,LIB,Steven Jacob Lull,3,0,0,3
+Iosco,"Alabaster Township, Precinct 1",State House,99,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",State Board of Education,,DEM,Judith Pritchett,81,0,11,92
+Iosco,"Alabaster Township, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,79,0,11,90
+Iosco,"Alabaster Township, Precinct 1",State Board of Education,,REP,Terence Collins,174,0,25,199
+Iosco,"Alabaster Township, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,171,0,28,199
+Iosco,"Alabaster Township, Precinct 1",State Board of Education,,LIB,Charles Essner,5,0,1,6
+Iosco,"Alabaster Township, Precinct 1",State Board of Education,,UST,William Mohr II,1,0,1,2
+Iosco,"Alabaster Township, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,1,0,2,3
+Iosco,"Alabaster Township, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,2,0,0,2
+Iosco,"Alabaster Township, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,5,0,1,6
+Iosco,"Alabaster Township, Precinct 1",State Board of Education,,NLP,Kelli Monroe,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",State Board of Education,,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,87,0,10,97
+Iosco,"Alabaster Township, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,68,0,9,77
+Iosco,"Alabaster Township, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,171,0,25,196
+Iosco,"Alabaster Township, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,173,0,26,199
+Iosco,"Alabaster Township, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,7,0,1,8
+Iosco,"Alabaster Township, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,3,0,2,5
+Iosco,"Alabaster Township, Precinct 1",Regent of the University of Michigan,,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,85,0,10,95
+Iosco,"Alabaster Township, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,72,0,10,82
+Iosco,"Alabaster Township, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,175,0,26,201
+Iosco,"Alabaster Township, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,175,0,25,200
+Iosco,"Alabaster Township, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,4,0,0,4
+Iosco,"Alabaster Township, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,2,0,1,3
+Iosco,"Alabaster Township, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,1,0,1,2
+Iosco,"Alabaster Township, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,1,0,1,2
+Iosco,"Alabaster Township, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,2,0,0,2
+Iosco,"Alabaster Township, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",Trustee of Michigan State University,,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,71,0,9,80
+Iosco,"Alabaster Township, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,76,0,10,86
+Iosco,"Alabaster Township, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,171,0,24,195
+Iosco,"Alabaster Township, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,176,0,26,202
+Iosco,"Alabaster Township, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,6,0,0,6
+Iosco,"Alabaster Township, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,3,0,1,4
+Iosco,"Alabaster Township, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,2,0,2,4
+Iosco,"Alabaster Township, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,5,0,0,5
+Iosco,"Alabaster Township, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",Governor of Wayne State University,,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,137,0,16,153
+Iosco,"Alabaster Township, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,107,0,15,122
+Iosco,"Alabaster Township, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,12,0,4,16
+Iosco,"Alabaster Township, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,45,0,12,57
+Iosco,"Alabaster Township, Precinct 1",Justice of Supreme Court,,,Michael Warren,43,0,10,53
+Iosco,"Alabaster Township, Precinct 1",Justice of Supreme Court,,,Jody White,15,0,3,18
+Iosco,"Alabaster Township, Precinct 1",Justice of Supreme Court,,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,152,0,23,175
+Iosco,"Alabaster Township, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,113,0,14,127
+Iosco,"Alabaster Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,110,0,15,125
+Iosco,"Alabaster Township, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,1,0,0,1
+Iosco,"Alabaster Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Andrea Balliet,58,0,9,67
+Iosco,"Alabaster Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,George Botos,113,0,17,130
+Iosco,"Alabaster Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Ami Edmonds,69,0,14,83
+Iosco,"Alabaster Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Anissa Emery,44,0,2,46
+Iosco,"Alabaster Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Fred M. Frye,117,0,19,136
+Iosco,"Alabaster Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Amy L. Jenkins,78,0,5,83
+Iosco,"Alabaster Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Write-In,0,0,0,0
+Iosco,"Alabaster Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Anthony Lesko,147,0,21,168
+Iosco,"Alabaster Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,2,0,0,2
+Iosco,"Alabaster Township, Precinct 1",State Proposal 2026-1,,,Yes,68,0,9,77
+Iosco,"Alabaster Township, Precinct 1",State Proposal 2026-1,,,No,181,0,26,207
+Iosco,"Alabaster Township, Precinct 1",State Proposal 2026-2,,,Yes,206,0,28,234
+Iosco,"Alabaster Township, Precinct 1",State Proposal 2026-2,,,No,45,0,8,53
+Iosco,"Alabaster Township, Precinct 1",Alabaster Township New Millage for Public Safety,,,Yes,165,0,29,194
+Iosco,"Alabaster Township, Precinct 1",Alabaster Township New Millage for Public Safety,,,No,95,0,9,104
+Iosco,"AuSable Township, Precinct 1",Ballots Cast,,,,,,,998
+Iosco,"AuSable Township, Precinct 1",Straight Party,,DEM,Democratic Party,263,0,5,268
+Iosco,"AuSable Township, Precinct 1",Straight Party,,REP,Republican Party,360,0,28,388
+Iosco,"AuSable Township, Precinct 1",Straight Party,,LIB,Libertarian Party,8,0,0,8
+Iosco,"AuSable Township, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,1,0,0,1
+Iosco,"AuSable Township, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"AuSable Township, Precinct 1",Straight Party,,WCP,Working Class Party,0,0,0,0
+Iosco,"AuSable Township, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"AuSable Township, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,417,0,11,428
+Iosco,"AuSable Township, Precinct 1",Governor,,REP,John James/Jay DeBoyer,485,0,37,522
+Iosco,"AuSable Township, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,29,0,0,29
+Iosco,"AuSable Township, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,8,0,0,8
+Iosco,"AuSable Township, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",Governor,,,Write-In,1,0,0,1
+Iosco,"AuSable Township, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,403,0,10,413
+Iosco,"AuSable Township, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,489,0,37,526
+Iosco,"AuSable Township, Precinct 1",Secretary of State,,LIB,Christine Sloan,36,0,0,36
+Iosco,"AuSable Township, Precinct 1",Secretary of State,,UST,Scott E. Aughney,5,0,0,5
+Iosco,"AuSable Township, Precinct 1",Secretary of State,,GRN,Eric Borregard,2,0,1,3
+Iosco,"AuSable Township, Precinct 1",Secretary of State,,,Write-In,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",Attorney General,,DEM,Eli Savit,397,0,9,406
+Iosco,"AuSable Township, Precinct 1",Attorney General,,REP,Doug Lloyd,485,0,38,523
+Iosco,"AuSable Township, Precinct 1",Attorney General,,LIB,Jason Dye,25,0,0,25
+Iosco,"AuSable Township, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,12,0,0,12
+Iosco,"AuSable Township, Precinct 1",Attorney General,,GRN,Jeff Polonowski,5,0,1,6
+Iosco,"AuSable Township, Precinct 1",Attorney General,,NLP,Doug Dern,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",Attorney General,,,Write-In,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,394,0,11,405
+Iosco,"AuSable Township, Precinct 1",U.S. Senate,,REP,Mike Rogers,506,0,37,543
+Iosco,"AuSable Township, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,25,0,0,25
+Iosco,"AuSable Township, Precinct 1",U.S. Senate,,UST,Tim Long,7,0,0,7
+Iosco,"AuSable Township, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,4,0,0,4
+Iosco,"AuSable Township, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,5,0,0,5
+Iosco,"AuSable Township, Precinct 1",U.S. Senate,,,Write-In,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",U.S. House,1,DEM,Callie Barr,406,0,10,416
+Iosco,"AuSable Township, Precinct 1",U.S. House,1,REP,Jack Bergman,497,0,38,535
+Iosco,"AuSable Township, Precinct 1",U.S. House,1,LIB,Arnett Satterla,20,0,0,20
+Iosco,"AuSable Township, Precinct 1",U.S. House,1,UST,Doc Kovaly,6,0,0,6
+Iosco,"AuSable Township, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",U.S. House,1,WCP,Liz Hakola,4,0,0,4
+Iosco,"AuSable Township, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",U.S. House,1,,Write-In,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,406,0,11,417
+Iosco,"AuSable Township, Precinct 1",State Senate,36,REP,Michele Hoitenga,510,0,37,547
+Iosco,"AuSable Township, Precinct 1",State Senate,36,,Write-In,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",State House,99,DEM,David Forgione,380,0,9,389
+Iosco,"AuSable Township, Precinct 1",State House,99,REP,Mike Hoadley,524,0,37,561
+Iosco,"AuSable Township, Precinct 1",State House,99,LIB,Steven Jacob Lull,22,0,1,23
+Iosco,"AuSable Township, Precinct 1",State House,99,,Write-In,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",State Board of Education,,DEM,Judith Pritchett,391,0,9,400
+Iosco,"AuSable Township, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,380,0,10,390
+Iosco,"AuSable Township, Precinct 1",State Board of Education,,REP,Terence Collins,475,0,37,512
+Iosco,"AuSable Township, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,465,0,35,500
+Iosco,"AuSable Township, Precinct 1",State Board of Education,,LIB,Charles Essner,25,0,1,26
+Iosco,"AuSable Township, Precinct 1",State Board of Education,,UST,William Mohr II,11,0,1,12
+Iosco,"AuSable Township, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,13,0,0,13
+Iosco,"AuSable Township, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,3,0,0,3
+Iosco,"AuSable Township, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,16,0,1,17
+Iosco,"AuSable Township, Precinct 1",State Board of Education,,NLP,Kelli Monroe,3,0,0,3
+Iosco,"AuSable Township, Precinct 1",State Board of Education,,,Write-In,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,386,0,8,394
+Iosco,"AuSable Township, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,355,0,7,362
+Iosco,"AuSable Township, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,473,0,34,507
+Iosco,"AuSable Township, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,466,0,34,500
+Iosco,"AuSable Township, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,41,0,0,41
+Iosco,"AuSable Township, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,23,0,1,24
+Iosco,"AuSable Township, Precinct 1",Regent of the University of Michigan,,,Write-In,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,386,0,8,394
+Iosco,"AuSable Township, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,368,0,8,376
+Iosco,"AuSable Township, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,459,0,34,493
+Iosco,"AuSable Township, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,457,0,35,492
+Iosco,"AuSable Township, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,25,0,1,26
+Iosco,"AuSable Township, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,19,0,0,19
+Iosco,"AuSable Township, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,15,0,0,15
+Iosco,"AuSable Township, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,12,0,0,12
+Iosco,"AuSable Township, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,11,0,0,11
+Iosco,"AuSable Township, Precinct 1",Trustee of Michigan State University,,,Write-In,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,350,0,8,358
+Iosco,"AuSable Township, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,371,0,7,378
+Iosco,"AuSable Township, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,445,0,36,481
+Iosco,"AuSable Township, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,466,0,33,499
+Iosco,"AuSable Township, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,24,0,1,25
+Iosco,"AuSable Township, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,19,0,0,19
+Iosco,"AuSable Township, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,20,0,0,20
+Iosco,"AuSable Township, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,6,0,0,6
+Iosco,"AuSable Township, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,22,0,0,22
+Iosco,"AuSable Township, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,7,0,1,8
+Iosco,"AuSable Township, Precinct 1",Governor of Wayne State University,,,Write-In,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,403,0,9,412
+Iosco,"AuSable Township, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,390,0,15,405
+Iosco,"AuSable Township, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,98,0,5,103
+Iosco,"AuSable Township, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,204,0,17,221
+Iosco,"AuSable Township, Precinct 1",Justice of Supreme Court,,,Michael Warren,199,0,15,214
+Iosco,"AuSable Township, Precinct 1",Justice of Supreme Court,,,Jody White,56,0,3,59
+Iosco,"AuSable Township, Precinct 1",Justice of Supreme Court,,,Write-In,2,0,0,2
+Iosco,"AuSable Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,517,0,25,542
+Iosco,"AuSable Township, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,433,0,19,452
+Iosco,"AuSable Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,430,0,17,447
+Iosco,"AuSable Township, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,4,0,0,4
+Iosco,"AuSable Township, Precinct 1",Oscoda Area Schools Board Member 6 Year Term,,,Donald Ellis III,569,0,23,592
+Iosco,"AuSable Township, Precinct 1",Oscoda Area Schools Board Member 6 Year Term,,,Tim Kellstrom,554,0,25,579
+Iosco,"AuSable Township, Precinct 1",Oscoda Area Schools Board Member 6 Year Term,,,Write-In,8,0,2,10
+Iosco,"AuSable Township, Precinct 1",Oscoda Area Schools Board Member Partial Term Ending 12/31/2030,,,Jane Negro,688,0,32,720
+Iosco,"AuSable Township, Precinct 1",Oscoda Area Schools Board Member Partial Term Ending 12/31/2030,,,Write-In,9,0,1,10
+Iosco,"AuSable Township, Precinct 1",State Proposal 2026-1,,,Yes,249,0,5,254
+Iosco,"AuSable Township, Precinct 1",State Proposal 2026-1,,,No,612,0,39,651
+Iosco,"AuSable Township, Precinct 1",State Proposal 2026-2,,,Yes,724,0,30,754
+Iosco,"AuSable Township, Precinct 1",State Proposal 2026-2,,,No,157,0,15,172
+Iosco,"Baldwin Township, Precinct 1",Ballots Cast,,,,,,,876
+Iosco,"Baldwin Township, Precinct 1",Straight Party,,DEM,Democratic Party,169,0,23,192
+Iosco,"Baldwin Township, Precinct 1",Straight Party,,REP,Republican Party,291,0,38,329
+Iosco,"Baldwin Township, Precinct 1",Straight Party,,LIB,Libertarian Party,2,0,0,2
+Iosco,"Baldwin Township, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,2,0,0,2
+Iosco,"Baldwin Township, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"Baldwin Township, Precinct 1",Straight Party,,WCP,Working Class Party,5,0,0,5
+Iosco,"Baldwin Township, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"Baldwin Township, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,331,0,36,367
+Iosco,"Baldwin Township, Precinct 1",Governor,,REP,John James/Jay DeBoyer,444,0,48,492
+Iosco,"Baldwin Township, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,3,0,0,3
+Iosco,"Baldwin Township, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,4,0,0,4
+Iosco,"Baldwin Township, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,3,0,0,3
+Iosco,"Baldwin Township, Precinct 1",Governor,,,Write-In,0,0,0,0
+Iosco,"Baldwin Township, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,310,0,35,345
+Iosco,"Baldwin Township, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,439,0,46,485
+Iosco,"Baldwin Township, Precinct 1",Secretary of State,,LIB,Christine Sloan,18,0,1,19
+Iosco,"Baldwin Township, Precinct 1",Secretary of State,,UST,Scott E. Aughney,6,0,0,6
+Iosco,"Baldwin Township, Precinct 1",Secretary of State,,GRN,Eric Borregard,2,0,1,3
+Iosco,"Baldwin Township, Precinct 1",Secretary of State,,,Write-In,0,0,0,0
+Iosco,"Baldwin Township, Precinct 1",Attorney General,,DEM,Eli Savit,303,0,35,338
+Iosco,"Baldwin Township, Precinct 1",Attorney General,,REP,Doug Lloyd,447,0,46,493
+Iosco,"Baldwin Township, Precinct 1",Attorney General,,LIB,Jason Dye,9,0,0,9
+Iosco,"Baldwin Township, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,5,0,0,5
+Iosco,"Baldwin Township, Precinct 1",Attorney General,,GRN,Jeff Polonowski,4,0,1,5
+Iosco,"Baldwin Township, Precinct 1",Attorney General,,NLP,Doug Dern,0,0,1,1
+Iosco,"Baldwin Township, Precinct 1",Attorney General,,,Write-In,0,0,0,0
+Iosco,"Baldwin Township, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,316,0,37,353
+Iosco,"Baldwin Township, Precinct 1",U.S. Senate,,REP,Mike Rogers,451,0,47,498
+Iosco,"Baldwin Township, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,12,0,0,12
+Iosco,"Baldwin Township, Precinct 1",U.S. Senate,,UST,Tim Long,3,0,0,3
+Iosco,"Baldwin Township, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,3,0,0,3
+Iosco,"Baldwin Township, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,1,0,0,1
+Iosco,"Baldwin Township, Precinct 1",U.S. Senate,,,Write-In,0,0,0,0
+Iosco,"Baldwin Township, Precinct 1",U.S. House,1,DEM,Callie Barr,320,0,36,356
+Iosco,"Baldwin Township, Precinct 1",U.S. House,1,REP,Jack Bergman,439,0,48,487
+Iosco,"Baldwin Township, Precinct 1",U.S. House,1,LIB,Arnett Satterla,4,0,0,4
+Iosco,"Baldwin Township, Precinct 1",U.S. House,1,UST,Doc Kovaly,3,0,0,3
+Iosco,"Baldwin Township, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,3,0,0,3
+Iosco,"Baldwin Township, Precinct 1",U.S. House,1,WCP,Liz Hakola,11,0,0,11
+Iosco,"Baldwin Township, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,0,0,0,0
+Iosco,"Baldwin Township, Precinct 1",U.S. House,1,,Write-In,1,0,0,1
+Iosco,"Baldwin Township, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,309,0,36,345
+Iosco,"Baldwin Township, Precinct 1",State Senate,36,REP,Michele Hoitenga,461,0,46,507
+Iosco,"Baldwin Township, Precinct 1",State Senate,36,,Write-In,2,0,0,2
+Iosco,"Baldwin Township, Precinct 1",State House,99,DEM,David Forgione,293,0,33,326
+Iosco,"Baldwin Township, Precinct 1",State House,99,REP,Mike Hoadley,466,0,49,515
+Iosco,"Baldwin Township, Precinct 1",State House,99,LIB,Steven Jacob Lull,13,0,0,13
+Iosco,"Baldwin Township, Precinct 1",State House,99,,Write-In,0,0,0,0
+Iosco,"Baldwin Township, Precinct 1",State Board of Education,,DEM,Judith Pritchett,295,0,34,329
+Iosco,"Baldwin Township, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,291,0,34,325
+Iosco,"Baldwin Township, Precinct 1",State Board of Education,,REP,Terence Collins,417,0,44,461
+Iosco,"Baldwin Township, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,407,0,44,451
+Iosco,"Baldwin Township, Precinct 1",State Board of Education,,LIB,Charles Essner,10,0,1,11
+Iosco,"Baldwin Township, Precinct 1",State Board of Education,,UST,William Mohr II,11,0,0,11
+Iosco,"Baldwin Township, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,11,0,0,11
+Iosco,"Baldwin Township, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,1,0,1,2
+Iosco,"Baldwin Township, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,15,0,0,15
+Iosco,"Baldwin Township, Precinct 1",State Board of Education,,NLP,Kelli Monroe,4,0,0,4
+Iosco,"Baldwin Township, Precinct 1",State Board of Education,,,Write-In,1,0,0,1
+Iosco,"Baldwin Township, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,291,0,35,326
+Iosco,"Baldwin Township, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,265,0,34,299
+Iosco,"Baldwin Township, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,411,0,43,454
+Iosco,"Baldwin Township, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,418,0,43,461
+Iosco,"Baldwin Township, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,18,0,2,20
+Iosco,"Baldwin Township, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,22,0,0,22
+Iosco,"Baldwin Township, Precinct 1",Regent of the University of Michigan,,,Write-In,4,0,0,4
+Iosco,"Baldwin Township, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,289,0,35,324
+Iosco,"Baldwin Township, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,273,0,33,306
+Iosco,"Baldwin Township, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,417,0,42,459
+Iosco,"Baldwin Township, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,401,0,42,443
+Iosco,"Baldwin Township, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,9,0,2,11
+Iosco,"Baldwin Township, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,9,0,0,9
+Iosco,"Baldwin Township, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,9,0,0,9
+Iosco,"Baldwin Township, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,8,0,0,8
+Iosco,"Baldwin Township, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,4,0,1,5
+Iosco,"Baldwin Township, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,14,0,1,15
+Iosco,"Baldwin Township, Precinct 1",Trustee of Michigan State University,,,Write-In,4,0,0,4
+Iosco,"Baldwin Township, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,258,0,33,291
+Iosco,"Baldwin Township, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,274,0,33,307
+Iosco,"Baldwin Township, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,400,0,41,441
+Iosco,"Baldwin Township, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,419,0,41,460
+Iosco,"Baldwin Township, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,9,0,3,12
+Iosco,"Baldwin Township, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,9,0,1,10
+Iosco,"Baldwin Township, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,15,0,0,15
+Iosco,"Baldwin Township, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,4,0,1,5
+Iosco,"Baldwin Township, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,17,0,1,18
+Iosco,"Baldwin Township, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,6,0,0,6
+Iosco,"Baldwin Township, Precinct 1",Governor of Wayne State University,,,Write-In,4,0,0,4
+Iosco,"Baldwin Township, Precinct 1",Baldwin Township Trustee,,REP,R. Aaron Wills,529,0,54,583
+Iosco,"Baldwin Township, Precinct 1",Baldwin Township Trustee,,,Write-In,20,0,2,22
+Iosco,"Baldwin Township, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,298,0,32,330
+Iosco,"Baldwin Township, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,243,0,18,261
+Iosco,"Baldwin Township, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,82,0,14,96
+Iosco,"Baldwin Township, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,190,0,20,210
+Iosco,"Baldwin Township, Precinct 1",Justice of Supreme Court,,,Michael Warren,178,0,15,193
+Iosco,"Baldwin Township, Precinct 1",Justice of Supreme Court,,,Jody White,52,0,9,61
+Iosco,"Baldwin Township, Precinct 1",Justice of Supreme Court,,,Write-In,8,0,2,10
+Iosco,"Baldwin Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,419,0,40,459
+Iosco,"Baldwin Township, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,324,0,29,353
+Iosco,"Baldwin Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,335,0,30,365
+Iosco,"Baldwin Township, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,6,0,4,10
+Iosco,"Baldwin Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Andrea Balliet,182,0,15,197
+Iosco,"Baldwin Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,George Botos,344,0,36,380
+Iosco,"Baldwin Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Ami Edmonds,260,0,25,285
+Iosco,"Baldwin Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Anissa Emery,192,0,15,207
+Iosco,"Baldwin Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Fred M. Frye,252,0,25,277
+Iosco,"Baldwin Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Amy L. Jenkins,215,0,19,234
+Iosco,"Baldwin Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Write-In,16,0,0,16
+Iosco,"Baldwin Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Anthony Lesko,459,0,36,495
+Iosco,"Baldwin Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,12,0,1,13
+Iosco,"Baldwin Township, Precinct 1",State Proposal 2026-1,,,Yes,178,0,20,198
+Iosco,"Baldwin Township, Precinct 1",State Proposal 2026-1,,,No,539,0,59,598
+Iosco,"Baldwin Township, Precinct 1",State Proposal 2026-2,,,Yes,596,0,62,658
+Iosco,"Baldwin Township, Precinct 1",State Proposal 2026-2,,,No,130,0,17,147
+Iosco,"Burleigh Township, Precinct 1",Ballots Cast,,,,,,,298
+Iosco,"Burleigh Township, Precinct 1",Straight Party,,DEM,Democratic Party,36,0,4,40
+Iosco,"Burleigh Township, Precinct 1",Straight Party,,REP,Republican Party,132,0,8,140
+Iosco,"Burleigh Township, Precinct 1",Straight Party,,LIB,Libertarian Party,1,0,0,1
+Iosco,"Burleigh Township, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",Straight Party,,WCP,Working Class Party,3,0,0,3
+Iosco,"Burleigh Township, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,84,0,9,93
+Iosco,"Burleigh Township, Precinct 1",Governor,,REP,John James/Jay DeBoyer,181,0,16,197
+Iosco,"Burleigh Township, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,3,0,1,4
+Iosco,"Burleigh Township, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,2,0,0,2
+Iosco,"Burleigh Township, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,2,0,0,2
+Iosco,"Burleigh Township, Precinct 1",Governor,,,Write-In,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,77,0,9,86
+Iosco,"Burleigh Township, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,180,0,16,196
+Iosco,"Burleigh Township, Precinct 1",Secretary of State,,LIB,Christine Sloan,8,0,1,9
+Iosco,"Burleigh Township, Precinct 1",Secretary of State,,UST,Scott E. Aughney,1,0,0,1
+Iosco,"Burleigh Township, Precinct 1",Secretary of State,,GRN,Eric Borregard,2,0,0,2
+Iosco,"Burleigh Township, Precinct 1",Secretary of State,,,Write-In,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",Attorney General,,DEM,Eli Savit,72,0,7,79
+Iosco,"Burleigh Township, Precinct 1",Attorney General,,REP,Doug Lloyd,186,0,16,202
+Iosco,"Burleigh Township, Precinct 1",Attorney General,,LIB,Jason Dye,7,0,2,9
+Iosco,"Burleigh Township, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,1,0,0,1
+Iosco,"Burleigh Township, Precinct 1",Attorney General,,GRN,Jeff Polonowski,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",Attorney General,,NLP,Doug Dern,2,0,0,2
+Iosco,"Burleigh Township, Precinct 1",Attorney General,,,Write-In,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,74,0,7,81
+Iosco,"Burleigh Township, Precinct 1",U.S. Senate,,REP,Mike Rogers,180,0,15,195
+Iosco,"Burleigh Township, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,10,0,3,13
+Iosco,"Burleigh Township, Precinct 1",U.S. Senate,,UST,Tim Long,1,0,0,1
+Iosco,"Burleigh Township, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,1,0,0,1
+Iosco,"Burleigh Township, Precinct 1",U.S. Senate,,,Write-In,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",U.S. House,1,DEM,Callie Barr,87,0,7,94
+Iosco,"Burleigh Township, Precinct 1",U.S. House,1,REP,Jack Bergman,173,0,17,190
+Iosco,"Burleigh Township, Precinct 1",U.S. House,1,LIB,Arnett Satterla,3,0,0,3
+Iosco,"Burleigh Township, Precinct 1",U.S. House,1,UST,Doc Kovaly,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,2,0,0,2
+Iosco,"Burleigh Township, Precinct 1",U.S. House,1,WCP,Liz Hakola,3,0,0,3
+Iosco,"Burleigh Township, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,1,0,0,1
+Iosco,"Burleigh Township, Precinct 1",U.S. House,1,,Write-In,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,76,0,7,83
+Iosco,"Burleigh Township, Precinct 1",State Senate,36,REP,Michele Hoitenga,186,0,17,203
+Iosco,"Burleigh Township, Precinct 1",State Senate,36,,Write-In,1,0,0,1
+Iosco,"Burleigh Township, Precinct 1",State House,99,DEM,David Forgione,64,0,7,71
+Iosco,"Burleigh Township, Precinct 1",State House,99,REP,Mike Hoadley,193,0,17,210
+Iosco,"Burleigh Township, Precinct 1",State House,99,LIB,Steven Jacob Lull,8,0,0,8
+Iosco,"Burleigh Township, Precinct 1",State House,99,,Write-In,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",State Board of Education,,DEM,Judith Pritchett,73,0,7,80
+Iosco,"Burleigh Township, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,70,0,7,77
+Iosco,"Burleigh Township, Precinct 1",State Board of Education,,REP,Terence Collins,164,0,14,178
+Iosco,"Burleigh Township, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,164,0,15,179
+Iosco,"Burleigh Township, Precinct 1",State Board of Education,,LIB,Charles Essner,6,0,0,6
+Iosco,"Burleigh Township, Precinct 1",State Board of Education,,UST,William Mohr II,5,0,0,5
+Iosco,"Burleigh Township, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,4,0,0,4
+Iosco,"Burleigh Township, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,11,0,1,12
+Iosco,"Burleigh Township, Precinct 1",State Board of Education,,NLP,Kelli Monroe,4,0,0,4
+Iosco,"Burleigh Township, Precinct 1",State Board of Education,,,Write-In,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,81,0,7,88
+Iosco,"Burleigh Township, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,59,0,7,66
+Iosco,"Burleigh Township, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,167,0,15,182
+Iosco,"Burleigh Township, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,164,0,14,178
+Iosco,"Burleigh Township, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,10,0,1,11
+Iosco,"Burleigh Township, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,9,0,0,9
+Iosco,"Burleigh Township, Precinct 1",Regent of the University of Michigan,,,Write-In,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,73,0,7,80
+Iosco,"Burleigh Township, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,68,0,7,75
+Iosco,"Burleigh Township, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,170,0,15,185
+Iosco,"Burleigh Township, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,162,0,14,176
+Iosco,"Burleigh Township, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,5,0,0,5
+Iosco,"Burleigh Township, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,7,0,0,7
+Iosco,"Burleigh Township, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,8,0,1,9
+Iosco,"Burleigh Township, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,5,0,0,5
+Iosco,"Burleigh Township, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,4,0,0,4
+Iosco,"Burleigh Township, Precinct 1",Trustee of Michigan State University,,,Write-In,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,64,0,7,71
+Iosco,"Burleigh Township, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,71,0,7,78
+Iosco,"Burleigh Township, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,165,0,15,180
+Iosco,"Burleigh Township, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,174,0,14,188
+Iosco,"Burleigh Township, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,7,0,0,7
+Iosco,"Burleigh Township, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,6,0,1,7
+Iosco,"Burleigh Township, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,6,0,0,6
+Iosco,"Burleigh Township, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,1,0,0,1
+Iosco,"Burleigh Township, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,7,0,0,7
+Iosco,"Burleigh Township, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,2,0,0,2
+Iosco,"Burleigh Township, Precinct 1",Governor of Wayne State University,,,Write-In,0,0,0,0
+Iosco,"Burleigh Township, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,101,0,10,111
+Iosco,"Burleigh Township, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,70,0,6,76
+Iosco,"Burleigh Township, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,15,0,0,15
+Iosco,"Burleigh Township, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,59,0,12,71
+Iosco,"Burleigh Township, Precinct 1",Justice of Supreme Court,,,Michael Warren,60,0,9,69
+Iosco,"Burleigh Township, Precinct 1",Justice of Supreme Court,,,Jody White,34,0,0,34
+Iosco,"Burleigh Township, Precinct 1",Justice of Supreme Court,,,Write-In,2,0,0,2
+Iosco,"Burleigh Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,146,0,12,158
+Iosco,"Burleigh Township, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,98,0,13,111
+Iosco,"Burleigh Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,108,0,12,120
+Iosco,"Burleigh Township, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,3,0,0,3
+Iosco,"Burleigh Township, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Anne Mervyn,152,0,13,165
+Iosco,"Burleigh Township, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Michele Thorson,153,0,15,168
+Iosco,"Burleigh Township, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Write-In,4,0,0,4
+Iosco,"Burleigh Township, Precinct 1",Whittemore-Prescott Area Schools Board Member Partial Term Ending 12/31/2028,,,Gary L. Gillings,206,0,20,226
+Iosco,"Burleigh Township, Precinct 1",Whittemore-Prescott Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,2,0,0,2
+Iosco,"Burleigh Township, Precinct 1",State Proposal 2026-1,,,Yes,70,0,3,73
+Iosco,"Burleigh Township, Precinct 1",State Proposal 2026-1,,,No,175,0,21,196
+Iosco,"Burleigh Township, Precinct 1",State Proposal 2026-2,,,Yes,201,0,20,221
+Iosco,"Burleigh Township, Precinct 1",State Proposal 2026-2,,,No,50,0,4,54
+Iosco,"Grant Township, Precinct 1",Ballots Cast,,,,,,,837
+Iosco,"Grant Township, Precinct 1",Straight Party,,DEM,Democratic Party,146,0,15,161
+Iosco,"Grant Township, Precinct 1",Straight Party,,REP,Republican Party,297,0,59,356
+Iosco,"Grant Township, Precinct 1",Straight Party,,LIB,Libertarian Party,2,0,0,2
+Iosco,"Grant Township, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,2,0,0,2
+Iosco,"Grant Township, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"Grant Township, Precinct 1",Straight Party,,WCP,Working Class Party,2,0,0,2
+Iosco,"Grant Township, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"Grant Township, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,265,0,25,290
+Iosco,"Grant Township, Precinct 1",Governor,,REP,John James/Jay DeBoyer,442,0,81,523
+Iosco,"Grant Township, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,8,0,1,9
+Iosco,"Grant Township, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,4,0,0,4
+Iosco,"Grant Township, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,4,0,0,4
+Iosco,"Grant Township, Precinct 1",Governor,,,Write-In,0,0,0,0
+Iosco,"Grant Township, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,260,0,22,282
+Iosco,"Grant Township, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,432,0,83,515
+Iosco,"Grant Township, Precinct 1",Secretary of State,,LIB,Christine Sloan,15,0,0,15
+Iosco,"Grant Township, Precinct 1",Secretary of State,,UST,Scott E. Aughney,4,0,1,5
+Iosco,"Grant Township, Precinct 1",Secretary of State,,GRN,Eric Borregard,2,0,0,2
+Iosco,"Grant Township, Precinct 1",Secretary of State,,,Write-In,0,0,0,0
+Iosco,"Grant Township, Precinct 1",Attorney General,,DEM,Eli Savit,233,0,23,256
+Iosco,"Grant Township, Precinct 1",Attorney General,,REP,Doug Lloyd,450,0,83,533
+Iosco,"Grant Township, Precinct 1",Attorney General,,LIB,Jason Dye,6,0,0,6
+Iosco,"Grant Township, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,7,0,0,7
+Iosco,"Grant Township, Precinct 1",Attorney General,,GRN,Jeff Polonowski,6,0,0,6
+Iosco,"Grant Township, Precinct 1",Attorney General,,NLP,Doug Dern,1,0,0,1
+Iosco,"Grant Township, Precinct 1",Attorney General,,,Write-In,0,0,0,0
+Iosco,"Grant Township, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,244,0,23,267
+Iosco,"Grant Township, Precinct 1",U.S. Senate,,REP,Mike Rogers,464,0,84,548
+Iosco,"Grant Township, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,7,0,0,7
+Iosco,"Grant Township, Precinct 1",U.S. Senate,,UST,Tim Long,7,0,0,7
+Iosco,"Grant Township, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,0,0,0,0
+Iosco,"Grant Township, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,0,0,0,0
+Iosco,"Grant Township, Precinct 1",U.S. Senate,,,Write-In,0,0,0,0
+Iosco,"Grant Township, Precinct 1",U.S. House,1,DEM,Callie Barr,255,0,23,278
+Iosco,"Grant Township, Precinct 1",U.S. House,1,REP,Jack Bergman,451,0,83,534
+Iosco,"Grant Township, Precinct 1",U.S. House,1,LIB,Arnett Satterla,5,0,0,5
+Iosco,"Grant Township, Precinct 1",U.S. House,1,UST,Doc Kovaly,2,0,0,2
+Iosco,"Grant Township, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,0,0,0,0
+Iosco,"Grant Township, Precinct 1",U.S. House,1,WCP,Liz Hakola,2,0,0,2
+Iosco,"Grant Township, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,2,0,0,2
+Iosco,"Grant Township, Precinct 1",U.S. House,1,,Write-In,0,0,0,0
+Iosco,"Grant Township, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,241,0,21,262
+Iosco,"Grant Township, Precinct 1",State Senate,36,REP,Michele Hoitenga,459,0,84,543
+Iosco,"Grant Township, Precinct 1",State Senate,36,,Write-In,0,0,0,0
+Iosco,"Grant Township, Precinct 1",State House,99,DEM,David Forgione,228,0,23,251
+Iosco,"Grant Township, Precinct 1",State House,99,REP,Mike Hoadley,464,0,82,546
+Iosco,"Grant Township, Precinct 1",State House,99,LIB,Steven Jacob Lull,8,0,0,8
+Iosco,"Grant Township, Precinct 1",State House,99,,Write-In,1,0,0,1
+Iosco,"Grant Township, Precinct 1",State Board of Education,,DEM,Judith Pritchett,233,0,21,254
+Iosco,"Grant Township, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,224,0,18,242
+Iosco,"Grant Township, Precinct 1",State Board of Education,,REP,Terence Collins,423,0,81,504
+Iosco,"Grant Township, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,409,0,76,485
+Iosco,"Grant Township, Precinct 1",State Board of Education,,LIB,Charles Essner,9,0,0,9
+Iosco,"Grant Township, Precinct 1",State Board of Education,,UST,William Mohr II,8,0,0,8
+Iosco,"Grant Township, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,7,0,1,8
+Iosco,"Grant Township, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,4,0,1,5
+Iosco,"Grant Township, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,15,0,0,15
+Iosco,"Grant Township, Precinct 1",State Board of Education,,NLP,Kelli Monroe,1,0,0,1
+Iosco,"Grant Township, Precinct 1",State Board of Education,,,Write-In,0,0,0,0
+Iosco,"Grant Township, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,239,0,20,259
+Iosco,"Grant Township, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,213,0,20,233
+Iosco,"Grant Township, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,409,0,78,487
+Iosco,"Grant Township, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,416,0,79,495
+Iosco,"Grant Township, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,17,0,0,17
+Iosco,"Grant Township, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,15,0,1,16
+Iosco,"Grant Township, Precinct 1",Regent of the University of Michigan,,,Write-In,3,0,0,3
+Iosco,"Grant Township, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,226,0,21,247
+Iosco,"Grant Township, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,219,0,19,238
+Iosco,"Grant Township, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,417,0,76,493
+Iosco,"Grant Township, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,414,0,77,491
+Iosco,"Grant Township, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,13,0,0,13
+Iosco,"Grant Township, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,7,0,0,7
+Iosco,"Grant Township, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,8,0,1,9
+Iosco,"Grant Township, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,4,0,0,4
+Iosco,"Grant Township, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,4,0,2,6
+Iosco,"Grant Township, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,10,0,0,10
+Iosco,"Grant Township, Precinct 1",Trustee of Michigan State University,,,Write-In,3,0,0,3
+Iosco,"Grant Township, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,208,0,20,228
+Iosco,"Grant Township, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,225,0,20,245
+Iosco,"Grant Township, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,408,0,79,487
+Iosco,"Grant Township, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,424,0,78,502
+Iosco,"Grant Township, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,10,0,0,10
+Iosco,"Grant Township, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,8,0,0,8
+Iosco,"Grant Township, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,5,0,1,6
+Iosco,"Grant Township, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,4,0,2,6
+Iosco,"Grant Township, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,13,0,0,13
+Iosco,"Grant Township, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,8,0,0,8
+Iosco,"Grant Township, Precinct 1",Governor of Wayne State University,,,Write-In,1,0,0,1
+Iosco,"Grant Township, Precinct 1",Grant Township Trustee,,REP,Bradly C. Freeman,527,0,86,613
+Iosco,"Grant Township, Precinct 1",Grant Township Trustee,,,Write-In,15,0,0,15
+Iosco,"Grant Township, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,298,0,44,342
+Iosco,"Grant Township, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,224,0,28,252
+Iosco,"Grant Township, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,57,0,7,64
+Iosco,"Grant Township, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,99,0,14,113
+Iosco,"Grant Township, Precinct 1",Justice of Supreme Court,,,Michael Warren,167,0,24,191
+Iosco,"Grant Township, Precinct 1",Justice of Supreme Court,,,Jody White,74,0,7,81
+Iosco,"Grant Township, Precinct 1",Justice of Supreme Court,,,Write-In,11,0,0,11
+Iosco,"Grant Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,362,0,54,416
+Iosco,"Grant Township, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,269,0,32,301
+Iosco,"Grant Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,269,0,31,300
+Iosco,"Grant Township, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,15,0,0,15
+Iosco,"Grant Township, Precinct 1",Hale Area Schools Board Member,,,Valerie Cryderman,9,0,2,11
+Iosco,"Grant Township, Precinct 1",Hale Area Schools Board Member,,,Karol K. Shellenbarger,16,0,2,18
+Iosco,"Grant Township, Precinct 1",Hale Area Schools Board Member,,,Write-In,0,0,0,0
+Iosco,"Grant Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Andrea Balliet,122,0,11,133
+Iosco,"Grant Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,George Botos,237,0,32,269
+Iosco,"Grant Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Ami Edmonds,210,0,30,240
+Iosco,"Grant Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Anissa Emery,208,0,30,238
+Iosco,"Grant Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Fred M. Frye,169,0,28,197
+Iosco,"Grant Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Amy L. Jenkins,204,0,16,220
+Iosco,"Grant Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Write-In,14,0,0,14
+Iosco,"Grant Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Anthony Lesko,369,0,57,426
+Iosco,"Grant Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,8,0,0,8
+Iosco,"Grant Township, Precinct 1",State Proposal 2026-1,,,Yes,163,0,31,194
+Iosco,"Grant Township, Precinct 1",State Proposal 2026-1,,,No,484,0,64,548
+Iosco,"Grant Township, Precinct 1",State Proposal 2026-2,,,Yes,513,0,68,581
+Iosco,"Grant Township, Precinct 1",State Proposal 2026-2,,,No,134,0,25,159
+Iosco,"Grant Township, Precinct 1",Hale Area Schools Operating Millage Proposal,,,Yes,6,0,1,7
+Iosco,"Grant Township, Precinct 1",Hale Area Schools Operating Millage Proposal,,,No,14,0,3,17
+Iosco,"Oscoda Township, Precinct 1",Ballots Cast,,,,,,,2067
+Iosco,"Oscoda Township, Precinct 1",Straight Party,,DEM,Democratic Party,167,289,31,487
+Iosco,"Oscoda Township, Precinct 1",Straight Party,,REP,Republican Party,443,294,35,772
+Iosco,"Oscoda Township, Precinct 1",Straight Party,,LIB,Libertarian Party,4,4,0,8
+Iosco,"Oscoda Township, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,1,0,0,1
+Iosco,"Oscoda Township, Precinct 1",Straight Party,,GRN,Green Party,1,1,0,2
+Iosco,"Oscoda Township, Precinct 1",Straight Party,,WCP,Working Class Party,7,1,0,8
+Iosco,"Oscoda Township, Precinct 1",Straight Party,,NLP,Natural Law Party,0,1,0,1
+Iosco,"Oscoda Township, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,295,539,50,884
+Iosco,"Oscoda Township, Precinct 1",Governor,,REP,John James/Jay DeBoyer,620,441,52,1113
+Iosco,"Oscoda Township, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,27,12,1,40
+Iosco,"Oscoda Township, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,10,3,1,14
+Iosco,"Oscoda Township, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,5,1,0,6
+Iosco,"Oscoda Township, Precinct 1",Governor,,,Write-In,0,1,0,1
+Iosco,"Oscoda Township, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,289,506,50,845
+Iosco,"Oscoda Township, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,614,453,53,1120
+Iosco,"Oscoda Township, Precinct 1",Secretary of State,,LIB,Christine Sloan,26,17,1,44
+Iosco,"Oscoda Township, Precinct 1",Secretary of State,,UST,Scott E. Aughney,13,5,0,18
+Iosco,"Oscoda Township, Precinct 1",Secretary of State,,GRN,Eric Borregard,5,2,0,7
+Iosco,"Oscoda Township, Precinct 1",Secretary of State,,,Write-In,1,2,0,3
+Iosco,"Oscoda Township, Precinct 1",Attorney General,,DEM,Eli Savit,277,500,49,826
+Iosco,"Oscoda Township, Precinct 1",Attorney General,,REP,Doug Lloyd,609,458,53,1120
+Iosco,"Oscoda Township, Precinct 1",Attorney General,,LIB,Jason Dye,18,7,1,26
+Iosco,"Oscoda Township, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,17,7,1,25
+Iosco,"Oscoda Township, Precinct 1",Attorney General,,GRN,Jeff Polonowski,9,5,0,14
+Iosco,"Oscoda Township, Precinct 1",Attorney General,,NLP,Doug Dern,6,3,0,9
+Iosco,"Oscoda Township, Precinct 1",Attorney General,,,Write-In,2,1,0,3
+Iosco,"Oscoda Township, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,300,486,52,838
+Iosco,"Oscoda Township, Precinct 1",U.S. Senate,,REP,Mike Rogers,632,472,52,1156
+Iosco,"Oscoda Township, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,13,15,0,28
+Iosco,"Oscoda Township, Precinct 1",U.S. Senate,,UST,Tim Long,7,9,0,16
+Iosco,"Oscoda Township, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,2,4,0,6
+Iosco,"Oscoda Township, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,2,3,0,5
+Iosco,"Oscoda Township, Precinct 1",U.S. Senate,,,Write-In,2,2,0,4
+Iosco,"Oscoda Township, Precinct 1",U.S. House,1,DEM,Callie Barr,297,522,51,870
+Iosco,"Oscoda Township, Precinct 1",U.S. House,1,REP,Jack Bergman,621,451,51,1123
+Iosco,"Oscoda Township, Precinct 1",U.S. House,1,LIB,Arnett Satterla,10,5,1,16
+Iosco,"Oscoda Township, Precinct 1",U.S. House,1,UST,Doc Kovaly,1,7,0,8
+Iosco,"Oscoda Township, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,4,1,0,5
+Iosco,"Oscoda Township, Precinct 1",U.S. House,1,WCP,Liz Hakola,14,5,0,19
+Iosco,"Oscoda Township, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,0,1,0,1
+Iosco,"Oscoda Township, Precinct 1",U.S. House,1,,Write-In,2,0,0,2
+Iosco,"Oscoda Township, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,291,493,51,835
+Iosco,"Oscoda Township, Precinct 1",State Senate,36,REP,Michele Hoitenga,639,482,52,1173
+Iosco,"Oscoda Township, Precinct 1",State Senate,36,,Write-In,4,2,0,6
+Iosco,"Oscoda Township, Precinct 1",State House,99,DEM,David Forgione,275,489,49,813
+Iosco,"Oscoda Township, Precinct 1",State House,99,REP,Mike Hoadley,627,468,52,1147
+Iosco,"Oscoda Township, Precinct 1",State House,99,LIB,Steven Jacob Lull,29,17,2,48
+Iosco,"Oscoda Township, Precinct 1",State House,99,,Write-In,4,1,0,5
+Iosco,"Oscoda Township, Precinct 1",State Board of Education,,DEM,Judith Pritchett,261,477,47,785
+Iosco,"Oscoda Township, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,260,471,48,779
+Iosco,"Oscoda Township, Precinct 1",State Board of Education,,REP,Terence Collins,591,432,50,1073
+Iosco,"Oscoda Township, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,581,423,51,1055
+Iosco,"Oscoda Township, Precinct 1",State Board of Education,,LIB,Charles Essner,19,12,1,32
+Iosco,"Oscoda Township, Precinct 1",State Board of Education,,UST,William Mohr II,8,6,0,14
+Iosco,"Oscoda Township, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,15,17,1,33
+Iosco,"Oscoda Township, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,4,7,1,12
+Iosco,"Oscoda Township, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,29,18,0,47
+Iosco,"Oscoda Township, Precinct 1",State Board of Education,,NLP,Kelli Monroe,7,7,0,14
+Iosco,"Oscoda Township, Precinct 1",State Board of Education,,,Write-In,2,1,1,4
+Iosco,"Oscoda Township, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,268,478,47,793
+Iosco,"Oscoda Township, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,244,442,45,731
+Iosco,"Oscoda Township, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,576,436,48,1060
+Iosco,"Oscoda Township, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,574,431,50,1055
+Iosco,"Oscoda Township, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,29,17,4,50
+Iosco,"Oscoda Township, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,41,19,2,62
+Iosco,"Oscoda Township, Precinct 1",Regent of the University of Michigan,,,Write-In,4,3,1,8
+Iosco,"Oscoda Township, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,261,483,45,789
+Iosco,"Oscoda Township, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,245,451,47,743
+Iosco,"Oscoda Township, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,573,425,51,1049
+Iosco,"Oscoda Township, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,574,424,50,1048
+Iosco,"Oscoda Township, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,25,11,2,38
+Iosco,"Oscoda Township, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,20,11,2,33
+Iosco,"Oscoda Township, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,12,16,0,28
+Iosco,"Oscoda Township, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,18,10,1,29
+Iosco,"Oscoda Township, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,8,3,0,11
+Iosco,"Oscoda Township, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,18,4,0,22
+Iosco,"Oscoda Township, Precinct 1",Trustee of Michigan State University,,,Write-In,1,3,1,5
+Iosco,"Oscoda Township, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,244,427,47,718
+Iosco,"Oscoda Township, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,257,458,46,761
+Iosco,"Oscoda Township, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,555,410,50,1015
+Iosco,"Oscoda Township, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,579,444,51,1074
+Iosco,"Oscoda Township, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,23,10,1,34
+Iosco,"Oscoda Township, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,18,13,2,33
+Iosco,"Oscoda Township, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,14,17,1,32
+Iosco,"Oscoda Township, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,5,7,0,12
+Iosco,"Oscoda Township, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,26,14,0,40
+Iosco,"Oscoda Township, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,9,6,0,15
+Iosco,"Oscoda Township, Precinct 1",Governor of Wayne State University,,,Write-In,1,1,1,3
+Iosco,"Oscoda Township, Precinct 1",Oscoda Township Supervisor,,NPA,Timothy L. Cummings,542,490,58,1090
+Iosco,"Oscoda Township, Precinct 1",Oscoda Township Supervisor,,,Write-In,70,32,5,107
+Iosco,"Oscoda Township, Precinct 1",Oscoda Township Trustee,,NPA,Mark Wygant,603,496,57,1156
+Iosco,"Oscoda Township, Precinct 1",Oscoda Township Trustee,,,Write-In,19,12,3,34
+Iosco,"Oscoda Township, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,396,549,56,1001
+Iosco,"Oscoda Township, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,280,441,44,765
+Iosco,"Oscoda Township, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,96,45,6,147
+Iosco,"Oscoda Township, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,143,165,15,323
+Iosco,"Oscoda Township, Precinct 1",Justice of Supreme Court,,,Michael Warren,151,157,12,320
+Iosco,"Oscoda Township, Precinct 1",Justice of Supreme Court,,,Jody White,107,105,11,223
+Iosco,"Oscoda Township, Precinct 1",Justice of Supreme Court,,,Write-In,14,4,0,18
+Iosco,"Oscoda Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,501,576,52,1129
+Iosco,"Oscoda Township, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,390,496,50,936
+Iosco,"Oscoda Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,377,503,54,934
+Iosco,"Oscoda Township, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,22,9,1,32
+Iosco,"Oscoda Township, Precinct 1",Oscoda Area Schools Board Member 6 Year Term,,,Donald Ellis III,558,657,65,1280
+Iosco,"Oscoda Township, Precinct 1",Oscoda Area Schools Board Member 6 Year Term,,,Tim Kellstrom,518,538,58,1114
+Iosco,"Oscoda Township, Precinct 1",Oscoda Area Schools Board Member 6 Year Term,,,Write-In,12,9,1,22
+Iosco,"Oscoda Township, Precinct 1",Oscoda Area Schools Board Member Partial Term Ending 12/31/2030,,,Jane Negro,641,669,68,1378
+Iosco,"Oscoda Township, Precinct 1",Oscoda Area Schools Board Member Partial Term Ending 12/31/2030,,,Write-In,16,4,1,21
+Iosco,"Oscoda Township, Precinct 1",State Proposal 2026-1,,,Yes,265,268,28,561
+Iosco,"Oscoda Township, Precinct 1",State Proposal 2026-1,,,No,572,647,68,1287
+Iosco,"Oscoda Township, Precinct 1",State Proposal 2026-2,,,Yes,641,808,85,1534
+Iosco,"Oscoda Township, Precinct 1",State Proposal 2026-2,,,No,207,127,13,347
+Iosco,"Oscoda Township, Precinct 2",Ballots Cast,,,,,,,1323
+Iosco,"Oscoda Township, Precinct 2",Straight Party,,DEM,Democratic Party,128,188,23,339
+Iosco,"Oscoda Township, Precinct 2",Straight Party,,REP,Republican Party,309,167,27,503
+Iosco,"Oscoda Township, Precinct 2",Straight Party,,LIB,Libertarian Party,0,0,0,0
+Iosco,"Oscoda Township, Precinct 2",Straight Party,,UST,U.S. Taxpayers Party,2,0,0,2
+Iosco,"Oscoda Township, Precinct 2",Straight Party,,GRN,Green Party,0,1,0,1
+Iosco,"Oscoda Township, Precinct 2",Straight Party,,WCP,Working Class Party,1,2,0,3
+Iosco,"Oscoda Township, Precinct 2",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"Oscoda Township, Precinct 2",Governor,,DEM,Jocelyn Benson/Winnie Brinks,210,322,40,572
+Iosco,"Oscoda Township, Precinct 2",Governor,,REP,John James/Jay DeBoyer,427,237,38,702
+Iosco,"Oscoda Township, Precinct 2",Governor,,LIB,Anthony Hudson/Beau Parmenter,17,3,0,20
+Iosco,"Oscoda Township, Precinct 2",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,8,6,0,14
+Iosco,"Oscoda Township, Precinct 2",Governor,,GRN,Douglas Campbell/Bobbie Clay,4,3,0,7
+Iosco,"Oscoda Township, Precinct 2",Governor,,,Write-In,0,0,0,0
+Iosco,"Oscoda Township, Precinct 2",Secretary of State,,DEM,Garlin Gilchrist II,202,313,38,553
+Iosco,"Oscoda Township, Precinct 2",Secretary of State,,REP,Anthony G. Forlini,424,239,40,703
+Iosco,"Oscoda Township, Precinct 2",Secretary of State,,LIB,Christine Sloan,17,9,0,26
+Iosco,"Oscoda Township, Precinct 2",Secretary of State,,UST,Scott E. Aughney,11,4,0,15
+Iosco,"Oscoda Township, Precinct 2",Secretary of State,,GRN,Eric Borregard,7,2,0,9
+Iosco,"Oscoda Township, Precinct 2",Secretary of State,,,Write-In,1,0,0,1
+Iosco,"Oscoda Township, Precinct 2",Attorney General,,DEM,Eli Savit,196,304,39,539
+Iosco,"Oscoda Township, Precinct 2",Attorney General,,REP,Doug Lloyd,424,246,37,707
+Iosco,"Oscoda Township, Precinct 2",Attorney General,,LIB,Jason Dye,10,6,2,18
+Iosco,"Oscoda Township, Precinct 2",Attorney General,,UST,John Perry Ludtke Jr.,9,6,0,15
+Iosco,"Oscoda Township, Precinct 2",Attorney General,,GRN,Jeff Polonowski,7,3,0,10
+Iosco,"Oscoda Township, Precinct 2",Attorney General,,NLP,Doug Dern,8,1,0,9
+Iosco,"Oscoda Township, Precinct 2",Attorney General,,,Write-In,2,0,0,2
+Iosco,"Oscoda Township, Precinct 2",U.S. Senate,,DEM,Abdul El-Sayed,213,289,39,541
+Iosco,"Oscoda Township, Precinct 2",U.S. Senate,,REP,Mike Rogers,435,251,37,723
+Iosco,"Oscoda Township, Precinct 2",U.S. Senate,,LIB,Lydia Christensen,6,13,0,19
+Iosco,"Oscoda Township, Precinct 2",U.S. Senate,,UST,Tim Long,9,11,2,22
+Iosco,"Oscoda Township, Precinct 2",U.S. Senate,,GRN,Douglas P. Marsh,1,4,0,5
+Iosco,"Oscoda Township, Precinct 2",U.S. Senate,,NLP,Walter P. Kristy,3,1,0,4
+Iosco,"Oscoda Township, Precinct 2",U.S. Senate,,,Write-In,0,1,0,1
+Iosco,"Oscoda Township, Precinct 2",U.S. House,1,DEM,Callie Barr,218,320,40,578
+Iosco,"Oscoda Township, Precinct 2",U.S. House,1,REP,Jack Bergman,428,242,36,706
+Iosco,"Oscoda Township, Precinct 2",U.S. House,1,LIB,Arnett Satterla,5,2,1,8
+Iosco,"Oscoda Township, Precinct 2",U.S. House,1,UST,Doc Kovaly,4,1,1,6
+Iosco,"Oscoda Township, Precinct 2",U.S. House,1,GRN,LaVeta Davenport,2,1,0,3
+Iosco,"Oscoda Township, Precinct 2",U.S. House,1,WCP,Liz Hakola,6,4,0,10
+Iosco,"Oscoda Township, Precinct 2",U.S. House,1,NPA,Zebulon Featherly,2,2,0,4
+Iosco,"Oscoda Township, Precinct 2",U.S. House,1,,Write-In,0,0,0,0
+Iosco,"Oscoda Township, Precinct 2",State Senate,36,DEM,Mark W. Yonkman,205,311,39,555
+Iosco,"Oscoda Township, Precinct 2",State Senate,36,REP,Michele Hoitenga,442,252,39,733
+Iosco,"Oscoda Township, Precinct 2",State Senate,36,,Write-In,3,0,0,3
+Iosco,"Oscoda Township, Precinct 2",State House,99,DEM,David Forgione,197,301,38,536
+Iosco,"Oscoda Township, Precinct 2",State House,99,REP,Mike Hoadley,436,256,38,730
+Iosco,"Oscoda Township, Precinct 2",State House,99,LIB,Steven Jacob Lull,17,7,1,25
+Iosco,"Oscoda Township, Precinct 2",State House,99,,Write-In,0,0,0,0
+Iosco,"Oscoda Township, Precinct 2",State Board of Education,,DEM,Judith Pritchett,188,296,40,524
+Iosco,"Oscoda Township, Precinct 2",State Board of Education,,DEM,Tiffany Tilley,190,295,35,520
+Iosco,"Oscoda Township, Precinct 2",State Board of Education,,REP,Terence Collins,403,239,38,680
+Iosco,"Oscoda Township, Precinct 2",State Board of Education,,REP,Bree Moeggenberg,390,232,36,658
+Iosco,"Oscoda Township, Precinct 2",State Board of Education,,LIB,Charles Essner,16,5,2,23
+Iosco,"Oscoda Township, Precinct 2",State Board of Education,,UST,William Mohr II,11,2,0,13
+Iosco,"Oscoda Township, Precinct 2",State Board of Education,,UST,Christine C. Schwartz,11,8,0,19
+Iosco,"Oscoda Township, Precinct 2",State Board of Education,,GRN,Wissam Charafeddine,5,3,0,8
+Iosco,"Oscoda Township, Precinct 2",State Board of Education,,WCP,Mary Anne Hering,24,10,1,35
+Iosco,"Oscoda Township, Precinct 2",State Board of Education,,NLP,Kelli Monroe,5,1,0,6
+Iosco,"Oscoda Township, Precinct 2",State Board of Education,,,Write-In,1,0,0,1
+Iosco,"Oscoda Township, Precinct 2",Regent of the University of Michigan,,DEM,Paul Brown,190,298,34,522
+Iosco,"Oscoda Township, Precinct 2",Regent of the University of Michigan,,DEM,Amir Makled,176,271,33,480
+Iosco,"Oscoda Township, Precinct 2",Regent of the University of Michigan,,REP,Lena Epstein,396,231,36,663
+Iosco,"Oscoda Township, Precinct 2",Regent of the University of Michigan,,REP,Michael Schostak,390,234,37,661
+Iosco,"Oscoda Township, Precinct 2",Regent of the University of Michigan,,LIB,Andrew Chadderdon,26,7,2,35
+Iosco,"Oscoda Township, Precinct 2",Regent of the University of Michigan,,UST,Kyle Maas,21,25,1,47
+Iosco,"Oscoda Township, Precinct 2",Regent of the University of Michigan,,,Write-In,2,0,0,2
+Iosco,"Oscoda Township, Precinct 2",Trustee of Michigan State University,,DEM,Brianna Scott,192,295,34,521
+Iosco,"Oscoda Township, Precinct 2",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,181,282,33,496
+Iosco,"Oscoda Township, Precinct 2",Trustee of Michigan State University,,REP,Julie Maday,397,237,36,670
+Iosco,"Oscoda Township, Precinct 2",Trustee of Michigan State University,,REP,Roger Victory,395,225,36,656
+Iosco,"Oscoda Township, Precinct 2",Trustee of Michigan State University,,LIB,Daniel R. Patterson,8,6,1,15
+Iosco,"Oscoda Township, Precinct 2",Trustee of Michigan State University,,LIB,Will Tyler White,9,4,1,14
+Iosco,"Oscoda Township, Precinct 2",Trustee of Michigan State University,,UST,Janet Sanger,15,10,1,26
+Iosco,"Oscoda Township, Precinct 2",Trustee of Michigan State University,,UST,John Sanger,9,9,1,19
+Iosco,"Oscoda Township, Precinct 2",Trustee of Michigan State University,,GRN,John Anthony La Pietra,4,4,3,11
+Iosco,"Oscoda Township, Precinct 2",Trustee of Michigan State University,,WCP,Yaz Ozbek,13,4,1,18
+Iosco,"Oscoda Township, Precinct 2",Trustee of Michigan State University,,,Write-In,1,0,0,1
+Iosco,"Oscoda Township, Precinct 2",Governor of Wayne State University,,DEM,Shereef Akeel,176,275,32,483
+Iosco,"Oscoda Township, Precinct 2",Governor of Wayne State University,,DEM,Richard Mack,188,289,31,508
+Iosco,"Oscoda Township, Precinct 2",Governor of Wayne State University,,REP,Andy Anuzis,392,222,39,653
+Iosco,"Oscoda Township, Precinct 2",Governor of Wayne State University,,REP,Christa Murphy,401,236,35,672
+Iosco,"Oscoda Township, Precinct 2",Governor of Wayne State University,,LIB,Alex Avery,13,5,1,19
+Iosco,"Oscoda Township, Precinct 2",Governor of Wayne State University,,LIB,Jami Van Alstine,9,5,1,15
+Iosco,"Oscoda Township, Precinct 2",Governor of Wayne State University,,UST,Jeff McDonald,13,10,0,23
+Iosco,"Oscoda Township, Precinct 2",Governor of Wayne State University,,GRN,Paul M. Ragan,3,6,0,9
+Iosco,"Oscoda Township, Precinct 2",Governor of Wayne State University,,WCP,Suzanne Roehrig,14,13,2,29
+Iosco,"Oscoda Township, Precinct 2",Governor of Wayne State University,,NLP,Kathleen Oakford,4,1,1,6
+Iosco,"Oscoda Township, Precinct 2",Governor of Wayne State University,,,Write-In,2,0,0,2
+Iosco,"Oscoda Township, Precinct 2",Oscoda Township Supervisor,,NPA,Timothy L. Cummings,384,297,37,718
+Iosco,"Oscoda Township, Precinct 2",Oscoda Township Supervisor,,,Write-In,37,11,0,48
+Iosco,"Oscoda Township, Precinct 2",Oscoda Township Trustee,,NPA,Mark Wygant,398,307,37,742
+Iosco,"Oscoda Township, Precinct 2",Oscoda Township Trustee,,,Write-In,12,5,0,17
+Iosco,"Oscoda Township, Precinct 2",Justice of Supreme Court,,,Megan Kathleen Cavanagh,296,331,42,669
+Iosco,"Oscoda Township, Precinct 2",Justice of Supreme Court,,,Noah P. Hood,242,260,32,534
+Iosco,"Oscoda Township, Precinct 2",Justice of Supreme Court,,,Thomas W. Howe,50,49,5,104
+Iosco,"Oscoda Township, Precinct 2",Justice of Supreme Court,,,Casandra Morse-Bills,82,99,11,192
+Iosco,"Oscoda Township, Precinct 2",Justice of Supreme Court,,,Michael Warren,81,100,7,188
+Iosco,"Oscoda Township, Precinct 2",Justice of Supreme Court,,,Jody White,37,37,1,75
+Iosco,"Oscoda Township, Precinct 2",Justice of Supreme Court,,,Write-In,12,0,0,12
+Iosco,"Oscoda Township, Precinct 2",Judge of Court of Appeals 4th District,,,Michael J. Kelly,378,347,34,759
+Iosco,"Oscoda Township, Precinct 2",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,271,320,25,616
+Iosco,"Oscoda Township, Precinct 2",Judge of Court of Appeals 4th District,,,Michelle M. Rick,257,296,22,575
+Iosco,"Oscoda Township, Precinct 2",Judge of Court of Appeals 4th District,,,Write-In,18,0,1,19
+Iosco,"Oscoda Township, Precinct 2",Oscoda Area Schools Board Member 6 Year Term,,,Donald Ellis III,384,379,34,797
+Iosco,"Oscoda Township, Precinct 2",Oscoda Area Schools Board Member 6 Year Term,,,Tim Kellstrom,367,333,29,729
+Iosco,"Oscoda Township, Precinct 2",Oscoda Area Schools Board Member 6 Year Term,,,Write-In,12,3,1,16
+Iosco,"Oscoda Township, Precinct 2",Oscoda Area Schools Board Member Partial Term Ending 12/31/2030,,,Jane Negro,502,405,35,942
+Iosco,"Oscoda Township, Precinct 2",Oscoda Area Schools Board Member Partial Term Ending 12/31/2030,,,Write-In,14,2,2,18
+Iosco,"Oscoda Township, Precinct 2",State Proposal 2026-1,,,Yes,196,172,19,387
+Iosco,"Oscoda Township, Precinct 2",State Proposal 2026-1,,,No,417,362,50,829
+Iosco,"Oscoda Township, Precinct 2",State Proposal 2026-2,,,Yes,489,472,60,1021
+Iosco,"Oscoda Township, Precinct 2",State Proposal 2026-2,,,No,134,70,7,211
+Iosco,"Plainfield Township, Precinct 1",Ballots Cast,,,,,,,667
+Iosco,"Plainfield Township, Precinct 1",Straight Party,,DEM,Democratic Party,146,0,11,157
+Iosco,"Plainfield Township, Precinct 1",Straight Party,,REP,Republican Party,271,0,9,280
+Iosco,"Plainfield Township, Precinct 1",Straight Party,,LIB,Libertarian Party,1,0,0,1
+Iosco,"Plainfield Township, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,3,0,0,3
+Iosco,"Plainfield Township, Precinct 1",Straight Party,,GRN,Green Party,2,0,0,2
+Iosco,"Plainfield Township, Precinct 1",Straight Party,,WCP,Working Class Party,0,0,0,0
+Iosco,"Plainfield Township, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"Plainfield Township, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,218,0,14,232
+Iosco,"Plainfield Township, Precinct 1",Governor,,REP,John James/Jay DeBoyer,387,0,14,401
+Iosco,"Plainfield Township, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,15,0,1,16
+Iosco,"Plainfield Township, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,8,0,0,8
+Iosco,"Plainfield Township, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,5,0,0,5
+Iosco,"Plainfield Township, Precinct 1",Governor,,,Write-In,0,0,0,0
+Iosco,"Plainfield Township, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,220,0,14,234
+Iosco,"Plainfield Township, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,384,0,14,398
+Iosco,"Plainfield Township, Precinct 1",Secretary of State,,LIB,Christine Sloan,15,0,0,15
+Iosco,"Plainfield Township, Precinct 1",Secretary of State,,UST,Scott E. Aughney,4,0,1,5
+Iosco,"Plainfield Township, Precinct 1",Secretary of State,,GRN,Eric Borregard,3,0,0,3
+Iosco,"Plainfield Township, Precinct 1",Secretary of State,,,Write-In,0,0,0,0
+Iosco,"Plainfield Township, Precinct 1",Attorney General,,DEM,Eli Savit,207,0,14,221
+Iosco,"Plainfield Township, Precinct 1",Attorney General,,REP,Doug Lloyd,391,0,15,406
+Iosco,"Plainfield Township, Precinct 1",Attorney General,,LIB,Jason Dye,3,0,0,3
+Iosco,"Plainfield Township, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,7,0,0,7
+Iosco,"Plainfield Township, Precinct 1",Attorney General,,GRN,Jeff Polonowski,6,0,0,6
+Iosco,"Plainfield Township, Precinct 1",Attorney General,,NLP,Doug Dern,5,0,0,5
+Iosco,"Plainfield Township, Precinct 1",Attorney General,,,Write-In,1,0,0,1
+Iosco,"Plainfield Township, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,201,0,14,215
+Iosco,"Plainfield Township, Precinct 1",U.S. Senate,,REP,Mike Rogers,402,0,15,417
+Iosco,"Plainfield Township, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,12,0,0,12
+Iosco,"Plainfield Township, Precinct 1",U.S. Senate,,UST,Tim Long,7,0,0,7
+Iosco,"Plainfield Township, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,5,0,0,5
+Iosco,"Plainfield Township, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,1,0,0,1
+Iosco,"Plainfield Township, Precinct 1",U.S. Senate,,,Write-In,0,0,0,0
+Iosco,"Plainfield Township, Precinct 1",U.S. House,1,DEM,Callie Barr,215,0,14,229
+Iosco,"Plainfield Township, Precinct 1",U.S. House,1,REP,Jack Bergman,396,0,15,411
+Iosco,"Plainfield Township, Precinct 1",U.S. House,1,LIB,Arnett Satterla,5,0,0,5
+Iosco,"Plainfield Township, Precinct 1",U.S. House,1,UST,Doc Kovaly,4,0,0,4
+Iosco,"Plainfield Township, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,3,0,0,3
+Iosco,"Plainfield Township, Precinct 1",U.S. House,1,WCP,Liz Hakola,5,0,0,5
+Iosco,"Plainfield Township, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,0,0,0,0
+Iosco,"Plainfield Township, Precinct 1",U.S. House,1,,Write-In,1,0,0,1
+Iosco,"Plainfield Township, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,209,0,14,223
+Iosco,"Plainfield Township, Precinct 1",State Senate,36,REP,Michele Hoitenga,408,0,15,423
+Iosco,"Plainfield Township, Precinct 1",State Senate,36,,Write-In,0,0,0,0
+Iosco,"Plainfield Township, Precinct 1",State House,99,DEM,David Forgione,200,0,14,214
+Iosco,"Plainfield Township, Precinct 1",State House,99,REP,Mike Hoadley,404,0,15,419
+Iosco,"Plainfield Township, Precinct 1",State House,99,LIB,Steven Jacob Lull,13,0,0,13
+Iosco,"Plainfield Township, Precinct 1",State House,99,,Write-In,1,0,0,1
+Iosco,"Plainfield Township, Precinct 1",State Board of Education,,DEM,Judith Pritchett,207,0,14,221
+Iosco,"Plainfield Township, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,202,0,13,215
+Iosco,"Plainfield Township, Precinct 1",State Board of Education,,REP,Terence Collins,377,0,15,392
+Iosco,"Plainfield Township, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,357,0,15,372
+Iosco,"Plainfield Township, Precinct 1",State Board of Education,,LIB,Charles Essner,10,0,0,10
+Iosco,"Plainfield Township, Precinct 1",State Board of Education,,UST,William Mohr II,6,0,0,6
+Iosco,"Plainfield Township, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,11,0,0,11
+Iosco,"Plainfield Township, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,6,0,0,6
+Iosco,"Plainfield Township, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,7,0,0,7
+Iosco,"Plainfield Township, Precinct 1",State Board of Education,,NLP,Kelli Monroe,2,0,1,3
+Iosco,"Plainfield Township, Precinct 1",State Board of Education,,,Write-In,1,0,0,1
+Iosco,"Plainfield Township, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,212,0,13,225
+Iosco,"Plainfield Township, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,184,0,12,196
+Iosco,"Plainfield Township, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,370,0,14,384
+Iosco,"Plainfield Township, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,375,0,14,389
+Iosco,"Plainfield Township, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,12,0,1,13
+Iosco,"Plainfield Township, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,20,0,0,20
+Iosco,"Plainfield Township, Precinct 1",Regent of the University of Michigan,,,Write-In,1,0,0,1
+Iosco,"Plainfield Township, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,202,0,13,215
+Iosco,"Plainfield Township, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,192,0,12,204
+Iosco,"Plainfield Township, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,365,0,14,379
+Iosco,"Plainfield Township, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,368,0,14,382
+Iosco,"Plainfield Township, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,11,0,0,11
+Iosco,"Plainfield Township, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,8,0,0,8
+Iosco,"Plainfield Township, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,17,0,0,17
+Iosco,"Plainfield Township, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,5,0,1,6
+Iosco,"Plainfield Township, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,6,0,0,6
+Iosco,"Plainfield Township, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,2,0,0,2
+Iosco,"Plainfield Township, Precinct 1",Trustee of Michigan State University,,,Write-In,0,0,0,0
+Iosco,"Plainfield Township, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,186,0,13,199
+Iosco,"Plainfield Township, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,198,0,12,210
+Iosco,"Plainfield Township, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,362,0,14,376
+Iosco,"Plainfield Township, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,369,0,14,383
+Iosco,"Plainfield Township, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,11,0,0,11
+Iosco,"Plainfield Township, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,6,0,0,6
+Iosco,"Plainfield Township, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,13,0,0,13
+Iosco,"Plainfield Township, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,7,0,1,8
+Iosco,"Plainfield Township, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,8,0,0,8
+Iosco,"Plainfield Township, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,4,0,0,4
+Iosco,"Plainfield Township, Precinct 1",Governor of Wayne State University,,,Write-In,0,0,0,0
+Iosco,"Plainfield Township, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,227,0,8,235
+Iosco,"Plainfield Township, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,226,0,6,232
+Iosco,"Plainfield Township, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,71,0,6,77
+Iosco,"Plainfield Township, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,120,0,8,128
+Iosco,"Plainfield Township, Precinct 1",Justice of Supreme Court,,,Michael Warren,114,0,4,118
+Iosco,"Plainfield Township, Precinct 1",Justice of Supreme Court,,,Jody White,39,0,3,42
+Iosco,"Plainfield Township, Precinct 1",Justice of Supreme Court,,,Write-In,8,0,0,8
+Iosco,"Plainfield Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,322,0,15,337
+Iosco,"Plainfield Township, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,225,0,13,238
+Iosco,"Plainfield Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,246,0,14,260
+Iosco,"Plainfield Township, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,8,0,0,8
+Iosco,"Plainfield Township, Precinct 1",Hale Area Schools Board Member,,,Valerie Cryderman,301,0,15,316
+Iosco,"Plainfield Township, Precinct 1",Hale Area Schools Board Member,,,Karol K. Shellenbarger,421,0,19,440
+Iosco,"Plainfield Township, Precinct 1",Hale Area Schools Board Member,,,Write-In,5,0,0,5
+Iosco,"Plainfield Township, Precinct 1",State Proposal 2026-1,,,Yes,178,0,8,186
+Iosco,"Plainfield Township, Precinct 1",State Proposal 2026-1,,,No,400,0,20,420
+Iosco,"Plainfield Township, Precinct 1",State Proposal 2026-2,,,Yes,461,0,26,487
+Iosco,"Plainfield Township, Precinct 1",State Proposal 2026-2,,,No,117,0,2,119
+Iosco,"Plainfield Township, Precinct 1",Hale Area Schools Operating Millage Proposal,,,Yes,350,0,18,368
+Iosco,"Plainfield Township, Precinct 1",Hale Area Schools Operating Millage Proposal,,,No,241,0,10,251
+Iosco,"Plainfield Township, Precinct 2",Ballots Cast,,,,,,,1217
+Iosco,"Plainfield Township, Precinct 2",Straight Party,,DEM,Democratic Party,227,0,7,234
+Iosco,"Plainfield Township, Precinct 2",Straight Party,,REP,Republican Party,495,0,21,516
+Iosco,"Plainfield Township, Precinct 2",Straight Party,,LIB,Libertarian Party,5,0,0,5
+Iosco,"Plainfield Township, Precinct 2",Straight Party,,UST,U.S. Taxpayers Party,2,0,0,2
+Iosco,"Plainfield Township, Precinct 2",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"Plainfield Township, Precinct 2",Straight Party,,WCP,Working Class Party,8,0,0,8
+Iosco,"Plainfield Township, Precinct 2",Straight Party,,NLP,Natural Law Party,1,0,0,1
+Iosco,"Plainfield Township, Precinct 2",Governor,,DEM,Jocelyn Benson/Winnie Brinks,409,0,12,421
+Iosco,"Plainfield Township, Precinct 2",Governor,,REP,John James/Jay DeBoyer,726,0,27,753
+Iosco,"Plainfield Township, Precinct 2",Governor,,LIB,Anthony Hudson/Beau Parmenter,24,0,0,24
+Iosco,"Plainfield Township, Precinct 2",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,8,0,0,8
+Iosco,"Plainfield Township, Precinct 2",Governor,,GRN,Douglas Campbell/Bobbie Clay,1,0,0,1
+Iosco,"Plainfield Township, Precinct 2",Governor,,,Write-In,0,0,0,0
+Iosco,"Plainfield Township, Precinct 2",Secretary of State,,DEM,Garlin Gilchrist II,391,0,12,403
+Iosco,"Plainfield Township, Precinct 2",Secretary of State,,REP,Anthony G. Forlini,740,0,27,767
+Iosco,"Plainfield Township, Precinct 2",Secretary of State,,LIB,Christine Sloan,22,0,0,22
+Iosco,"Plainfield Township, Precinct 2",Secretary of State,,UST,Scott E. Aughney,9,0,0,9
+Iosco,"Plainfield Township, Precinct 2",Secretary of State,,GRN,Eric Borregard,3,0,0,3
+Iosco,"Plainfield Township, Precinct 2",Secretary of State,,,Write-In,0,0,0,0
+Iosco,"Plainfield Township, Precinct 2",Attorney General,,DEM,Eli Savit,371,0,11,382
+Iosco,"Plainfield Township, Precinct 2",Attorney General,,REP,Doug Lloyd,748,0,28,776
+Iosco,"Plainfield Township, Precinct 2",Attorney General,,LIB,Jason Dye,13,0,0,13
+Iosco,"Plainfield Township, Precinct 2",Attorney General,,UST,John Perry Ludtke Jr.,14,0,0,14
+Iosco,"Plainfield Township, Precinct 2",Attorney General,,GRN,Jeff Polonowski,4,0,0,4
+Iosco,"Plainfield Township, Precinct 2",Attorney General,,NLP,Doug Dern,4,0,0,4
+Iosco,"Plainfield Township, Precinct 2",Attorney General,,,Write-In,1,0,0,1
+Iosco,"Plainfield Township, Precinct 2",U.S. Senate,,DEM,Abdul El-Sayed,370,0,11,381
+Iosco,"Plainfield Township, Precinct 2",U.S. Senate,,REP,Mike Rogers,768,0,28,796
+Iosco,"Plainfield Township, Precinct 2",U.S. Senate,,LIB,Lydia Christensen,11,0,0,11
+Iosco,"Plainfield Township, Precinct 2",U.S. Senate,,UST,Tim Long,10,0,0,10
+Iosco,"Plainfield Township, Precinct 2",U.S. Senate,,GRN,Douglas P. Marsh,0,0,0,0
+Iosco,"Plainfield Township, Precinct 2",U.S. Senate,,NLP,Walter P. Kristy,5,0,0,5
+Iosco,"Plainfield Township, Precinct 2",U.S. Senate,,,Write-In,0,0,0,0
+Iosco,"Plainfield Township, Precinct 2",U.S. House,1,DEM,Callie Barr,391,0,12,403
+Iosco,"Plainfield Township, Precinct 2",U.S. House,1,REP,Jack Bergman,732,0,27,759
+Iosco,"Plainfield Township, Precinct 2",U.S. House,1,LIB,Arnett Satterla,10,0,0,10
+Iosco,"Plainfield Township, Precinct 2",U.S. House,1,UST,Doc Kovaly,7,0,0,7
+Iosco,"Plainfield Township, Precinct 2",U.S. House,1,GRN,LaVeta Davenport,0,0,0,0
+Iosco,"Plainfield Township, Precinct 2",U.S. House,1,WCP,Liz Hakola,13,0,0,13
+Iosco,"Plainfield Township, Precinct 2",U.S. House,1,NPA,Zebulon Featherly,3,0,0,3
+Iosco,"Plainfield Township, Precinct 2",U.S. House,1,,Write-In,2,0,0,2
+Iosco,"Plainfield Township, Precinct 2",State Senate,36,DEM,Mark W. Yonkman,370,0,11,381
+Iosco,"Plainfield Township, Precinct 2",State Senate,36,REP,Michele Hoitenga,771,0,28,799
+Iosco,"Plainfield Township, Precinct 2",State Senate,36,,Write-In,3,0,0,3
+Iosco,"Plainfield Township, Precinct 2",State House,99,DEM,David Forgione,352,0,11,363
+Iosco,"Plainfield Township, Precinct 2",State House,99,REP,Mike Hoadley,774,0,28,802
+Iosco,"Plainfield Township, Precinct 2",State House,99,LIB,Steven Jacob Lull,16,0,0,16
+Iosco,"Plainfield Township, Precinct 2",State House,99,,Write-In,2,0,0,2
+Iosco,"Plainfield Township, Precinct 2",State Board of Education,,DEM,Judith Pritchett,351,0,9,360
+Iosco,"Plainfield Township, Precinct 2",State Board of Education,,DEM,Tiffany Tilley,363,0,11,374
+Iosco,"Plainfield Township, Precinct 2",State Board of Education,,REP,Terence Collins,715,0,27,742
+Iosco,"Plainfield Township, Precinct 2",State Board of Education,,REP,Bree Moeggenberg,684,0,27,711
+Iosco,"Plainfield Township, Precinct 2",State Board of Education,,LIB,Charles Essner,14,0,0,14
+Iosco,"Plainfield Township, Precinct 2",State Board of Education,,UST,William Mohr II,12,0,0,12
+Iosco,"Plainfield Township, Precinct 2",State Board of Education,,UST,Christine C. Schwartz,20,0,0,20
+Iosco,"Plainfield Township, Precinct 2",State Board of Education,,GRN,Wissam Charafeddine,3,0,0,3
+Iosco,"Plainfield Township, Precinct 2",State Board of Education,,WCP,Mary Anne Hering,35,0,1,36
+Iosco,"Plainfield Township, Precinct 2",State Board of Education,,NLP,Kelli Monroe,9,0,0,9
+Iosco,"Plainfield Township, Precinct 2",State Board of Education,,,Write-In,3,0,0,3
+Iosco,"Plainfield Township, Precinct 2",Regent of the University of Michigan,,DEM,Paul Brown,366,0,11,377
+Iosco,"Plainfield Township, Precinct 2",Regent of the University of Michigan,,DEM,Amir Makled,314,0,10,324
+Iosco,"Plainfield Township, Precinct 2",Regent of the University of Michigan,,REP,Lena Epstein,697,0,27,724
+Iosco,"Plainfield Township, Precinct 2",Regent of the University of Michigan,,REP,Michael Schostak,713,0,27,740
+Iosco,"Plainfield Township, Precinct 2",Regent of the University of Michigan,,LIB,Andrew Chadderdon,24,0,0,24
+Iosco,"Plainfield Township, Precinct 2",Regent of the University of Michigan,,UST,Kyle Maas,37,0,0,37
+Iosco,"Plainfield Township, Precinct 2",Regent of the University of Michigan,,,Write-In,5,0,0,5
+Iosco,"Plainfield Township, Precinct 2",Trustee of Michigan State University,,DEM,Brianna Scott,353,0,9,362
+Iosco,"Plainfield Township, Precinct 2",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,337,0,10,347
+Iosco,"Plainfield Township, Precinct 2",Trustee of Michigan State University,,REP,Julie Maday,685,0,26,711
+Iosco,"Plainfield Township, Precinct 2",Trustee of Michigan State University,,REP,Roger Victory,695,0,26,721
+Iosco,"Plainfield Township, Precinct 2",Trustee of Michigan State University,,LIB,Daniel R. Patterson,19,0,0,19
+Iosco,"Plainfield Township, Precinct 2",Trustee of Michigan State University,,LIB,Will Tyler White,12,0,0,12
+Iosco,"Plainfield Township, Precinct 2",Trustee of Michigan State University,,UST,Janet Sanger,28,0,0,28
+Iosco,"Plainfield Township, Precinct 2",Trustee of Michigan State University,,UST,John Sanger,26,0,0,26
+Iosco,"Plainfield Township, Precinct 2",Trustee of Michigan State University,,GRN,John Anthony La Pietra,5,0,1,6
+Iosco,"Plainfield Township, Precinct 2",Trustee of Michigan State University,,WCP,Yaz Ozbek,15,0,1,16
+Iosco,"Plainfield Township, Precinct 2",Trustee of Michigan State University,,,Write-In,3,0,0,3
+Iosco,"Plainfield Township, Precinct 2",Governor of Wayne State University,,DEM,Shereef Akeel,315,0,9,324
+Iosco,"Plainfield Township, Precinct 2",Governor of Wayne State University,,DEM,Richard Mack,341,0,10,351
+Iosco,"Plainfield Township, Precinct 2",Governor of Wayne State University,,REP,Andy Anuzis,673,0,26,699
+Iosco,"Plainfield Township, Precinct 2",Governor of Wayne State University,,REP,Christa Murphy,703,0,26,729
+Iosco,"Plainfield Township, Precinct 2",Governor of Wayne State University,,LIB,Alex Avery,23,0,0,23
+Iosco,"Plainfield Township, Precinct 2",Governor of Wayne State University,,LIB,Jami Van Alstine,14,0,0,14
+Iosco,"Plainfield Township, Precinct 2",Governor of Wayne State University,,UST,Jeff McDonald,23,0,0,23
+Iosco,"Plainfield Township, Precinct 2",Governor of Wayne State University,,GRN,Paul M. Ragan,9,0,0,9
+Iosco,"Plainfield Township, Precinct 2",Governor of Wayne State University,,WCP,Suzanne Roehrig,42,0,2,44
+Iosco,"Plainfield Township, Precinct 2",Governor of Wayne State University,,NLP,Kathleen Oakford,8,0,0,8
+Iosco,"Plainfield Township, Precinct 2",Governor of Wayne State University,,,Write-In,3,0,0,3
+Iosco,"Plainfield Township, Precinct 2",Justice of Supreme Court,,,Megan Kathleen Cavanagh,457,0,14,471
+Iosco,"Plainfield Township, Precinct 2",Justice of Supreme Court,,,Noah P. Hood,324,0,9,333
+Iosco,"Plainfield Township, Precinct 2",Justice of Supreme Court,,,Thomas W. Howe,165,0,6,171
+Iosco,"Plainfield Township, Precinct 2",Justice of Supreme Court,,,Casandra Morse-Bills,287,0,3,290
+Iosco,"Plainfield Township, Precinct 2",Justice of Supreme Court,,,Michael Warren,254,0,3,257
+Iosco,"Plainfield Township, Precinct 2",Justice of Supreme Court,,,Jody White,96,0,0,96
+Iosco,"Plainfield Township, Precinct 2",Justice of Supreme Court,,,Write-In,5,0,0,5
+Iosco,"Plainfield Township, Precinct 2",Judge of Court of Appeals 4th District,,,Michael J. Kelly,626,0,15,641
+Iosco,"Plainfield Township, Precinct 2",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,493,0,7,500
+Iosco,"Plainfield Township, Precinct 2",Judge of Court of Appeals 4th District,,,Michelle M. Rick,489,0,8,497
+Iosco,"Plainfield Township, Precinct 2",Judge of Court of Appeals 4th District,,,Write-In,18,0,0,18
+Iosco,"Plainfield Township, Precinct 2",Hale Area Schools Board Member,,,Valerie Cryderman,646,0,18,664
+Iosco,"Plainfield Township, Precinct 2",Hale Area Schools Board Member,,,Karol K. Shellenbarger,779,0,21,800
+Iosco,"Plainfield Township, Precinct 2",Hale Area Schools Board Member,,,Write-In,13,0,0,13
+Iosco,"Plainfield Township, Precinct 2",State Proposal 2026-1,,,Yes,299,0,4,303
+Iosco,"Plainfield Township, Precinct 2",State Proposal 2026-1,,,No,791,0,24,815
+Iosco,"Plainfield Township, Precinct 2",State Proposal 2026-2,,,Yes,851,0,20,871
+Iosco,"Plainfield Township, Precinct 2",State Proposal 2026-2,,,No,251,0,10,261
+Iosco,"Plainfield Township, Precinct 2",Hale Area Schools Operating Millage Proposal,,,Yes,605,0,15,620
+Iosco,"Plainfield Township, Precinct 2",Hale Area Schools Operating Millage Proposal,,,No,515,0,17,532
+Iosco,"Reno Township, Precinct 1",Ballots Cast,,,,,,,284
+Iosco,"Reno Township, Precinct 1",Straight Party,,DEM,Democratic Party,47,0,0,47
+Iosco,"Reno Township, Precinct 1",Straight Party,,REP,Republican Party,110,0,4,114
+Iosco,"Reno Township, Precinct 1",Straight Party,,LIB,Libertarian Party,1,0,0,1
+Iosco,"Reno Township, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,0,0,0,0
+Iosco,"Reno Township, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"Reno Township, Precinct 1",Straight Party,,WCP,Working Class Party,1,0,0,1
+Iosco,"Reno Township, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"Reno Township, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,99,0,1,100
+Iosco,"Reno Township, Precinct 1",Governor,,REP,John James/Jay DeBoyer,165,0,6,171
+Iosco,"Reno Township, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,8,0,0,8
+Iosco,"Reno Township, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,1,0,0,1
+Iosco,"Reno Township, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,1,0,0,1
+Iosco,"Reno Township, Precinct 1",Governor,,,Write-In,0,0,0,0
+Iosco,"Reno Township, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,97,0,1,98
+Iosco,"Reno Township, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,169,0,6,175
+Iosco,"Reno Township, Precinct 1",Secretary of State,,LIB,Christine Sloan,3,0,0,3
+Iosco,"Reno Township, Precinct 1",Secretary of State,,UST,Scott E. Aughney,3,0,0,3
+Iosco,"Reno Township, Precinct 1",Secretary of State,,GRN,Eric Borregard,0,0,0,0
+Iosco,"Reno Township, Precinct 1",Secretary of State,,,Write-In,0,0,0,0
+Iosco,"Reno Township, Precinct 1",Attorney General,,DEM,Eli Savit,83,0,1,84
+Iosco,"Reno Township, Precinct 1",Attorney General,,REP,Doug Lloyd,176,0,6,182
+Iosco,"Reno Township, Precinct 1",Attorney General,,LIB,Jason Dye,4,0,0,4
+Iosco,"Reno Township, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,4,0,0,4
+Iosco,"Reno Township, Precinct 1",Attorney General,,GRN,Jeff Polonowski,0,0,0,0
+Iosco,"Reno Township, Precinct 1",Attorney General,,NLP,Doug Dern,0,0,0,0
+Iosco,"Reno Township, Precinct 1",Attorney General,,,Write-In,1,0,0,1
+Iosco,"Reno Township, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,85,0,1,86
+Iosco,"Reno Township, Precinct 1",U.S. Senate,,REP,Mike Rogers,172,0,6,178
+Iosco,"Reno Township, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,6,0,0,6
+Iosco,"Reno Township, Precinct 1",U.S. Senate,,UST,Tim Long,5,0,0,5
+Iosco,"Reno Township, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,1,0,0,1
+Iosco,"Reno Township, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,0,0,0,0
+Iosco,"Reno Township, Precinct 1",U.S. Senate,,,Write-In,0,0,0,0
+Iosco,"Reno Township, Precinct 1",U.S. House,1,DEM,Callie Barr,92,0,1,93
+Iosco,"Reno Township, Precinct 1",U.S. House,1,REP,Jack Bergman,171,0,6,177
+Iosco,"Reno Township, Precinct 1",U.S. House,1,LIB,Arnett Satterla,2,0,0,2
+Iosco,"Reno Township, Precinct 1",U.S. House,1,UST,Doc Kovaly,1,0,0,1
+Iosco,"Reno Township, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,1,0,0,1
+Iosco,"Reno Township, Precinct 1",U.S. House,1,WCP,Liz Hakola,2,0,0,2
+Iosco,"Reno Township, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,1,0,0,1
+Iosco,"Reno Township, Precinct 1",U.S. House,1,,Write-In,0,0,0,0
+Iosco,"Reno Township, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,86,0,1,87
+Iosco,"Reno Township, Precinct 1",State Senate,36,REP,Michele Hoitenga,179,0,6,185
+Iosco,"Reno Township, Precinct 1",State Senate,36,,Write-In,0,0,0,0
+Iosco,"Reno Township, Precinct 1",State House,99,DEM,David Forgione,81,0,1,82
+Iosco,"Reno Township, Precinct 1",State House,99,REP,Mike Hoadley,181,0,6,187
+Iosco,"Reno Township, Precinct 1",State House,99,LIB,Steven Jacob Lull,3,0,0,3
+Iosco,"Reno Township, Precinct 1",State House,99,,Write-In,0,0,0,0
+Iosco,"Reno Township, Precinct 1",State Board of Education,,DEM,Judith Pritchett,83,0,1,84
+Iosco,"Reno Township, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,83,0,1,84
+Iosco,"Reno Township, Precinct 1",State Board of Education,,REP,Terence Collins,159,0,6,165
+Iosco,"Reno Township, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,154,0,5,159
+Iosco,"Reno Township, Precinct 1",State Board of Education,,LIB,Charles Essner,4,0,0,4
+Iosco,"Reno Township, Precinct 1",State Board of Education,,UST,William Mohr II,2,0,0,2
+Iosco,"Reno Township, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,5,0,0,5
+Iosco,"Reno Township, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,0,0,0,0
+Iosco,"Reno Township, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,6,0,0,6
+Iosco,"Reno Township, Precinct 1",State Board of Education,,NLP,Kelli Monroe,1,0,0,1
+Iosco,"Reno Township, Precinct 1",State Board of Education,,,Write-In,2,0,0,2
+Iosco,"Reno Township, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,82,0,1,83
+Iosco,"Reno Township, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,77,0,1,78
+Iosco,"Reno Township, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,157,0,5,162
+Iosco,"Reno Township, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,156,0,6,162
+Iosco,"Reno Township, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,6,0,0,6
+Iosco,"Reno Township, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,9,0,0,9
+Iosco,"Reno Township, Precinct 1",Regent of the University of Michigan,,,Write-In,2,0,0,2
+Iosco,"Reno Township, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,84,0,1,85
+Iosco,"Reno Township, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,81,0,1,82
+Iosco,"Reno Township, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,153,0,5,158
+Iosco,"Reno Township, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,160,0,6,166
+Iosco,"Reno Township, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,2,0,0,2
+Iosco,"Reno Township, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,3,0,0,3
+Iosco,"Reno Township, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,2,0,0,2
+Iosco,"Reno Township, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,2,0,0,2
+Iosco,"Reno Township, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,1,0,0,1
+Iosco,"Reno Township, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,3,0,0,3
+Iosco,"Reno Township, Precinct 1",Trustee of Michigan State University,,,Write-In,2,0,0,2
+Iosco,"Reno Township, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,77,0,1,78
+Iosco,"Reno Township, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,81,0,1,82
+Iosco,"Reno Township, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,150,0,5,155
+Iosco,"Reno Township, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,157,0,6,163
+Iosco,"Reno Township, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,3,0,0,3
+Iosco,"Reno Township, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,3,0,0,3
+Iosco,"Reno Township, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,6,0,0,6
+Iosco,"Reno Township, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,0,0,0,0
+Iosco,"Reno Township, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,3,0,0,3
+Iosco,"Reno Township, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,1,0,0,1
+Iosco,"Reno Township, Precinct 1",Governor of Wayne State University,,,Write-In,2,0,0,2
+Iosco,"Reno Township, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,109,0,3,112
+Iosco,"Reno Township, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,86,0,1,87
+Iosco,"Reno Township, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,20,0,0,20
+Iosco,"Reno Township, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,50,0,1,51
+Iosco,"Reno Township, Precinct 1",Justice of Supreme Court,,,Michael Warren,63,0,1,64
+Iosco,"Reno Township, Precinct 1",Justice of Supreme Court,,,Jody White,21,0,0,21
+Iosco,"Reno Township, Precinct 1",Justice of Supreme Court,,,Write-In,1,0,0,1
+Iosco,"Reno Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,131,0,3,134
+Iosco,"Reno Township, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,101,0,3,104
+Iosco,"Reno Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,98,0,2,100
+Iosco,"Reno Township, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,4,0,0,4
+Iosco,"Reno Township, Precinct 1",Hale Area Schools Board Member,,,Valerie Cryderman,73,0,2,75
+Iosco,"Reno Township, Precinct 1",Hale Area Schools Board Member,,,Karol K. Shellenbarger,73,0,2,75
+Iosco,"Reno Township, Precinct 1",Hale Area Schools Board Member,,,Write-In,3,0,0,3
+Iosco,"Reno Township, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Anne Mervyn,107,0,3,110
+Iosco,"Reno Township, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Michele Thorson,80,0,4,84
+Iosco,"Reno Township, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Write-In,2,0,0,2
+Iosco,"Reno Township, Precinct 1",Whittemore-Prescott Area Schools Board Member Partial Term Ending 12/31/2028,,,Gary L. Gillings,123,0,4,127
+Iosco,"Reno Township, Precinct 1",Whittemore-Prescott Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,2,0,0,2
+Iosco,"Reno Township, Precinct 1",State Proposal 2026-1,,,Yes,62,0,1,63
+Iosco,"Reno Township, Precinct 1",State Proposal 2026-1,,,No,188,0,5,193
+Iosco,"Reno Township, Precinct 1",State Proposal 2026-2,,,Yes,188,0,3,191
+Iosco,"Reno Township, Precinct 1",State Proposal 2026-2,,,No,61,0,3,64
+Iosco,"Reno Township, Precinct 1",Hale Area Schools Operating Millage Proposal,,,Yes,50,0,1,51
+Iosco,"Reno Township, Precinct 1",Hale Area Schools Operating Millage Proposal,,,No,54,0,1,55
+Iosco,"Sherman Township, Precinct 1",Ballots Cast,,,,,,,228
+Iosco,"Sherman Township, Precinct 1",Straight Party,,DEM,Democratic Party,14,0,1,15
+Iosco,"Sherman Township, Precinct 1",Straight Party,,REP,Republican Party,58,0,11,69
+Iosco,"Sherman Township, Precinct 1",Straight Party,,LIB,Libertarian Party,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Straight Party,,WCP,Working Class Party,3,0,0,3
+Iosco,"Sherman Township, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,59,0,5,64
+Iosco,"Sherman Township, Precinct 1",Governor,,REP,John James/Jay DeBoyer,142,0,14,156
+Iosco,"Sherman Township, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,4,0,0,4
+Iosco,"Sherman Township, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,3,0,0,3
+Iosco,"Sherman Township, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Governor,,,Write-In,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,52,0,6,58
+Iosco,"Sherman Township, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,139,0,13,152
+Iosco,"Sherman Township, Precinct 1",Secretary of State,,LIB,Christine Sloan,9,0,0,9
+Iosco,"Sherman Township, Precinct 1",Secretary of State,,UST,Scott E. Aughney,4,0,0,4
+Iosco,"Sherman Township, Precinct 1",Secretary of State,,GRN,Eric Borregard,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Secretary of State,,,Write-In,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Attorney General,,DEM,Eli Savit,53,0,6,59
+Iosco,"Sherman Township, Precinct 1",Attorney General,,REP,Doug Lloyd,142,0,13,155
+Iosco,"Sherman Township, Precinct 1",Attorney General,,LIB,Jason Dye,2,0,0,2
+Iosco,"Sherman Township, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,3,0,0,3
+Iosco,"Sherman Township, Precinct 1",Attorney General,,GRN,Jeff Polonowski,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Attorney General,,NLP,Doug Dern,2,0,0,2
+Iosco,"Sherman Township, Precinct 1",Attorney General,,,Write-In,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,49,0,5,54
+Iosco,"Sherman Township, Precinct 1",U.S. Senate,,REP,Mike Rogers,148,0,14,162
+Iosco,"Sherman Township, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,4,0,0,4
+Iosco,"Sherman Township, Precinct 1",U.S. Senate,,UST,Tim Long,5,0,0,5
+Iosco,"Sherman Township, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",U.S. Senate,,,Write-In,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",U.S. House,1,DEM,Callie Barr,52,0,7,59
+Iosco,"Sherman Township, Precinct 1",U.S. House,1,REP,Jack Bergman,143,0,12,155
+Iosco,"Sherman Township, Precinct 1",U.S. House,1,LIB,Arnett Satterla,2,0,0,2
+Iosco,"Sherman Township, Precinct 1",U.S. House,1,UST,Doc Kovaly,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",U.S. House,1,WCP,Liz Hakola,6,0,0,6
+Iosco,"Sherman Township, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",U.S. House,1,,Write-In,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,53,0,6,59
+Iosco,"Sherman Township, Precinct 1",State Senate,36,REP,Michele Hoitenga,144,0,13,157
+Iosco,"Sherman Township, Precinct 1",State Senate,36,,Write-In,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",State House,99,DEM,David Forgione,44,0,5,49
+Iosco,"Sherman Township, Precinct 1",State House,99,REP,Mike Hoadley,154,0,13,167
+Iosco,"Sherman Township, Precinct 1",State House,99,LIB,Steven Jacob Lull,6,0,0,6
+Iosco,"Sherman Township, Precinct 1",State House,99,,Write-In,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",State Board of Education,,DEM,Judith Pritchett,48,0,7,55
+Iosco,"Sherman Township, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,42,0,5,47
+Iosco,"Sherman Township, Precinct 1",State Board of Education,,REP,Terence Collins,127,0,13,140
+Iosco,"Sherman Township, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,120,0,12,132
+Iosco,"Sherman Township, Precinct 1",State Board of Education,,LIB,Charles Essner,5,0,0,5
+Iosco,"Sherman Township, Precinct 1",State Board of Education,,UST,William Mohr II,6,0,0,6
+Iosco,"Sherman Township, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,4,0,0,4
+Iosco,"Sherman Township, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,10,0,0,10
+Iosco,"Sherman Township, Precinct 1",State Board of Education,,NLP,Kelli Monroe,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",State Board of Education,,,Write-In,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,49,0,7,56
+Iosco,"Sherman Township, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,36,0,4,40
+Iosco,"Sherman Township, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,122,0,13,135
+Iosco,"Sherman Township, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,123,0,12,135
+Iosco,"Sherman Township, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,7,0,0,7
+Iosco,"Sherman Township, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,8,0,0,8
+Iosco,"Sherman Township, Precinct 1",Regent of the University of Michigan,,,Write-In,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,48,0,7,55
+Iosco,"Sherman Township, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,40,0,5,45
+Iosco,"Sherman Township, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,126,0,13,139
+Iosco,"Sherman Township, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,126,0,12,138
+Iosco,"Sherman Township, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,3,0,0,3
+Iosco,"Sherman Township, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,6,0,0,6
+Iosco,"Sherman Township, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,4,0,0,4
+Iosco,"Sherman Township, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,6,0,0,6
+Iosco,"Sherman Township, Precinct 1",Trustee of Michigan State University,,,Write-In,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,36,0,6,42
+Iosco,"Sherman Township, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,52,0,6,58
+Iosco,"Sherman Township, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,122,0,12,134
+Iosco,"Sherman Township, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,123,0,13,136
+Iosco,"Sherman Township, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,4,0,0,4
+Iosco,"Sherman Township, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,5,0,0,5
+Iosco,"Sherman Township, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,7,0,0,7
+Iosco,"Sherman Township, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",Governor of Wayne State University,,,Write-In,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Sherman Township Supervisor,,REP,Neil Jordan,65,0,11,76
+Iosco,"Sherman Township, Precinct 1",Sherman Township Supervisor,,NPA,Anthony Coffey,63,0,7,70
+Iosco,"Sherman Township, Precinct 1",Sherman Township Supervisor,,NPA,Samantha Strauer,74,0,1,75
+Iosco,"Sherman Township, Precinct 1",Sherman Township Supervisor,,,Write-In,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",Sherman Township Treasurer,,REP,Karen Murringer,97,0,13,110
+Iosco,"Sherman Township, Precinct 1",Sherman Township Treasurer,,NPA,Liam Strauer,102,0,6,108
+Iosco,"Sherman Township, Precinct 1",Sherman Township Treasurer,,,Write-In,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,78,0,8,86
+Iosco,"Sherman Township, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,54,0,6,60
+Iosco,"Sherman Township, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,12,0,1,13
+Iosco,"Sherman Township, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,26,0,0,26
+Iosco,"Sherman Township, Precinct 1",Justice of Supreme Court,,,Michael Warren,61,0,2,63
+Iosco,"Sherman Township, Precinct 1",Justice of Supreme Court,,,Jody White,39,0,1,40
+Iosco,"Sherman Township, Precinct 1",Justice of Supreme Court,,,Write-In,1,0,0,1
+Iosco,"Sherman Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,125,0,6,131
+Iosco,"Sherman Township, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,65,0,5,70
+Iosco,"Sherman Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,68,0,4,72
+Iosco,"Sherman Township, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,3,0,0,3
+Iosco,"Sherman Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Andrea Balliet,10,0,3,13
+Iosco,"Sherman Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,George Botos,34,0,2,36
+Iosco,"Sherman Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Ami Edmonds,35,0,4,39
+Iosco,"Sherman Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Anissa Emery,27,0,3,30
+Iosco,"Sherman Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Fred M. Frye,16,0,2,18
+Iosco,"Sherman Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Amy L. Jenkins,46,0,2,48
+Iosco,"Sherman Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Write-In,3,0,0,3
+Iosco,"Sherman Township, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Anne Mervyn,59,0,3,62
+Iosco,"Sherman Township, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Michele Thorson,53,0,1,54
+Iosco,"Sherman Township, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Write-In,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Anthony Lesko,54,0,6,60
+Iosco,"Sherman Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,2,0,1,3
+Iosco,"Sherman Township, Precinct 1",Whittemore-Prescott Area Schools Board Member Partial Term Ending 12/31/2028,,,Gary L. Gillings,77,0,4,81
+Iosco,"Sherman Township, Precinct 1",Whittemore-Prescott Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,0,0,0,0
+Iosco,"Sherman Township, Precinct 1",State Proposal 2026-1,,,Yes,43,0,7,50
+Iosco,"Sherman Township, Precinct 1",State Proposal 2026-1,,,No,135,0,9,144
+Iosco,"Sherman Township, Precinct 1",State Proposal 2026-2,,,Yes,118,0,16,134
+Iosco,"Sherman Township, Precinct 1",State Proposal 2026-2,,,No,62,0,1,63
+Iosco,"Tawas Township, Precinct 1",Ballots Cast,,,,,,,917
+Iosco,"Tawas Township, Precinct 1",Straight Party,,DEM,Democratic Party,110,0,41,151
+Iosco,"Tawas Township, Precinct 1",Straight Party,,REP,Republican Party,335,0,133,468
+Iosco,"Tawas Township, Precinct 1",Straight Party,,LIB,Libertarian Party,2,0,1,3
+Iosco,"Tawas Township, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",Straight Party,,WCP,Working Class Party,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,189,0,65,254
+Iosco,"Tawas Township, Precinct 1",Governor,,REP,John James/Jay DeBoyer,447,0,195,642
+Iosco,"Tawas Township, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,9,0,3,12
+Iosco,"Tawas Township, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,2,0,1,3
+Iosco,"Tawas Township, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,0,0,1,1
+Iosco,"Tawas Township, Precinct 1",Governor,,,Write-In,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,182,0,64,246
+Iosco,"Tawas Township, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,441,0,194,635
+Iosco,"Tawas Township, Precinct 1",Secretary of State,,LIB,Christine Sloan,11,0,4,15
+Iosco,"Tawas Township, Precinct 1",Secretary of State,,UST,Scott E. Aughney,3,0,0,3
+Iosco,"Tawas Township, Precinct 1",Secretary of State,,GRN,Eric Borregard,1,0,0,1
+Iosco,"Tawas Township, Precinct 1",Secretary of State,,,Write-In,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",Attorney General,,DEM,Eli Savit,173,0,63,236
+Iosco,"Tawas Township, Precinct 1",Attorney General,,REP,Doug Lloyd,446,0,192,638
+Iosco,"Tawas Township, Precinct 1",Attorney General,,LIB,Jason Dye,6,0,3,9
+Iosco,"Tawas Township, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,2,0,1,3
+Iosco,"Tawas Township, Precinct 1",Attorney General,,GRN,Jeff Polonowski,2,0,0,2
+Iosco,"Tawas Township, Precinct 1",Attorney General,,NLP,Doug Dern,1,0,1,2
+Iosco,"Tawas Township, Precinct 1",Attorney General,,,Write-In,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,173,0,62,235
+Iosco,"Tawas Township, Precinct 1",U.S. Senate,,REP,Mike Rogers,460,0,195,655
+Iosco,"Tawas Township, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,9,0,3,12
+Iosco,"Tawas Township, Precinct 1",U.S. Senate,,UST,Tim Long,3,0,0,3
+Iosco,"Tawas Township, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,2,0,0,2
+Iosco,"Tawas Township, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,0,0,3,3
+Iosco,"Tawas Township, Precinct 1",U.S. Senate,,,Write-In,1,0,0,1
+Iosco,"Tawas Township, Precinct 1",U.S. House,1,DEM,Callie Barr,178,0,67,245
+Iosco,"Tawas Township, Precinct 1",U.S. House,1,REP,Jack Bergman,444,0,191,635
+Iosco,"Tawas Township, Precinct 1",U.S. House,1,LIB,Arnett Satterla,4,0,2,6
+Iosco,"Tawas Township, Precinct 1",U.S. House,1,UST,Doc Kovaly,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,1,0,0,1
+Iosco,"Tawas Township, Precinct 1",U.S. House,1,WCP,Liz Hakola,3,0,2,5
+Iosco,"Tawas Township, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,1,0,1,2
+Iosco,"Tawas Township, Precinct 1",U.S. House,1,,Write-In,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,172,0,65,237
+Iosco,"Tawas Township, Precinct 1",State Senate,36,REP,Michele Hoitenga,453,0,195,648
+Iosco,"Tawas Township, Precinct 1",State Senate,36,,Write-In,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",State House,99,DEM,David Forgione,160,0,62,222
+Iosco,"Tawas Township, Precinct 1",State House,99,REP,Mike Hoadley,466,0,195,661
+Iosco,"Tawas Township, Precinct 1",State House,99,LIB,Steven Jacob Lull,8,0,4,12
+Iosco,"Tawas Township, Precinct 1",State House,99,,Write-In,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",State Board of Education,,DEM,Judith Pritchett,161,0,63,224
+Iosco,"Tawas Township, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,164,0,64,228
+Iosco,"Tawas Township, Precinct 1",State Board of Education,,REP,Terence Collins,427,0,175,602
+Iosco,"Tawas Township, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,423,0,175,598
+Iosco,"Tawas Township, Precinct 1",State Board of Education,,LIB,Charles Essner,8,0,5,13
+Iosco,"Tawas Township, Precinct 1",State Board of Education,,UST,William Mohr II,4,0,4,8
+Iosco,"Tawas Township, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,7,0,1,8
+Iosco,"Tawas Township, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,1,0,0,1
+Iosco,"Tawas Township, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,9,0,5,14
+Iosco,"Tawas Township, Precinct 1",State Board of Education,,NLP,Kelli Monroe,6,0,3,9
+Iosco,"Tawas Township, Precinct 1",State Board of Education,,,Write-In,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,167,0,66,233
+Iosco,"Tawas Township, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,145,0,58,203
+Iosco,"Tawas Township, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,418,0,177,595
+Iosco,"Tawas Township, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,431,0,174,605
+Iosco,"Tawas Township, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,8,0,9,17
+Iosco,"Tawas Township, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,10,0,9,19
+Iosco,"Tawas Township, Precinct 1",Regent of the University of Michigan,,,Write-In,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,161,0,62,223
+Iosco,"Tawas Township, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,151,0,58,209
+Iosco,"Tawas Township, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,423,0,178,601
+Iosco,"Tawas Township, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,422,0,181,603
+Iosco,"Tawas Township, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,7,0,5,12
+Iosco,"Tawas Township, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,6,0,4,10
+Iosco,"Tawas Township, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,5,0,6,11
+Iosco,"Tawas Township, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,5,0,1,6
+Iosco,"Tawas Township, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,0,0,0,0
+Iosco,"Tawas Township, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,4,0,1,5
+Iosco,"Tawas Township, Precinct 1",Trustee of Michigan State University,,,Write-In,1,0,0,1
+Iosco,"Tawas Township, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,145,0,57,202
+Iosco,"Tawas Township, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,165,0,59,224
+Iosco,"Tawas Township, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,416,0,174,590
+Iosco,"Tawas Township, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,418,0,177,595
+Iosco,"Tawas Township, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,6,0,6,12
+Iosco,"Tawas Township, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,6,0,7,13
+Iosco,"Tawas Township, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,4,0,1,5
+Iosco,"Tawas Township, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,1,0,2,3
+Iosco,"Tawas Township, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,9,0,3,12
+Iosco,"Tawas Township, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,2,0,3,5
+Iosco,"Tawas Township, Precinct 1",Governor of Wayne State University,,,Write-In,1,0,0,1
+Iosco,"Tawas Township, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,285,0,95,380
+Iosco,"Tawas Township, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,230,0,75,305
+Iosco,"Tawas Township, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,48,0,21,69
+Iosco,"Tawas Township, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,116,0,52,168
+Iosco,"Tawas Township, Precinct 1",Justice of Supreme Court,,,Michael Warren,91,0,61,152
+Iosco,"Tawas Township, Precinct 1",Justice of Supreme Court,,,Jody White,53,0,28,81
+Iosco,"Tawas Township, Precinct 1",Justice of Supreme Court,,,Write-In,4,0,0,4
+Iosco,"Tawas Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,359,0,148,507
+Iosco,"Tawas Township, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,243,0,97,340
+Iosco,"Tawas Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,258,0,94,352
+Iosco,"Tawas Township, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,6,0,0,6
+Iosco,"Tawas Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Andrea Balliet,133,0,46,179
+Iosco,"Tawas Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,George Botos,324,0,117,441
+Iosco,"Tawas Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Ami Edmonds,252,0,98,350
+Iosco,"Tawas Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Anissa Emery,143,0,63,206
+Iosco,"Tawas Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Fred M. Frye,198,0,88,286
+Iosco,"Tawas Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Amy L. Jenkins,224,0,95,319
+Iosco,"Tawas Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Write-In,8,0,0,8
+Iosco,"Tawas Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Anthony Lesko,401,0,151,552
+Iosco,"Tawas Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,9,0,0,9
+Iosco,"Tawas Township, Precinct 1",State Proposal 2026-1,,,Yes,141,0,69,210
+Iosco,"Tawas Township, Precinct 1",State Proposal 2026-1,,,No,458,0,175,633
+Iosco,"Tawas Township, Precinct 1",State Proposal 2026-2,,,Yes,457,0,188,645
+Iosco,"Tawas Township, Precinct 1",State Proposal 2026-2,,,No,151,0,57,208
+Iosco,"Wilber Township, Precinct 1",Ballots Cast,,,,,,,463
+Iosco,"Wilber Township, Precinct 1",Straight Party,,DEM,Democratic Party,70,0,8,78
+Iosco,"Wilber Township, Precinct 1",Straight Party,,REP,Republican Party,160,0,27,187
+Iosco,"Wilber Township, Precinct 1",Straight Party,,LIB,Libertarian Party,1,0,0,1
+Iosco,"Wilber Township, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,1,0,0,1
+Iosco,"Wilber Township, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",Straight Party,,WCP,Working Class Party,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,154,0,14,168
+Iosco,"Wilber Township, Precinct 1",Governor,,REP,John James/Jay DeBoyer,248,0,37,285
+Iosco,"Wilber Township, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,3,0,0,3
+Iosco,"Wilber Township, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,3,0,0,3
+Iosco,"Wilber Township, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,1,0,0,1
+Iosco,"Wilber Township, Precinct 1",Governor,,,Write-In,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,149,0,15,164
+Iosco,"Wilber Township, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,244,0,36,280
+Iosco,"Wilber Township, Precinct 1",Secretary of State,,LIB,Christine Sloan,6,0,0,6
+Iosco,"Wilber Township, Precinct 1",Secretary of State,,UST,Scott E. Aughney,7,0,0,7
+Iosco,"Wilber Township, Precinct 1",Secretary of State,,GRN,Eric Borregard,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",Secretary of State,,,Write-In,1,0,0,1
+Iosco,"Wilber Township, Precinct 1",Attorney General,,DEM,Eli Savit,137,0,13,150
+Iosco,"Wilber Township, Precinct 1",Attorney General,,REP,Doug Lloyd,253,0,36,289
+Iosco,"Wilber Township, Precinct 1",Attorney General,,LIB,Jason Dye,7,0,1,8
+Iosco,"Wilber Township, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,3,0,0,3
+Iosco,"Wilber Township, Precinct 1",Attorney General,,GRN,Jeff Polonowski,2,0,0,2
+Iosco,"Wilber Township, Precinct 1",Attorney General,,NLP,Doug Dern,2,0,0,2
+Iosco,"Wilber Township, Precinct 1",Attorney General,,,Write-In,1,0,0,1
+Iosco,"Wilber Township, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,136,0,12,148
+Iosco,"Wilber Township, Precinct 1",U.S. Senate,,REP,Mike Rogers,260,0,38,298
+Iosco,"Wilber Township, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,6,0,0,6
+Iosco,"Wilber Township, Precinct 1",U.S. Senate,,UST,Tim Long,4,0,1,5
+Iosco,"Wilber Township, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,1,0,0,1
+Iosco,"Wilber Township, Precinct 1",U.S. Senate,,,Write-In,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",U.S. House,1,DEM,Callie Barr,146,0,14,160
+Iosco,"Wilber Township, Precinct 1",U.S. House,1,REP,Jack Bergman,251,0,36,287
+Iosco,"Wilber Township, Precinct 1",U.S. House,1,LIB,Arnett Satterla,2,0,0,2
+Iosco,"Wilber Township, Precinct 1",U.S. House,1,UST,Doc Kovaly,2,0,0,2
+Iosco,"Wilber Township, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",U.S. House,1,WCP,Liz Hakola,4,0,0,4
+Iosco,"Wilber Township, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",U.S. House,1,,Write-In,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,138,0,14,152
+Iosco,"Wilber Township, Precinct 1",State Senate,36,REP,Michele Hoitenga,261,0,37,298
+Iosco,"Wilber Township, Precinct 1",State Senate,36,,Write-In,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",State House,99,DEM,David Forgione,129,0,11,140
+Iosco,"Wilber Township, Precinct 1",State House,99,REP,Mike Hoadley,267,0,38,305
+Iosco,"Wilber Township, Precinct 1",State House,99,LIB,Steven Jacob Lull,3,0,2,5
+Iosco,"Wilber Township, Precinct 1",State House,99,,Write-In,1,0,0,1
+Iosco,"Wilber Township, Precinct 1",State Board of Education,,DEM,Judith Pritchett,130,0,12,142
+Iosco,"Wilber Township, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,127,0,12,139
+Iosco,"Wilber Township, Precinct 1",State Board of Education,,REP,Terence Collins,232,0,33,265
+Iosco,"Wilber Township, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,238,0,33,271
+Iosco,"Wilber Township, Precinct 1",State Board of Education,,LIB,Charles Essner,6,0,0,6
+Iosco,"Wilber Township, Precinct 1",State Board of Education,,UST,William Mohr II,5,0,2,7
+Iosco,"Wilber Township, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,3,0,1,4
+Iosco,"Wilber Township, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,8,0,1,9
+Iosco,"Wilber Township, Precinct 1",State Board of Education,,NLP,Kelli Monroe,3,0,0,3
+Iosco,"Wilber Township, Precinct 1",State Board of Education,,,Write-In,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,130,0,14,144
+Iosco,"Wilber Township, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,106,0,11,117
+Iosco,"Wilber Township, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,236,0,33,269
+Iosco,"Wilber Township, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,234,0,35,269
+Iosco,"Wilber Township, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,8,0,0,8
+Iosco,"Wilber Township, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,11,0,1,12
+Iosco,"Wilber Township, Precinct 1",Regent of the University of Michigan,,,Write-In,1,0,0,1
+Iosco,"Wilber Township, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,129,0,12,141
+Iosco,"Wilber Township, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,116,0,11,127
+Iosco,"Wilber Township, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,230,0,32,262
+Iosco,"Wilber Township, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,227,0,34,261
+Iosco,"Wilber Township, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,8,0,1,9
+Iosco,"Wilber Township, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,6,0,0,6
+Iosco,"Wilber Township, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,4,0,1,5
+Iosco,"Wilber Township, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,3,0,1,4
+Iosco,"Wilber Township, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,1,0,1,2
+Iosco,"Wilber Township, Precinct 1",Trustee of Michigan State University,,,Write-In,2,0,0,2
+Iosco,"Wilber Township, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,112,0,11,123
+Iosco,"Wilber Township, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,123,0,13,136
+Iosco,"Wilber Township, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,218,0,32,250
+Iosco,"Wilber Township, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,234,0,34,268
+Iosco,"Wilber Township, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,10,0,0,10
+Iosco,"Wilber Township, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,6,0,1,7
+Iosco,"Wilber Township, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,4,0,1,5
+Iosco,"Wilber Township, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,1,0,0,1
+Iosco,"Wilber Township, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,6,0,2,8
+Iosco,"Wilber Township, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,3,0,0,3
+Iosco,"Wilber Township, Precinct 1",Governor of Wayne State University,,,Write-In,1,0,0,1
+Iosco,"Wilber Township, Precinct 1",Wilber Township Clerk,,REP,Mary Ann Pingot,311,0,46,357
+Iosco,"Wilber Township, Precinct 1",Wilber Township Clerk,,,Write-In,3,0,0,3
+Iosco,"Wilber Township, Precinct 1",Wilber Township Trustee,,REP,Larry D. Alda,305,0,44,349
+Iosco,"Wilber Township, Precinct 1",Wilber Township Trustee,,,Write-In,4,0,0,4
+Iosco,"Wilber Township, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,185,0,20,205
+Iosco,"Wilber Township, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,168,0,19,187
+Iosco,"Wilber Township, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,24,0,5,29
+Iosco,"Wilber Township, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,40,0,2,42
+Iosco,"Wilber Township, Precinct 1",Justice of Supreme Court,,,Michael Warren,52,0,3,55
+Iosco,"Wilber Township, Precinct 1",Justice of Supreme Court,,,Jody White,20,0,2,22
+Iosco,"Wilber Township, Precinct 1",Justice of Supreme Court,,,Write-In,2,0,0,2
+Iosco,"Wilber Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,226,0,23,249
+Iosco,"Wilber Township, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,148,0,10,158
+Iosco,"Wilber Township, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,160,0,12,172
+Iosco,"Wilber Township, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,8,0,0,8
+Iosco,"Wilber Township, Precinct 1",Oscoda Area Schools Board Member 6 Year Term,,,Donald Ellis III,114,0,14,128
+Iosco,"Wilber Township, Precinct 1",Oscoda Area Schools Board Member 6 Year Term,,,Tim Kellstrom,104,0,8,112
+Iosco,"Wilber Township, Precinct 1",Oscoda Area Schools Board Member 6 Year Term,,,Write-In,3,0,0,3
+Iosco,"Wilber Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Andrea Balliet,40,0,4,44
+Iosco,"Wilber Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,George Botos,76,0,7,83
+Iosco,"Wilber Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Ami Edmonds,59,0,7,66
+Iosco,"Wilber Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Anissa Emery,46,0,7,53
+Iosco,"Wilber Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Fred M. Frye,50,0,13,63
+Iosco,"Wilber Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Amy L. Jenkins,71,0,6,77
+Iosco,"Wilber Township, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Write-In,9,0,0,9
+Iosco,"Wilber Township, Precinct 1",Oscoda Area Schools Board Member Partial Term Ending 12/31/2030,,,Jane Negro,134,0,11,145
+Iosco,"Wilber Township, Precinct 1",Oscoda Area Schools Board Member Partial Term Ending 12/31/2030,,,Write-In,3,0,0,3
+Iosco,"Wilber Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Anthony Lesko,115,0,15,130
+Iosco,"Wilber Township, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,0,0,0,0
+Iosco,"Wilber Township, Precinct 1",State Proposal 2026-1,,,Yes,102,0,20,122
+Iosco,"Wilber Township, Precinct 1",State Proposal 2026-1,,,No,262,0,27,289
+Iosco,"Wilber Township, Precinct 1",State Proposal 2026-2,,,Yes,297,0,37,334
+Iosco,"Wilber Township, Precinct 1",State Proposal 2026-2,,,No,64,0,9,73
+Iosco,"City of East Tawas, Precinct 1",Ballots Cast,,,,,,,1465
+Iosco,"City of East Tawas, Precinct 1",Straight Party,,DEM,Democratic Party,301,0,35,336
+Iosco,"City of East Tawas, Precinct 1",Straight Party,,REP,Republican Party,486,0,58,544
+Iosco,"City of East Tawas, Precinct 1",Straight Party,,LIB,Libertarian Party,1,0,0,1
+Iosco,"City of East Tawas, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,1,0,0,1
+Iosco,"City of East Tawas, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"City of East Tawas, Precinct 1",Straight Party,,WCP,Working Class Party,2,0,0,2
+Iosco,"City of East Tawas, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"City of East Tawas, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,563,0,58,621
+Iosco,"City of East Tawas, Precinct 1",Governor,,REP,John James/Jay DeBoyer,729,0,82,811
+Iosco,"City of East Tawas, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,11,0,0,11
+Iosco,"City of East Tawas, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,6,0,0,6
+Iosco,"City of East Tawas, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,3,0,1,4
+Iosco,"City of East Tawas, Precinct 1",Governor,,,Write-In,3,0,0,3
+Iosco,"City of East Tawas, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,550,0,55,605
+Iosco,"City of East Tawas, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,721,0,82,803
+Iosco,"City of East Tawas, Precinct 1",Secretary of State,,LIB,Christine Sloan,15,0,3,18
+Iosco,"City of East Tawas, Precinct 1",Secretary of State,,UST,Scott E. Aughney,8,0,0,8
+Iosco,"City of East Tawas, Precinct 1",Secretary of State,,GRN,Eric Borregard,8,0,1,9
+Iosco,"City of East Tawas, Precinct 1",Secretary of State,,,Write-In,2,0,0,2
+Iosco,"City of East Tawas, Precinct 1",Attorney General,,DEM,Eli Savit,507,0,55,562
+Iosco,"City of East Tawas, Precinct 1",Attorney General,,REP,Doug Lloyd,760,0,82,842
+Iosco,"City of East Tawas, Precinct 1",Attorney General,,LIB,Jason Dye,11,0,2,13
+Iosco,"City of East Tawas, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,6,0,1,7
+Iosco,"City of East Tawas, Precinct 1",Attorney General,,GRN,Jeff Polonowski,2,0,1,3
+Iosco,"City of East Tawas, Precinct 1",Attorney General,,NLP,Doug Dern,2,0,0,2
+Iosco,"City of East Tawas, Precinct 1",Attorney General,,,Write-In,2,0,0,2
+Iosco,"City of East Tawas, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,509,0,54,563
+Iosco,"City of East Tawas, Precinct 1",U.S. Senate,,REP,Mike Rogers,768,0,86,854
+Iosco,"City of East Tawas, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,17,0,1,18
+Iosco,"City of East Tawas, Precinct 1",U.S. Senate,,UST,Tim Long,7,0,0,7
+Iosco,"City of East Tawas, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,4,0,0,4
+Iosco,"City of East Tawas, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,5,0,0,5
+Iosco,"City of East Tawas, Precinct 1",U.S. Senate,,,Write-In,4,0,0,4
+Iosco,"City of East Tawas, Precinct 1",U.S. House,1,DEM,Callie Barr,546,0,54,600
+Iosco,"City of East Tawas, Precinct 1",U.S. House,1,REP,Jack Bergman,741,0,83,824
+Iosco,"City of East Tawas, Precinct 1",U.S. House,1,LIB,Arnett Satterla,5,0,0,5
+Iosco,"City of East Tawas, Precinct 1",U.S. House,1,UST,Doc Kovaly,2,0,1,3
+Iosco,"City of East Tawas, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,7,0,1,8
+Iosco,"City of East Tawas, Precinct 1",U.S. House,1,WCP,Liz Hakola,5,0,1,6
+Iosco,"City of East Tawas, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,1,0,0,1
+Iosco,"City of East Tawas, Precinct 1",U.S. House,1,,Write-In,4,0,0,4
+Iosco,"City of East Tawas, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,509,0,55,564
+Iosco,"City of East Tawas, Precinct 1",State Senate,36,REP,Michele Hoitenga,776,0,86,862
+Iosco,"City of East Tawas, Precinct 1",State Senate,36,,Write-In,4,0,0,4
+Iosco,"City of East Tawas, Precinct 1",State House,99,DEM,David Forgione,480,0,53,533
+Iosco,"City of East Tawas, Precinct 1",State House,99,REP,Mike Hoadley,802,0,85,887
+Iosco,"City of East Tawas, Precinct 1",State House,99,LIB,Steven Jacob Lull,13,0,2,15
+Iosco,"City of East Tawas, Precinct 1",State House,99,,Write-In,2,0,0,2
+Iosco,"City of East Tawas, Precinct 1",State Board of Education,,DEM,Judith Pritchett,498,0,52,550
+Iosco,"City of East Tawas, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,487,0,55,542
+Iosco,"City of East Tawas, Precinct 1",State Board of Education,,REP,Terence Collins,705,0,82,787
+Iosco,"City of East Tawas, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,680,0,76,756
+Iosco,"City of East Tawas, Precinct 1",State Board of Education,,LIB,Charles Essner,17,0,2,19
+Iosco,"City of East Tawas, Precinct 1",State Board of Education,,UST,William Mohr II,14,0,1,15
+Iosco,"City of East Tawas, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,11,0,1,12
+Iosco,"City of East Tawas, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,3,0,1,4
+Iosco,"City of East Tawas, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,20,0,4,24
+Iosco,"City of East Tawas, Precinct 1",State Board of Education,,NLP,Kelli Monroe,8,0,0,8
+Iosco,"City of East Tawas, Precinct 1",State Board of Education,,,Write-In,3,0,0,3
+Iosco,"City of East Tawas, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,513,0,54,567
+Iosco,"City of East Tawas, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,448,0,46,494
+Iosco,"City of East Tawas, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,696,0,83,779
+Iosco,"City of East Tawas, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,695,0,80,775
+Iosco,"City of East Tawas, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,25,0,5,30
+Iosco,"City of East Tawas, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,21,0,2,23
+Iosco,"City of East Tawas, Precinct 1",Regent of the University of Michigan,,,Write-In,2,0,0,2
+Iosco,"City of East Tawas, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,493,0,52,545
+Iosco,"City of East Tawas, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,459,0,51,510
+Iosco,"City of East Tawas, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,693,0,79,772
+Iosco,"City of East Tawas, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,682,0,80,762
+Iosco,"City of East Tawas, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,18,0,3,21
+Iosco,"City of East Tawas, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,14,0,2,16
+Iosco,"City of East Tawas, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,12,0,2,14
+Iosco,"City of East Tawas, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,13,0,0,13
+Iosco,"City of East Tawas, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,8,0,1,9
+Iosco,"City of East Tawas, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,14,0,0,14
+Iosco,"City of East Tawas, Precinct 1",Trustee of Michigan State University,,,Write-In,3,0,0,3
+Iosco,"City of East Tawas, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,445,0,50,495
+Iosco,"City of East Tawas, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,478,0,53,531
+Iosco,"City of East Tawas, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,675,0,78,753
+Iosco,"City of East Tawas, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,692,0,80,772
+Iosco,"City of East Tawas, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,16,0,0,16
+Iosco,"City of East Tawas, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,8,0,1,9
+Iosco,"City of East Tawas, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,16,0,0,16
+Iosco,"City of East Tawas, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,9,0,1,10
+Iosco,"City of East Tawas, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,26,0,3,29
+Iosco,"City of East Tawas, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,8,0,0,8
+Iosco,"City of East Tawas, Precinct 1",Governor of Wayne State University,,,Write-In,3,0,0,3
+Iosco,"City of East Tawas, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,522,0,50,572
+Iosco,"City of East Tawas, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,524,0,58,582
+Iosco,"City of East Tawas, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,115,0,14,129
+Iosco,"City of East Tawas, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,298,0,37,335
+Iosco,"City of East Tawas, Precinct 1",Justice of Supreme Court,,,Michael Warren,260,0,33,293
+Iosco,"City of East Tawas, Precinct 1",Justice of Supreme Court,,,Jody White,90,0,7,97
+Iosco,"City of East Tawas, Precinct 1",Justice of Supreme Court,,,Write-In,10,0,0,10
+Iosco,"City of East Tawas, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,714,0,77,791
+Iosco,"City of East Tawas, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,571,0,55,626
+Iosco,"City of East Tawas, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,555,0,54,609
+Iosco,"City of East Tawas, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,10,0,0,10
+Iosco,"City of East Tawas, Precinct 1",City of East Tawas Mayor,,,Bruce P. Bolen,918,0,92,1010
+Iosco,"City of East Tawas, Precinct 1",City of East Tawas Mayor,,,Write-In,36,0,5,41
+Iosco,"City of East Tawas, Precinct 1",City of East Tawas City Council Member,,,Mark D. Eklund,752,0,75,827
+Iosco,"City of East Tawas, Precinct 1",City of East Tawas City Council Member,,,Mark Elliott,678,0,65,743
+Iosco,"City of East Tawas, Precinct 1",City of East Tawas City Council Member,,,Joseph E. Kolts,743,0,73,816
+Iosco,"City of East Tawas, Precinct 1",City of East Tawas City Council Member,,,Write-In,20,0,4,24
+Iosco,"City of East Tawas, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Andrea Balliet,413,0,44,457
+Iosco,"City of East Tawas, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,George Botos,612,0,56,668
+Iosco,"City of East Tawas, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Ami Edmonds,447,0,36,483
+Iosco,"City of East Tawas, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Anissa Emery,254,0,20,274
+Iosco,"City of East Tawas, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Fred M. Frye,462,0,44,506
+Iosco,"City of East Tawas, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Amy L. Jenkins,413,0,52,465
+Iosco,"City of East Tawas, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Write-In,13,0,0,13
+Iosco,"City of East Tawas, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Anthony Lesko,756,0,76,832
+Iosco,"City of East Tawas, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,15,0,0,15
+Iosco,"City of East Tawas, Precinct 1",State Proposal 2026-1,,,Yes,325,0,46,371
+Iosco,"City of East Tawas, Precinct 1",State Proposal 2026-1,,,No,862,0,86,948
+Iosco,"City of East Tawas, Precinct 1",State Proposal 2026-2,,,Yes,965,0,106,1071
+Iosco,"City of East Tawas, Precinct 1",State Proposal 2026-2,,,No,252,0,26,278
+Iosco,"City of East Tawas, Precinct 1",City of East Tawas Mosquito Control and Suppression Millage,,,Yes,1011,0,101,1112
+Iosco,"City of East Tawas, Precinct 1",City of East Tawas Mosquito Control and Suppression Millage,,,No,236,0,33,269
+Iosco,"City of Tawas City, Precinct 1",Ballots Cast,,,,,,,780
+Iosco,"City of Tawas City, Precinct 1",Straight Party,,DEM,Democratic Party,157,0,26,183
+Iosco,"City of Tawas City, Precinct 1",Straight Party,,REP,Republican Party,241,0,38,279
+Iosco,"City of Tawas City, Precinct 1",Straight Party,,LIB,Libertarian Party,1,0,0,1
+Iosco,"City of Tawas City, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,1,0,1,2
+Iosco,"City of Tawas City, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"City of Tawas City, Precinct 1",Straight Party,,WCP,Working Class Party,5,0,0,5
+Iosco,"City of Tawas City, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"City of Tawas City, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,295,0,50,345
+Iosco,"City of Tawas City, Precinct 1",Governor,,REP,John James/Jay DeBoyer,358,0,56,414
+Iosco,"City of Tawas City, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,3,0,0,3
+Iosco,"City of Tawas City, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,7,0,0,7
+Iosco,"City of Tawas City, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,2,0,0,2
+Iosco,"City of Tawas City, Precinct 1",Governor,,,Write-In,0,0,0,0
+Iosco,"City of Tawas City, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,281,0,52,333
+Iosco,"City of Tawas City, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,357,0,52,409
+Iosco,"City of Tawas City, Precinct 1",Secretary of State,,LIB,Christine Sloan,12,0,0,12
+Iosco,"City of Tawas City, Precinct 1",Secretary of State,,UST,Scott E. Aughney,7,0,0,7
+Iosco,"City of Tawas City, Precinct 1",Secretary of State,,GRN,Eric Borregard,3,0,0,3
+Iosco,"City of Tawas City, Precinct 1",Secretary of State,,,Write-In,0,0,0,0
+Iosco,"City of Tawas City, Precinct 1",Attorney General,,DEM,Eli Savit,270,0,47,317
+Iosco,"City of Tawas City, Precinct 1",Attorney General,,REP,Doug Lloyd,370,0,55,425
+Iosco,"City of Tawas City, Precinct 1",Attorney General,,LIB,Jason Dye,4,0,2,6
+Iosco,"City of Tawas City, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,5,0,0,5
+Iosco,"City of Tawas City, Precinct 1",Attorney General,,GRN,Jeff Polonowski,4,0,0,4
+Iosco,"City of Tawas City, Precinct 1",Attorney General,,NLP,Doug Dern,0,0,0,0
+Iosco,"City of Tawas City, Precinct 1",Attorney General,,,Write-In,1,0,0,1
+Iosco,"City of Tawas City, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,279,0,52,331
+Iosco,"City of Tawas City, Precinct 1",U.S. Senate,,REP,Mike Rogers,367,0,54,421
+Iosco,"City of Tawas City, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,7,0,1,8
+Iosco,"City of Tawas City, Precinct 1",U.S. Senate,,UST,Tim Long,7,0,0,7
+Iosco,"City of Tawas City, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,2,0,0,2
+Iosco,"City of Tawas City, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,0,0,0,0
+Iosco,"City of Tawas City, Precinct 1",U.S. Senate,,,Write-In,1,0,0,1
+Iosco,"City of Tawas City, Precinct 1",U.S. House,1,DEM,Callie Barr,290,0,51,341
+Iosco,"City of Tawas City, Precinct 1",U.S. House,1,REP,Jack Bergman,356,0,52,408
+Iosco,"City of Tawas City, Precinct 1",U.S. House,1,LIB,Arnett Satterla,5,0,0,5
+Iosco,"City of Tawas City, Precinct 1",U.S. House,1,UST,Doc Kovaly,2,0,0,2
+Iosco,"City of Tawas City, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,1,0,0,1
+Iosco,"City of Tawas City, Precinct 1",U.S. House,1,WCP,Liz Hakola,4,0,1,5
+Iosco,"City of Tawas City, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,0,0,0,0
+Iosco,"City of Tawas City, Precinct 1",U.S. House,1,,Write-In,0,0,0,0
+Iosco,"City of Tawas City, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,289,0,48,337
+Iosco,"City of Tawas City, Precinct 1",State Senate,36,REP,Michele Hoitenga,366,0,56,422
+Iosco,"City of Tawas City, Precinct 1",State Senate,36,,Write-In,2,0,0,2
+Iosco,"City of Tawas City, Precinct 1",State House,99,DEM,David Forgione,267,0,46,313
+Iosco,"City of Tawas City, Precinct 1",State House,99,REP,Mike Hoadley,377,0,56,433
+Iosco,"City of Tawas City, Precinct 1",State House,99,LIB,Steven Jacob Lull,10,0,1,11
+Iosco,"City of Tawas City, Precinct 1",State House,99,,Write-In,1,0,0,1
+Iosco,"City of Tawas City, Precinct 1",State Board of Education,,DEM,Judith Pritchett,256,0,46,302
+Iosco,"City of Tawas City, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,252,0,45,297
+Iosco,"City of Tawas City, Precinct 1",State Board of Education,,REP,Terence Collins,349,0,52,401
+Iosco,"City of Tawas City, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,337,0,48,385
+Iosco,"City of Tawas City, Precinct 1",State Board of Education,,LIB,Charles Essner,12,0,2,14
+Iosco,"City of Tawas City, Precinct 1",State Board of Education,,UST,William Mohr II,9,0,0,9
+Iosco,"City of Tawas City, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,10,0,0,10
+Iosco,"City of Tawas City, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,3,0,1,4
+Iosco,"City of Tawas City, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,19,0,0,19
+Iosco,"City of Tawas City, Precinct 1",State Board of Education,,NLP,Kelli Monroe,2,0,0,2
+Iosco,"City of Tawas City, Precinct 1",State Board of Education,,,Write-In,1,0,0,1
+Iosco,"City of Tawas City, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,265,0,46,311
+Iosco,"City of Tawas City, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,239,0,41,280
+Iosco,"City of Tawas City, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,344,0,49,393
+Iosco,"City of Tawas City, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,344,0,52,396
+Iosco,"City of Tawas City, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,16,0,4,20
+Iosco,"City of Tawas City, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,13,0,2,15
+Iosco,"City of Tawas City, Precinct 1",Regent of the University of Michigan,,,Write-In,1,0,0,1
+Iosco,"City of Tawas City, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,258,0,50,308
+Iosco,"City of Tawas City, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,236,0,43,279
+Iosco,"City of Tawas City, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,339,0,52,391
+Iosco,"City of Tawas City, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,347,0,49,396
+Iosco,"City of Tawas City, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,14,0,0,14
+Iosco,"City of Tawas City, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,7,0,0,7
+Iosco,"City of Tawas City, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,8,0,1,9
+Iosco,"City of Tawas City, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,5,0,0,5
+Iosco,"City of Tawas City, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,8,0,1,9
+Iosco,"City of Tawas City, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,15,0,0,15
+Iosco,"City of Tawas City, Precinct 1",Trustee of Michigan State University,,,Write-In,1,0,0,1
+Iosco,"City of Tawas City, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,236,0,45,281
+Iosco,"City of Tawas City, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,254,0,43,297
+Iosco,"City of Tawas City, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,342,0,51,393
+Iosco,"City of Tawas City, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,349,0,49,398
+Iosco,"City of Tawas City, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,9,0,1,10
+Iosco,"City of Tawas City, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,5,0,0,5
+Iosco,"City of Tawas City, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,9,0,2,11
+Iosco,"City of Tawas City, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,6,0,1,7
+Iosco,"City of Tawas City, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,17,0,0,17
+Iosco,"City of Tawas City, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,3,0,0,3
+Iosco,"City of Tawas City, Precinct 1",Governor of Wayne State University,,,Write-In,1,0,0,1
+Iosco,"City of Tawas City, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,288,0,38,326
+Iosco,"City of Tawas City, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,228,0,35,263
+Iosco,"City of Tawas City, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,87,0,16,103
+Iosco,"City of Tawas City, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,151,0,19,170
+Iosco,"City of Tawas City, Precinct 1",Justice of Supreme Court,,,Michael Warren,129,0,23,152
+Iosco,"City of Tawas City, Precinct 1",Justice of Supreme Court,,,Jody White,42,0,8,50
+Iosco,"City of Tawas City, Precinct 1",Justice of Supreme Court,,,Write-In,1,0,1,2
+Iosco,"City of Tawas City, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,362,0,59,421
+Iosco,"City of Tawas City, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,287,0,41,328
+Iosco,"City of Tawas City, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,284,0,42,326
+Iosco,"City of Tawas City, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,3,0,1,4
+Iosco,"City of Tawas City, Precinct 1",City of Tawas City Mayor,,,Jackie Masich,489,0,73,562
+Iosco,"City of Tawas City, Precinct 1",City of Tawas City Mayor,,,Write-In,6,0,4,10
+Iosco,"City of Tawas City, Precinct 1",City of Tawas City City Council Member,,,Bradley K. Huebel,380,0,52,432
+Iosco,"City of Tawas City, Precinct 1",City of Tawas City City Council Member,,,David Lesinski,410,0,66,476
+Iosco,"City of Tawas City, Precinct 1",City of Tawas City City Council Member,,,Write-In,16,0,4,20
+Iosco,"City of Tawas City, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Andrea Balliet,150,0,28,178
+Iosco,"City of Tawas City, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,George Botos,310,0,49,359
+Iosco,"City of Tawas City, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Ami Edmonds,228,0,30,258
+Iosco,"City of Tawas City, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Anissa Emery,150,0,26,176
+Iosco,"City of Tawas City, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Fred M. Frye,218,0,36,254
+Iosco,"City of Tawas City, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Amy L. Jenkins,204,0,21,225
+Iosco,"City of Tawas City, Precinct 1",Tawas Area Schools Board Member 4 Year Term,,,Write-In,6,0,1,7
+Iosco,"City of Tawas City, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Anthony Lesko,402,0,69,471
+Iosco,"City of Tawas City, Precinct 1",Tawas Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,2,0,2,4
+Iosco,"City of Tawas City, Precinct 1",State Proposal 2026-1,,,Yes,180,0,27,207
+Iosco,"City of Tawas City, Precinct 1",State Proposal 2026-1,,,No,430,0,66,496
+Iosco,"City of Tawas City, Precinct 1",State Proposal 2026-2,,,Yes,488,0,72,560
+Iosco,"City of Tawas City, Precinct 1",State Proposal 2026-2,,,No,127,0,19,146
+Iosco,"City of Whittemore, Precinct 1",Ballots Cast,,,,,,,151
+Iosco,"City of Whittemore, Precinct 1",Straight Party,,DEM,Democratic Party,30,0,3,33
+Iosco,"City of Whittemore, Precinct 1",Straight Party,,REP,Republican Party,44,0,1,45
+Iosco,"City of Whittemore, Precinct 1",Straight Party,,LIB,Libertarian Party,2,0,0,2
+Iosco,"City of Whittemore, Precinct 1",Straight Party,,UST,U.S. Taxpayers Party,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Straight Party,,GRN,Green Party,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Straight Party,,WCP,Working Class Party,1,0,0,1
+Iosco,"City of Whittemore, Precinct 1",Straight Party,,NLP,Natural Law Party,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Governor,,DEM,Jocelyn Benson/Winnie Brinks,51,0,4,55
+Iosco,"City of Whittemore, Precinct 1",Governor,,REP,John James/Jay DeBoyer,86,0,3,89
+Iosco,"City of Whittemore, Precinct 1",Governor,,LIB,Anthony Hudson/Beau Parmenter,4,0,0,4
+Iosco,"City of Whittemore, Precinct 1",Governor,,UST,Donna Brandenburg/Robert Donald Cowper II,1,0,0,1
+Iosco,"City of Whittemore, Precinct 1",Governor,,GRN,Douglas Campbell/Bobbie Clay,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Governor,,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Secretary of State,,DEM,Garlin Gilchrist II,48,0,4,52
+Iosco,"City of Whittemore, Precinct 1",Secretary of State,,REP,Anthony G. Forlini,82,0,3,85
+Iosco,"City of Whittemore, Precinct 1",Secretary of State,,LIB,Christine Sloan,5,0,0,5
+Iosco,"City of Whittemore, Precinct 1",Secretary of State,,UST,Scott E. Aughney,3,0,0,3
+Iosco,"City of Whittemore, Precinct 1",Secretary of State,,GRN,Eric Borregard,3,0,0,3
+Iosco,"City of Whittemore, Precinct 1",Secretary of State,,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Attorney General,,DEM,Eli Savit,40,0,4,44
+Iosco,"City of Whittemore, Precinct 1",Attorney General,,REP,Doug Lloyd,86,0,3,89
+Iosco,"City of Whittemore, Precinct 1",Attorney General,,LIB,Jason Dye,5,0,0,5
+Iosco,"City of Whittemore, Precinct 1",Attorney General,,UST,John Perry Ludtke Jr.,7,0,0,7
+Iosco,"City of Whittemore, Precinct 1",Attorney General,,GRN,Jeff Polonowski,3,0,0,3
+Iosco,"City of Whittemore, Precinct 1",Attorney General,,NLP,Doug Dern,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Attorney General,,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",U.S. Senate,,DEM,Abdul El-Sayed,51,0,4,55
+Iosco,"City of Whittemore, Precinct 1",U.S. Senate,,REP,Mike Rogers,84,0,3,87
+Iosco,"City of Whittemore, Precinct 1",U.S. Senate,,LIB,Lydia Christensen,1,0,0,1
+Iosco,"City of Whittemore, Precinct 1",U.S. Senate,,UST,Tim Long,4,0,0,4
+Iosco,"City of Whittemore, Precinct 1",U.S. Senate,,GRN,Douglas P. Marsh,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",U.S. Senate,,NLP,Walter P. Kristy,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",U.S. Senate,,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",U.S. House,1,DEM,Callie Barr,52,0,4,56
+Iosco,"City of Whittemore, Precinct 1",U.S. House,1,REP,Jack Bergman,87,0,3,90
+Iosco,"City of Whittemore, Precinct 1",U.S. House,1,LIB,Arnett Satterla,2,0,0,2
+Iosco,"City of Whittemore, Precinct 1",U.S. House,1,UST,Doc Kovaly,3,0,0,3
+Iosco,"City of Whittemore, Precinct 1",U.S. House,1,GRN,LaVeta Davenport,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",U.S. House,1,WCP,Liz Hakola,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",U.S. House,1,NPA,Zebulon Featherly,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",U.S. House,1,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",State Senate,36,DEM,Mark W. Yonkman,57,0,4,61
+Iosco,"City of Whittemore, Precinct 1",State Senate,36,REP,Michele Hoitenga,84,0,3,87
+Iosco,"City of Whittemore, Precinct 1",State Senate,36,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",State House,99,DEM,David Forgione,48,0,4,52
+Iosco,"City of Whittemore, Precinct 1",State House,99,REP,Mike Hoadley,89,0,3,92
+Iosco,"City of Whittemore, Precinct 1",State House,99,LIB,Steven Jacob Lull,4,0,0,4
+Iosco,"City of Whittemore, Precinct 1",State House,99,,Write-In,1,0,0,1
+Iosco,"City of Whittemore, Precinct 1",State Board of Education,,DEM,Judith Pritchett,47,0,3,50
+Iosco,"City of Whittemore, Precinct 1",State Board of Education,,DEM,Tiffany Tilley,46,0,3,49
+Iosco,"City of Whittemore, Precinct 1",State Board of Education,,REP,Terence Collins,72,0,3,75
+Iosco,"City of Whittemore, Precinct 1",State Board of Education,,REP,Bree Moeggenberg,72,0,3,75
+Iosco,"City of Whittemore, Precinct 1",State Board of Education,,LIB,Charles Essner,3,0,0,3
+Iosco,"City of Whittemore, Precinct 1",State Board of Education,,UST,William Mohr II,4,0,0,4
+Iosco,"City of Whittemore, Precinct 1",State Board of Education,,UST,Christine C. Schwartz,5,0,0,5
+Iosco,"City of Whittemore, Precinct 1",State Board of Education,,GRN,Wissam Charafeddine,1,0,0,1
+Iosco,"City of Whittemore, Precinct 1",State Board of Education,,WCP,Mary Anne Hering,7,0,0,7
+Iosco,"City of Whittemore, Precinct 1",State Board of Education,,NLP,Kelli Monroe,3,0,0,3
+Iosco,"City of Whittemore, Precinct 1",State Board of Education,,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Regent of the University of Michigan,,DEM,Paul Brown,54,0,3,57
+Iosco,"City of Whittemore, Precinct 1",Regent of the University of Michigan,,DEM,Amir Makled,45,0,3,48
+Iosco,"City of Whittemore, Precinct 1",Regent of the University of Michigan,,REP,Lena Epstein,75,0,3,78
+Iosco,"City of Whittemore, Precinct 1",Regent of the University of Michigan,,REP,Michael Schostak,75,0,3,78
+Iosco,"City of Whittemore, Precinct 1",Regent of the University of Michigan,,LIB,Andrew Chadderdon,3,0,0,3
+Iosco,"City of Whittemore, Precinct 1",Regent of the University of Michigan,,UST,Kyle Maas,6,0,0,6
+Iosco,"City of Whittemore, Precinct 1",Regent of the University of Michigan,,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Trustee of Michigan State University,,DEM,Brianna Scott,50,0,3,53
+Iosco,"City of Whittemore, Precinct 1",Trustee of Michigan State University,,DEM,Kelly Tebay Zemke,43,0,3,46
+Iosco,"City of Whittemore, Precinct 1",Trustee of Michigan State University,,REP,Julie Maday,73,0,3,76
+Iosco,"City of Whittemore, Precinct 1",Trustee of Michigan State University,,REP,Roger Victory,73,0,3,76
+Iosco,"City of Whittemore, Precinct 1",Trustee of Michigan State University,,LIB,Daniel R. Patterson,4,0,0,4
+Iosco,"City of Whittemore, Precinct 1",Trustee of Michigan State University,,LIB,Will Tyler White,3,0,0,3
+Iosco,"City of Whittemore, Precinct 1",Trustee of Michigan State University,,UST,Janet Sanger,4,0,0,4
+Iosco,"City of Whittemore, Precinct 1",Trustee of Michigan State University,,UST,John Sanger,4,0,0,4
+Iosco,"City of Whittemore, Precinct 1",Trustee of Michigan State University,,GRN,John Anthony La Pietra,1,0,0,1
+Iosco,"City of Whittemore, Precinct 1",Trustee of Michigan State University,,WCP,Yaz Ozbek,7,0,0,7
+Iosco,"City of Whittemore, Precinct 1",Trustee of Michigan State University,,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Governor of Wayne State University,,DEM,Shereef Akeel,43,0,3,46
+Iosco,"City of Whittemore, Precinct 1",Governor of Wayne State University,,DEM,Richard Mack,48,0,3,51
+Iosco,"City of Whittemore, Precinct 1",Governor of Wayne State University,,REP,Andy Anuzis,70,0,3,73
+Iosco,"City of Whittemore, Precinct 1",Governor of Wayne State University,,REP,Christa Murphy,75,0,3,78
+Iosco,"City of Whittemore, Precinct 1",Governor of Wayne State University,,LIB,Alex Avery,6,0,0,6
+Iosco,"City of Whittemore, Precinct 1",Governor of Wayne State University,,LIB,Jami Van Alstine,3,0,0,3
+Iosco,"City of Whittemore, Precinct 1",Governor of Wayne State University,,UST,Jeff McDonald,3,0,0,3
+Iosco,"City of Whittemore, Precinct 1",Governor of Wayne State University,,GRN,Paul M. Ragan,1,0,0,1
+Iosco,"City of Whittemore, Precinct 1",Governor of Wayne State University,,WCP,Suzanne Roehrig,8,0,0,8
+Iosco,"City of Whittemore, Precinct 1",Governor of Wayne State University,,NLP,Kathleen Oakford,2,0,0,2
+Iosco,"City of Whittemore, Precinct 1",Governor of Wayne State University,,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Justice of Supreme Court,,,Megan Kathleen Cavanagh,56,0,2,58
+Iosco,"City of Whittemore, Precinct 1",Justice of Supreme Court,,,Noah P. Hood,38,0,2,40
+Iosco,"City of Whittemore, Precinct 1",Justice of Supreme Court,,,Thomas W. Howe,5,0,1,6
+Iosco,"City of Whittemore, Precinct 1",Justice of Supreme Court,,,Casandra Morse-Bills,41,0,3,44
+Iosco,"City of Whittemore, Precinct 1",Justice of Supreme Court,,,Michael Warren,31,0,3,34
+Iosco,"City of Whittemore, Precinct 1",Justice of Supreme Court,,,Jody White,18,0,0,18
+Iosco,"City of Whittemore, Precinct 1",Justice of Supreme Court,,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",Judge of Court of Appeals 4th District,,,Michael J. Kelly,86,0,4,90
+Iosco,"City of Whittemore, Precinct 1",Judge of Court of Appeals 4th District,,,Allie Greenleaf Maldonado,60,0,3,63
+Iosco,"City of Whittemore, Precinct 1",Judge of Court of Appeals 4th District,,,Michelle M. Rick,64,0,3,67
+Iosco,"City of Whittemore, Precinct 1",Judge of Court of Appeals 4th District,,,Write-In,0,0,0,0
+Iosco,"City of Whittemore, Precinct 1",City of Whittemore Mayor,,,Bob Leslie,109,0,4,113
+Iosco,"City of Whittemore, Precinct 1",City of Whittemore Mayor,,,Write-In,5,0,0,5
+Iosco,"City of Whittemore, Precinct 1",City of Whittemore Clerk,,,Marianne A. Johns,113,0,5,118
+Iosco,"City of Whittemore, Precinct 1",City of Whittemore Clerk,,,Write-In,2,0,0,2
+Iosco,"City of Whittemore, Precinct 1",City of Whittemore Treasurer,,,Christina McElroy,70,0,1,71
+Iosco,"City of Whittemore, Precinct 1",City of Whittemore Treasurer,,,Kandi Steinley,61,0,4,65
+Iosco,"City of Whittemore, Precinct 1",City of Whittemore Treasurer,,,Write-In,1,0,0,1
+Iosco,"City of Whittemore, Precinct 1",City of Whittemore City Council Member,,,Guy Bonnell,90,0,3,93
+Iosco,"City of Whittemore, Precinct 1",City of Whittemore City Council Member,,,Nathan Carr,73,0,4,77
+Iosco,"City of Whittemore, Precinct 1",City of Whittemore City Council Member,,,Write-In,2,0,0,2
+Iosco,"City of Whittemore, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Anne Mervyn,91,0,4,95
+Iosco,"City of Whittemore, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Michele Thorson,79,0,3,82
+Iosco,"City of Whittemore, Precinct 1",Whittemore-Prescott Area Schools Board Member 6 Year Term,,,Write-In,3,0,0,3
+Iosco,"City of Whittemore, Precinct 1",Whittemore-Prescott Area Schools Board Member Partial Term Ending 12/31/2028,,,Gary L. Gillings,111,0,5,116
+Iosco,"City of Whittemore, Precinct 1",Whittemore-Prescott Area Schools Board Member Partial Term Ending 12/31/2028,,,Write-In,4,0,0,4
+Iosco,"City of Whittemore, Precinct 1",State Proposal 2026-1,,,Yes,48,0,2,50
+Iosco,"City of Whittemore, Precinct 1",State Proposal 2026-1,,,No,79,0,3,82
+Iosco,"City of Whittemore, Precinct 1",State Proposal 2026-2,,,Yes,81,0,5,86
+Iosco,"City of Whittemore, Precinct 1",State Proposal 2026-2,,,No,41,0,1,42

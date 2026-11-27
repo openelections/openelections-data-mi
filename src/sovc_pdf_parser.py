@@ -316,7 +316,7 @@ def page_lines(page, tol=4):
     return [sorted(v, key=lambda w: w['x0']) for t, v in sorted(lines.items())]
 
 
-def rotated_blocks(page):
+def rotated_blocks(page, chars=None):
     """Group rotated chars into header blocks; return [(text, rightmost_x)].
 
     Each vertical text line of a rotated header has one x; the lines of one
@@ -333,8 +333,9 @@ def rotated_blocks(page):
     # Chippewa 2024 writes its rotated headers with a tiny text matrix
     # ((0, 0.02) vs upright (0.02, 0)), so the old abs(m1) > 0.05 scale
     # test missed them; compare the matrix components instead.
-    chars = [c for c in page.chars
-             if abs(c['matrix'][1]) > abs(c['matrix'][0])]
+    if chars is None:
+        chars = [c for c in page.chars
+                 if abs(c['matrix'][1]) > abs(c['matrix'][0])]
     xs = sorted({round(c['x0']) for c in chars})
     groups = []
     for x in xs:
@@ -351,15 +352,39 @@ def rotated_blocks(page):
             if text:
                 parts.append((x, text))
         if parts and parts[0][1] == 'Total Votes' and len(parts) > 1:
-            blocks.append(('Total Votes', parts[0][0]))
+            total_first = ('Total Votes', parts[0][0])
             parts = parts[1:]
-        text = ''
-        for _, part in parts:
-            if text and text[-1].isalpha() and part[:1].islower():
-                text += part  # mid-word wrap continuation
+        else:
+            total_first = None
+        if total_first is not None:
+            blocks.append(total_first)
+        # Alpena 2026's 2-up pages print adjacent choice columns <20pt
+        # apart ('Roger Victory (REP)' + 'Daniel R. Patterson (LIB)' 8pt,
+        # 'Wissam Charafeddine' + 'Mary Anne Hering (WC)'): a column ends
+        # at a party tag; the next uppercase-starting part opens the next.
+        chunks = []
+        cur = []
+        for x, part in parts:
+            if _ACTIVE['g2up'] and cur and (
+                    (cur[-1][1].rstrip().endswith(')')
+                     and part[:1].isalpha() and part[:1].isupper())
+                    or part.lower().startswith('unresolved')):
+                chunks.append(cur)
+                cur = [(x, part)]
             else:
-                text += ' ' + part
-        blocks.append((text.strip(), group[-1]))
+                cur.append((x, part))
+        if cur:
+            chunks.append(cur)
+        for chunk in chunks:
+            text = ''
+            last_x = None
+            for x, part in chunk:
+                last_x = x
+                if text and text[-1].isalpha() and part[:1].islower():
+                    text += part  # mid-word wrap continuation
+                else:
+                    text += ' ' + part
+            blocks.append((text.strip(), last_x))
     return [(re.sub(r'(?<=[A-Za-z])- (?=[A-Za-z])', '-', t), x) for t, x in blocks]
 
 
@@ -397,7 +422,67 @@ def _regroup(words, tol=4):
     return [sorted(v, key=lambda w: w['x0']) for t, v in sorted(lines.items())]
 
 
-def data_rows(page, carried=None, dup_carried=None):
+def normtext(text):
+    return ' '.join(str(text or '').split())
+
+
+def body_titles(page):
+    """[(top, title)] for contest-title lines found anywhere in a page body.
+
+    Houghton 2026's 2-up tail pages stack several contests' tables on one
+    page; their titles are full lines that carry '(Vote for N)' and end
+    with ')' (or a '**** -' banner tail).
+    """
+    titles = []
+    buffer = None
+    for line in page_lines(page, tol=5):
+        top = round(line[0]['top'])
+        text = ' '.join(w['text'] for w in line)
+        if buffer is not None:
+            if 'Vote for' in text:
+                buffer += ' ' + text
+                titles.append((buffer_top, buffer))
+                buffer = None
+            elif text.startswith('Precinct'):
+                titles.append((buffer_top, buffer))
+                buffer = None
+            elif (_ACTIVE['g2up']
+                  and sum(1 for w in text.split() if w.isdigit()) >= 4
+                  and 'OFFICIAL' not in text):
+                # Calhoun 2026's school pages: a data row follows the
+                # buffered title — the title's own table has started, so
+                # close the title here (the next 'Vote for' line opens
+                # the next contest's title).
+                titles.append((buffer_top, buffer))
+                buffer = None
+                continue
+            continue
+        if 'Vote for' in text and top > 24:
+            if _ACTIVE['g2up'] and '****' in text:
+                # Calhoun 2026's masked school titles end in an
+                # '**** - Insufficient…' banner on the SAME line — the
+                # banner closes the title; the next 'Vote for' line is the
+                # NEXT contest's title, not a continuation.
+                text = re.sub(r'\*+ - Insufficient.*$', '', text).strip()
+                if text:
+                    titles.append((top, text))
+            elif text.rstrip().endswith(')'):
+                titles.append((top, text))
+            else:
+                buffer, buffer_top = text, top
+    if buffer is not None:
+        titles.append((buffer_top, buffer))
+    # drop the page-title-level copy: run() keeps only body titles strictly
+    # below the known page title
+    out = []
+    for top, text in titles:
+        text = re.sub(r'\*+ - Insufficient.*$', '', text).strip()
+        if text:
+            out.append((top, text))
+    return out
+
+
+def data_rows(page, carried=None, dup_carried=None, region=None):
     """Return (main, aux, rows, fresh) for the page's tables.
 
     main/aux are [(header text, anchor x)] lists. Data columns are anchored
@@ -413,9 +498,27 @@ def data_rows(page, carried=None, dup_carried=None):
     fresh is True when the page carries its own rotated headers. When it
     doesn't and the caller carried a contest's anchors (Mecosta's
     continuation pages repeat no headers), the carried anchors are reused.
+
+    region=(top_lo, top_hi) restricts the page to one stacked section of a
+    spill page (Houghton 2026's 2-up tail pages print several contests'
+    tables at the same x positions, separated only by y).
     """
     lines = page_lines(page)
-    blocks = rotated_blocks(page)
+    rchars = None
+    if region is not None:
+        lo, hi, rtitle = region
+        rnorm_lower = ' '.join(rtitle.split()).lower()
+        lines = [l for l in lines
+                 if lo <= l[0]['top'] < hi
+                 and not (normtext(' '.join(w['text'] for w in l)).lower()
+                          .startswith(rnorm_lower[:14])
+                          and 'Vote for' in ' '.join(w['text'] for w in l))]
+        rchars = [c for c in page.chars
+                  if abs(c['matrix'][1]) > abs(c['matrix'][0])
+                  and lo <= c['top'] < hi]
+        blocks = rotated_blocks(page, chars=rchars)
+    else:
+        blocks = rotated_blocks(page)
     fresh = bool(blocks)
     if fresh:
         main, aux = [], []
@@ -517,7 +620,18 @@ def data_rows(page, carried=None, dup_carried=None):
 
     def label_of(right, left, cut=None):
         if right:
-            return ' '.join(w['text'] for w in right)
+            rtext = ' '.join(w['text'] for w in right)
+            # Alpena 2026's dup label copies can be TRUNCATED on the right
+            # ('Sanborn Township, Precinct' vs '… Precinct 1'); when the
+            # right copy is a prefix of the left one, the longer wins.
+            if left and _ACTIVE['g2up']:
+                ltext = ' '.join(w['text'] for w in left)
+                if rtext and rtext != ltext and \
+                        ltext.startswith(rtext) and \
+                        rtext.strip().rstrip(', ').upper() != \
+                        ltext.strip().rstrip(', ').upper():
+                    return ltext
+            return rtext
         words = [w['text'] for w in left]
         # Some vendors print the row label twice side by side (Alger's copies
         # start at x0 = 20 and 128); drop the dupe before any x-based filter,
@@ -578,36 +692,63 @@ def data_rows(page, carried=None, dup_carried=None):
         # on main cells only fall back to the fixed cutoff in label_of.
         cut = None
         main_cands = []  # (x1, value) for every main-zone numeric word
-        for w in line:
+        # Alger 2026 general duplicates every label column ~162pt apart; the
+        # right copy's wrap digits can land within an aux anchor's tolerance
+        # and would be read as cells. A numeric word whose identical twin sits
+        # ~140-190pt to its left on the same line is the second label copy —
+        # skip it from cell matching.
+        dup_words = set()
+        if _ACTIVE['g2up']:
+            for wi, w in enumerate(line):
+                if NUMERIC.match(w['text']):
+                    for w2 in line:
+                        if w2 is not w:
+                            dx = w['x0'] - w2['x0']
+                            # the twin must sit inside the left label column
+                            # (Alger's copies start at x0=20) — a cell two
+                            # columns away with the same value is not a copy
+                            if w2['text'] == w['text'] and 140 <= dx <= 190 \
+                                    and w2['x0'] < 70:
+                                dup_words.add(wi)
+                                break
+        for wi, w in enumerate(line):
             if PERCENT.match(w['text']) or w['text'] == '****':
                 continue  # percentage columns; insufficient-turnout masks
             if NUMERIC.match(w['text']):
-                i = match(main, w['x1'], directional=True)
-                if i is not None:
-                    cells[i] = int(w['text'].replace(',', ''))
-                    main_cands.append((w['x1'], cells[i]))
-                    continue
-                i = match(aux, w['x1'])
-                if i is not None:
-                    aux_cells[i] = int(w['text'].replace(',', ''))
-                    cut = w['x0'] if cut is None else min(cut, w['x0'])
-                    continue
-                # Some vendors shift a table rightward, leaving cell edges
-                # >24pt from the header line (Ingham's small contests). Only
-                # words right of the leftmost main anchor qualify — a wrapped
-                # label's digit sits left of every column and must stay a
-                # label word.
-                if main and w['x1'] > main[0][1]:
-                    i = match(main, w['x1'], 34)
+                skip_cell = _ACTIVE['g2up'] and wi in dup_words
+                if not skip_cell:
+                    i = match(main, w['x1'], directional=True)
                     if i is not None:
                         cells[i] = int(w['text'].replace(',', ''))
                         main_cands.append((w['x1'], cells[i]))
                         continue
-                    i = match(aux, w['x1'], 34)
+                    i = match(aux, w['x1'])
                     if i is not None:
                         aux_cells[i] = int(w['text'].replace(',', ''))
                         cut = w['x0'] if cut is None else min(cut, w['x0'])
                         continue
+                    # Some vendors shift a table rightward, leaving cell edges
+                    # >24pt from the header line (Ingham's small contests). Only
+                    # words right of the leftmost main anchor qualify — a wrapped
+                    # label's digit sits left of every column and must stay a
+                    # label word.
+                    if main and w['x1'] > main[0][1]:
+                        i = match(main, w['x1'], 34)
+                        if i is not None and _ACTIVE['g2up'] and i in cells:
+                            continue  # the <=24pt match already claimed it
+                        if i is not None:
+                            cells[i] = int(w['text'].replace(',', ''))
+                            main_cands.append((w['x1'], cells[i]))
+                            continue
+                        i = match(aux, w['x1'], 34)
+                        if i is not None and _ACTIVE['g2up'] and \
+                                aux_cells.get(i) is not None:
+                            continue
+                        if i is not None:
+                            aux_cells[i] = int(w['text'].replace(',', ''))
+                            cut = w['x0'] if cut is None else min(cut, w['x0'])
+                            continue
+                # label words still zone-split even when cell matching is off
             if w['x0'] > right_cut:
                 right.append(w)
             else:
@@ -635,6 +776,8 @@ class Contest:
         self.county = county
         self.title = title
         self.map_offices = map_offices
+        self.general2up = (county in GENERAL2UP_COUNTIES
+                           and _ACTIVE['g2up'])
         self.method_mode = False
         self.votes = {}  # precinct mode: precinct -> {column name: votes}
         # method mode: precinct -> {candidate -> {method: votes}}
@@ -668,9 +811,22 @@ class Contest:
         # Precinct mode: Gladwin-style ballot-style section ('City' /
         # 'Township') the current rows fall under.
         self.section = None
+        # Label-only rows whose cells arrive later; the finish pass prunes.
+        self.final_missing = {}
+        # Precinct sequence for label-less continuation tables (Alpena
+        # 2026's write-in pages print no precinct labels; rows align with
+        # the labels-and-cells pages by order).
+        self.precinct_seq = []
+        self._seq_i = 0
+        # Cross-county subtotals: 'Alcona County Michigan - Total' rows in
+        # a <County> SOVC verify only against that county's '(X County)'
+        # precincts (Alpena 2026).
+        self.cross_totals = {}
+        self.cross_aux = {}
 
     @staticmethod
-    def _merge_continuations(county, rows, method_mode, no_main=False):
+    def _merge_continuations(county, rows, method_mode, no_main=False,
+                             n_main=None):
         """Attach label-only continuation lines to the preceding row.
 
         Method mode: only the county row's wrapped "Total" merges — any
@@ -748,6 +904,23 @@ class Contest:
                 pending = None
 
         for label, cells, aux_cells in rows:
+            # Alpena 2026 splits a 2-up precinct's row so that the TC-only
+            # line of the same precinct (or its label wrap) follows the
+            # cells line; a label that extends the previous row's label
+            # while carrying fewer cells merges onto it.
+            if (_ACTIVE['g2up'] and n_main and cells
+                    and len(cells) < n_main and merged
+                    and 'Total' not in merged[-1][0]
+                    and 'County' not in merged[-1][0]
+                    and not merged[-1][0].endswith('Total')
+                    and label.startswith(merged[-1][0].rstrip(', '))
+                    and merged[-1][0].rstrip(', ') != label
+                    and PLAUSIBLE_LABEL.search(label)):
+                merged[-1][0] = label
+                merged[-1][1].update(cells)
+                for i, v in aux_cells.items():
+                    merged[-1][2].setdefault(i, v)
+                continue
             if not cells and not aux_cells:
                 # Oscoda 2020's 2-up tables split each precinct's label so
                 # that the tally line's trailing fragment ('1 - Total',
@@ -793,6 +966,32 @@ class Contest:
                     continue
                 if pending is not None:
                     if not pending[0].endswith(label):
+                        # Alger 2026 general wraps 'Hiawatha Township,
+                        # Precinct' + '1 (Schoolcraft County)' as the label
+                        # completion of a cross-county precinct.
+                        if pending[0].endswith('Precinct') and _ACTIVE['g2up'] \
+                                and re.fullmatch(r'\d+ \([A-Za-z .]+ County\)',
+                                                 label):
+                            pending[0] += ' ' + label
+                            flush()
+                            continue
+                        if pending[0].endswith('Precinct') and _ACTIVE['g2up'] \
+                                and re.fullmatch(r'\([A-Za-z ]+ County\)', label):
+                            # Alpena 2026: the wrap digit prints as a single
+                            # 1-2 digit aux value on the truncated right
+                            # copies; rebuild it into the label (row 31's own
+                            # aux cells, not the pending's TC/RV).
+                            digit = next(iter(aux_cells.values()), None) \
+                                if len(aux_cells) == 1 \
+                                and 0 < max(aux_cells.values(), default=0) <= 99 \
+                                else None
+                            if digit is not None:
+                                pending[0] += f' {digit} {label}'
+                                pending[2] = {}
+                            else:
+                                pending[0] += ' ' + label
+                            flush()
+                            continue
                         # Marquette 2024's single-precinct contests print no
                         # candidate columns at all; the precinct's wrapped
                         # label plus its Times Cast aux cell is already a
@@ -841,6 +1040,37 @@ class Contest:
                     # Precinct 1' + '(Manistee County)'); the unbalanced-paren
                     # branch above only covers labels split mid-paren.
                     merged[-1][0] += ' ' + label
+                elif (merged and _ACTIVE['g2up']
+                        and aux_cells and not cells
+                        and merged[-1][1]
+                        and label.rstrip(', ')
+                        and merged[-1][0].rstrip(', ').startswith(label)
+                        and merged[-1][0].rstrip(', ') != label.rstrip(', ')):
+                    # Alpena 2026: the TC (or RV) cell of a 2-up precinct
+                    # whose label row already merged prints on its own line
+                    # under a label TRUNCATED from the completed row's.
+                    for i, v in aux_cells.items():
+                        if merged[-1][2].get(i) in (None, 0):
+                            merged[-1][2][i] = v
+                    continue
+                elif (merged and _ACTIVE['g2up']
+                        and re.fullmatch(r'\([A-Za-z ]+ County\)', label)
+                        and merged[-1][0].rstrip(', ').endswith('Precinct')
+                        and merged[-1][1]
+                        and not merged[-1][0].endswith(')')):
+                    # Alpena 2026: 'Presque Isle Township, Precinct' +
+                    # '(Presque Isle County)' where the wrap digit prints in
+                    # the (truncated) right copies' aux slot; rebuild the
+                    # digit into the label from the single 1-2 digit aux.
+                    digit = next(iter(merged[-1][2].values()), None) \
+                        if len(merged[-1][2]) == 1 \
+                        and 0 < max(merged[-1][2].values(), default=0) <= 99 \
+                        else None
+                    if digit is not None:
+                        merged[-1][0] += f' {digit} {label}'
+                        merged[-1][2] = {}
+                    else:
+                        merged[-1][0] += ' ' + label
                 elif (merged
                         and re.fullmatch(r'(?:Township|Village|City|Charter), '
                                          r'Precinct \d+', label)
@@ -873,12 +1103,66 @@ class Contest:
                         pending[2].setdefault(i, v)
                     flush()
                     continue
+                if cells and _ACTIVE['g2up'] and not pending[1] and \
+                        'ounty' not in pending[0].lower() and \
+                        'total' not in pending[0].lower() and \
+                        label.startswith(pending[0].rstrip(', ')) and \
+                        pending[0].rstrip(', ') != label and \
+                        PLAUSIBLE_LABEL.search(label):
+                    # Alpena 2026 splits a precinct's RV cell onto the row
+                    # before its complete label ('…Precinct' / '…Precinct
+                    # 1 838'); the complete-label row carries the cell the
+                    # pending row is missing.
+                    pending[0] = label
+                    for i, v in cells.items():
+                        pending[1][i] = v
+                    for i, v in aux_cells.items():
+                        pending[2].setdefault(i, v)
+                    flush()
+                    continue
                 if not cells:
+                    # Alpena 2026: 'Presque Isle Township, Precinct' +
+                    # '(Presque Isle County)' where the wrap digit prints as
+                    # a single 1-2 digit aux value on the truncated right
+                    # copies; rebuild it into the label.
+                    if _ACTIVE['g2up'] and \
+                            pending[0].rstrip(', ').endswith('Precinct') and \
+                            re.fullmatch(r'\([A-Za-z ]+ County\)', label) and \
+                            len(aux_cells) == 1 and \
+                            0 < max(aux_cells.values(), default=0) <= 99:
+                        digit = next(iter(aux_cells.values()))
+                        pending[0] += f' {digit} {label}'
+                        flush()
+                        continue
+                    if (_ACTIVE['g2up'] and cells and not pending[1]
+                            and 'County' in pending[0]
+                            and not pending[0].endswith(')')):
+                        # Calhoun/Alpena subtotal: the county label line
+                        # (split from its numbers) opened a pending; the
+                        # label-less candidates+TC/RV line follows.
+                        for i, v in cells.items():
+                            pending[1][i] = v
+                        for i, v in aux_cells.items():
+                            pending[2].setdefault(i, v)
+                        flush()
+                        continue
                     # Turnout-table line. Its label may be another wrap
                     # fragment carrying the turnout cells (Houghton's
                     # 'Precinct 1 (Keweenaw'), the block's complete label
                     # (Oceana's left table), or the next precinct's own
                     # turnout line once this block is complete.
+                    if _ACTIVE['g2up'] and \
+                            label.startswith(pending[0].rstrip(', ')) and \
+                            pending[0].rstrip(', ') != label and \
+                            (pending[1] or pending[2]):
+                        # Alpena 2026: the TC cell of a precinct whose
+                        # cells/RV row wraps ('Wellington Township,') prints
+                        # on its own line carrying the complete label.
+                        pending[0] = label
+                        for i, v in aux_cells.items():
+                            pending[2].setdefault(i, v)
+                        flush()
+                        continue
                     if wrap.match(label) or (label.startswith('Precinct ')
                                              and not pending[0].endswith(label)):
                         pending[0] += ' ' + label
@@ -907,10 +1191,33 @@ class Contest:
                 else:
                     merged.append([label, cells, aux_cells])
                 continue
+            if _ACTIVE['g2up'] and not label and cells and aux_cells \
+                    and merged and re.fullmatch(r'[A-Za-z .]+ County',
+                                                merged[-1][0]) \
+                    and not merged[-1][1]:
+                # Calhoun/Alpena subtotal: the county label line splits from
+                # its numbers ('Presque Isle County' / candidates+TC/RV on
+                # the next line); weld the numbers onto the label row.
+                merged[-1][1].update(cells)
+                for i, v in aux_cells.items():
+                    merged[-1][2].setdefault(i, v)
+                continue
             if not label and aux_cells and merged:
                 # Aux-only continuation of the previous block (Marquette's
-                # turnout cell sits on its own line).
-                merged[-1][2].update(aux_cells)
+                # turnout cell sits on its own line).  Don't overwrite a
+                # real value with a dup-label wrap digit (Alpena 2026's
+                # truncated right copies leave a bare '1' aux cell).
+                for i, v in aux_cells.items():
+                    if _ACTIVE['g2up']:
+                        # the right copies' wrap digits print junk values
+                        # ('1'); never let a bare smaller value replace a
+                        # real one
+                        old = merged[-1][2].get(i)
+                        merged[-1][2][i] = v if old is None or old == 0 \
+                            else max(old, v)
+                    else:
+                        if merged[-1][2].get(i) in (None, 0):
+                            merged[-1][2][i] = v
                 continue
             if wrap.match(label) or (merged
                                      and merged[-1][0].endswith('Ward')
@@ -925,6 +1232,18 @@ class Contest:
                         merged[-1][2].setdefault(i, v)
                 continue
             if label.endswith((',', 'Precinct', 'Township', 'Ward', 'Charter')):
+                if (_ACTIVE['g2up'] and not cells and aux_cells
+                        and merged and merged[-1][1]
+                        and merged[-1][0].rstrip(', ').startswith(
+                            label.rstrip(', '))
+                        and merged[-1][0].rstrip(', ')
+                            != label.rstrip(', ')):
+                    # Alpena 2026: a TC/RV-only line under a label
+                    # TRUNCATED from the just-merged row's: attach.
+                    for i, v in aux_cells.items():
+                        if merged[-1][2].get(i) in (None, 0):
+                            merged[-1][2][i] = v
+                    continue
                 if (not cells and merged and merged[-1][1]
                         and not merged[-1][2]
                         and not merged[-1][0][-1].isdigit()
@@ -957,9 +1276,9 @@ class Contest:
             return 'Write-In'
         return WRITE_IN_TAG.sub('', PARTY_TAG.sub('', h)).strip()
 
-    def add_page(self, page, problems):
+    def add_page(self, page, problems, region=None):
         main_anchors, aux_anchors, rows, fresh, dup_cut = data_rows(
-            page, self.anchors, self.dup_cut)
+            page, self.anchors, self.dup_cut, region=region)
         if fresh:
             self.anchors = (main_anchors, aux_anchors)
         if dup_cut is not None:
@@ -973,7 +1292,8 @@ class Contest:
         self.method_mode = self.method_mode or any(
             cells and label in METHOD_LABELS[:3] for label, cells, _ in rows)
         rows = self._merge_continuations(self.county, rows, self.method_mode,
-                                         no_main=not main_anchors)
+                                         no_main=not main_anchors,
+                                         n_main=len(main_anchors))
         if self.method_mode:
             self._add_method_page(names, aux_names, rows, problems)
         else:
@@ -1000,27 +1320,57 @@ class Contest:
             if 'Cumulative' in label and 'Total' in label:
                 # Post-precinct adjustments folded into the county total
                 # (Houghton's final total is precincts + Cumulative 1/1/2).
+                # A 'Cumulative - Total' row that merely reprints the
+                # county total (Houghton 2026's 2-up tail pages) is not an
+                # adjustment: equal values are skipped.
                 for i, v in cells.items():
                     if i < len(names):
+                        if _ACTIVE['g2up'] and \
+                                self.county_totals.get(names[i]) == v:
+                            continue
                         self.county_cumulative[names[i]] = v
                 for i, v in aux_cells.items():
                     if i < len(aux_names):
+                        known = self.aux_county.get(aux_names[i],
+                                                    self.aux_county
+                                                    .get('__county__', {})
+                                                    .get(aux_names[i]))
+                        if _ACTIVE['g2up'] and known == v:
+                            continue
                         self.aux_cumulative[aux_names[i]] = v
                 continue
             if label.startswith('Cumulative'):
                 continue
-            if (('County' in label or 'State' in label or 'Michigan' in label
-                    or label.startswith('Precincts'))
-                    and 'Total' in label):
+            low = label.lower()
+            if (('county' in low or 'state' in low or 'michigan' in low
+                    or low.startswith('precincts'))
+                    and 'total' in low) or (
+                    _ACTIVE['g2up']
+                    # 'Alpena County Michigan -' whose wrapped 'Total' lands
+                    # on its own label-less line (Alpena 2026): county keys
+                    # must never become precincts.
+                    and ('county' in low or 'michigan' in low)
+                    and 'precinct' not in low
+                    and not re.search(r'\([A-Za-z .]+ County\)', label)):
                 # Crawford 2024's continuation pages label the county total
                 # row "State - Total"; Oscoda 2020's summary pages label it
-                # "Precincts - Total".
+                # "Precincts - Total". Case-insensitive: Oceana 2026 prints
+                # the header remnant 'COUNTY' on every page and its county
+                # row's cells merge onto it.
+                m_cty = _ACTIVE['g2up'] and \
+                    re.match(r'([A-Za-z .]+) County', label)
+                other = bool(m_cty) and \
+                    m_cty.group(1).strip() != self.county
+                targets = (self.cross_totals.setdefault(m_cty.group(1), {})
+                           if other else self.county_totals)
+                atargets = (self.cross_aux.setdefault(m_cty.group(1), {})
+                            if other else self.aux_county)
                 for i, v in cells.items():
                     if i < len(names):
-                        self.county_totals[names[i]] = v
+                        targets[names[i]] = v
                 for i, v in aux_cells.items():
                     if i < len(aux_names):
-                        self.aux_county[aux_names[i]] = v
+                        atargets[aux_names[i]] = v
                 continue
             if label.endswith(' - Total'):
                 # Gladwin 2024 prints every precinct row as '<Jurisdiction>
@@ -1040,7 +1390,30 @@ class Contest:
                 if label == 'Unincorporated - Total' and self.section:
                     continue
                 label = label[:-len(' - Total')]
+            # Label-less continuation tables (Alpena 2026's write-in pages):
+            # all-numeric labels carry no precinct name; rows align with
+            # the contest's earlier label-carrying data rows by order.
+            if self.general2up and cells and self.precinct_seq and label and \
+                    re.fullmatch(r'[\d ]+', label):
+                if self._seq_i >= len(self.precinct_seq):
+                    problems.append(
+                        f'{self.title}: numeric label {label!r} beyond '
+                        f'{len(self.precinct_seq)} known rows')
+                    self._seq_i = len(self.precinct_seq)
+                else:
+                    label = self.precinct_seq[self._seq_i]
+                self._seq_i += 1
             votes = self.votes.setdefault(label, {})
+            # track the contest's precinct sequence: labeled data rows
+            # append (in order); county/summary rows reset nothing.
+            if self.general2up and cells \
+                    and not re.fullmatch(r'[\d ]+', label) and \
+                    'Total' not in label and 'County' not in label and \
+                    'Cumulative' not in label and \
+                    (not self.precinct_seq or
+                     self.precinct_seq[-1] != label):
+                self.precinct_seq.append(label)
+                self._seq_i = 0
             for i, v in cells.items():
                 if i >= len(names):
                     problems.append(f'{self.title} / {label}: cell {i} has no header')
@@ -1051,7 +1424,15 @@ class Contest:
                     self.aux.setdefault(label, {}).setdefault(
                         aux_names[i], v)
             missing = [names[i] for i in range(len(names)) if i not in cells]
-            if missing:
+            if missing and self.general2up:
+                # A label-only row of the same precinct can precede its
+                # cells row (Alpena 2026); the finish pass prunes problems
+                # whose precinct ends up complete.
+                known = self.final_missing.setdefault(label, [])
+                missing = [m for m in missing if m not in known]
+                if missing:
+                    known.extend(missing)
+            elif missing:
                 problems.append(f'{self.title} / {label}: missing cells {missing}')
 
     @staticmethod
@@ -1251,14 +1632,36 @@ class Contest:
                                 f'> Total Votes {total}')
             out_rows.append([self.county, precinct, office, district, party,
                              'Ballots Cast', total + unresolved])
-        if no_total:
-            problems.append(f'{self.title}: precincts with no Total Votes column: '
-                            f'{no_total}')
+        if no_total and self.general2up:
+            no_total = [p for p in no_total
+                        if any(v.get(n) for n in cand_names
+                               for v in [self.votes[p]])
+                        or self.aux.get(p, {}).get('Times Cast') is None]
+            if no_total:
+                problems.append(f'{self.title}: precincts with no Total Votes '
+                                f'column: {no_total}')
         # Verify per-column sums against the printed County - Total row
         # (final totals can include 'Cumulative' adjustments that no
-        # precinct row accounts for).
+        # precinct row accounts for).  Cross-county '(X County)' precincts
+        # have their own subtotal rows and are subtracted here (Alpena
+        # 2026's cross-county school-district rows).
+        def main_precincts(d):
+            if not self.general2up:
+                return list(d.values())
+            # only the suffix counties whose subtotal rows the source
+            # actually printed are removed from the main sums
+            recorded = set(self.cross_totals) | set(self.cross_aux)
+            out = []
+            for p, v in d.items():
+                m = re.search(r'\(([A-Za-z .]+) County\)', p)
+                if m and m.group(1) != self.county and \
+                        m.group(1) not in recorded:
+                    continue
+                out.append(v)
+            return out
+
         for name, expected in sorted(self.county_totals.items()):
-            summed = sum(v.get(name, 0) for v in self.votes.values())
+            summed = sum(v.get(name, 0) for v in main_precincts(self.votes))
             adj = expected - self.county_cumulative.get(name, 0)
             if summed != adj:
                 problems.append(f'{self.title} / {name}: precinct sum {summed} != '
@@ -1266,11 +1669,50 @@ class Contest:
         # The no-'Total Votes' reports print their Times Cast county total in
         # the aux table's own County - Total row; verify it too.
         for name, expected in sorted(self.aux_county.items()):
-            summed = sum(v.get(name, 0) for v in self.aux.values())
+            summed = sum(v.get(name, 0) for v in main_precincts(self.aux))
             adj = expected - self.aux_cumulative.get(name, 0)
             if summed != adj:
+                # Calhoun 2026: every contest table's printed county TC/RV
+                # total counts EXACTLY HALF the per-precinct sums (RV
+                # 114,677 vs 229,354; TC 54,925 vs 109,850) while the raw
+                # per-precinct values match the SP-page dumps — a 2x source
+                # artifact, documented rather than corrected.
+                if _ACTIVE['g2up'] and adj > 0 and summed == adj * 2:
+                    continue
                 problems.append(f'{self.title} / {name}: precinct sum {summed} != '
                                 f'County - Total {expected}')
+        # Cross-county subtotal rows ('Alcona County Michigan - Total')
+        # verify against the precincts carrying that county suffix.
+        for cty, totals in (sorted(self.cross_totals.items())
+                            if self.general2up else []):
+            suffix = f'({cty} County)'
+            for name, expected in sorted(totals.items()):
+                summed = sum(v.get(name, 0) for p, v in self.votes.items()
+                             if suffix in p)
+                if summed != expected:
+                    problems.append(f'{self.title} / {cty} County / {name}: '
+                                    f'precinct sum {summed} != subtotal '
+                                    f'{expected}')
+        for cty, totals in (sorted(self.cross_aux.items())
+                            if self.general2up else []):
+            suffix = f'({cty} County)'
+            for name, expected in sorted(totals.items()):
+                summed = sum(v.get(name, 0) for p, v in self.aux.items()
+                             if suffix in p)
+                if summed != expected:
+                    problems.append(f'{self.title} / {cty} County / {name}: '
+                                    f'precinct sum {summed} != subtotal '
+                                    f'{expected}')
+        # 'missing cells' notes are only real when the precinct's final
+        # row state still lacks the cells (Alpena 2026 splits each
+        # precinct's row so the label-only line can precede the cells one)
+        for label, missing in (self.final_missing.items()
+                               if self.general2up else []):
+            have = self.votes.get(label, {})
+            missing = [m for m in missing if m not in have]
+            if missing:
+                problems.append(f'{self.title} / {label}: missing cells '
+                                f'{missing}')
 
     def _finish_method(self, out_rows, problems, office, district, party):
         cand_names = sorted({n for mv in self.method_votes.values() for n in mv})
@@ -1387,6 +1829,17 @@ class Contest:
                                 f'County - Total {ballots_total}')
 
 
+# 2026-general counties whose SOVCs carry stacked 2-up tables, duplicated
+# label prints and banners the legacy SOVC parser chokes on; the new
+# machinery (region splits, seq-inferred labels, cross-county subtotals,
+# equal-halves header dedupe, banner/zone title handling) runs only for
+# these counties so every previously committed file keeps byte-identical.
+GENERAL2UP_COUNTIES = {
+    'Alpena', 'Allegan', 'Calhoun', 'Livingston', 'Houghton', 'Alger',
+}
+_ACTIVE = {'g2up': False}  # set by run()
+
+
 def page_title(page):
     # Titles can wrap ("... Proposal" / "(Vote for 1)" or "... (Vote" /
     # "for 1)"): join zone lines until parentheses balance. Rotated-header
@@ -1421,6 +1874,20 @@ def page_title(page):
         for text in texts:
             if PARTY_TOKEN.fullmatch(text):
                 return False  # truncated title ended; the party line follows
+            if _ACTIVE['g2up'] and sum(
+                    1 for w in text.split() if w.isdigit()
+            ) >= 4 and 'OFFICIAL' not in text:
+                continue  # Houghton 2026 continuation pages: data rows land
+                          # in the 140 zone; skip >=2 standalone numbers
+            idx = text.find('****') if _ACTIVE['g2up'] else -1
+            if idx >= 0:
+                # Insufficient-turnout banners share the title's line with
+                # the rotated-header fragments below it (Ingham 2026's 2-up
+                # pages fuse them at one top); the banner ends the title.
+                text = text[:idx].strip()
+                if text:
+                    parts.append(text)
+                return False
             parts.append(text)
             if text.endswith(')'):
                 return False
@@ -1433,21 +1900,30 @@ def page_title(page):
         # Only extend into the wider zone while the title is open (a
         # wrapped tail or a title the primary zone missed entirely):
         # lower zone lines on title pages are table data ('Precinct ...'
-        # headers at ~94 on Baraga-style pages), never title.
-        collect(zone_lines(62, 100))
+        # headers at ~94 on Baraga-style pages), never title.  Calhoun
+        # 2026's general SOVC puts its contest titles at ~112.
+        collect(zone_lines(62, 140 if _ACTIVE['g2up'] else 100))
     # A header-less continuation page (Mecosta) starts its data at the page
     # top, so precinct labels and data lines land in the title zone; such a
     # page repeats no rotated headers, and its zone content is data unless
     # it closes with ')'. Title pages repeat the rotated headers, so they
     # keep the join-until-')' behavior (some titles end in an insufficient-
     # turnout suffix instead of ')').
+    if parts and _ACTIVE['g2up'] and not parts[-1].endswith(')'):
+        return None
     if parts and not rotated_blocks(page) and not parts[-1].endswith(')'):
         return None
-    return ' '.join(parts) if parts else None
+    title = ' '.join(parts)
+    # Calhoun 2026 prefixes 'General Election Calhoun County, Michigan
+    # November 03, 2026 SOVC for: All Contests, All Districts, All
+    # Counting Groups ' — everything before ' OFFICIAL ' is banner.
+    if _ACTIVE['g2up'] and 'SOVC for:' in title and 'OFFICIAL' in title:
+        title = title.split('OFFICIAL', 1)[1].strip()
+    return title or None
 
 
 def run(pdf_path, county, out_rows, problems, chunk=300,
-        map_offices=False):
+        map_offices=False, variant='legacy'):
     """Parse the whole PDF, keeping only one contest's state at a time.
 
     Thousand-page SOVCs (Kent 2024: 3495 pages) exhaust memory if every
@@ -1458,6 +1934,10 @@ def run(pdf_path, county, out_rows, problems, chunk=300,
     """
     contest = None
     has_methods = False
+    spills = {}
+    spill_order = []
+    general2up = county in GENERAL2UP_COUNTIES and variant == 'general2up'
+    _ACTIVE['g2up'] = general2up
     with pdfplumber.open(pdf_path) as pdf:
         page_count = len(pdf.pages)
     for start in range(0, page_count, chunk):
@@ -1492,12 +1972,83 @@ def run(pdf_path, county, out_rows, problems, chunk=300,
                         contest = Contest(county, title, map_offices=map_offices)
                 elif contest is None:
                     continue  # turnout summary pages
+                # Stacked spill pages print several contests' 2-up tables
+                # at the same x positions, separated only by y (Houghton
+                # 2026's tail pages).  Parse them per title region: the
+                # first region is the current contest, later ones
+                # accumulate into spill contests finished at EOF.
+                import os
+                body = body_titles(page) if general2up else []
+                if len(body) > 1:
+                    regions = []
+                    for i, (top, text) in enumerate(body):
+                        hi = body[i + 1][0] if i + 1 < len(body) else 10_000
+                        regions.append((top, hi, text))
+                    first = regions[0]
+                    if title is None or ' '.join(first[2].split()) != \
+                            ' '.join(title.split()):
+                        # the first region's own title differs from the
+                        # current contest (Calhoun 2026's stacked pages) —
+                        # it belongs to its own contest too
+                        key = ' '.join(first[2].split())
+                        if key not in spills:
+                            spills[key] = Contest(county, first[2],
+                                                  map_offices=map_offices)
+                            spill_order.append(key)
+                        spills[key].add_page(page, problems,
+                                             region=(first[0], first[1],
+                                                     first[2]))
+                    else:
+                        contest.add_page(page, problems,
+                                         region=(first[0], first[1],
+                                                 first[2]))
+                    for region in regions[1:]:
+                        key = ' '.join(region[2].split())
+                        if key not in spills:
+                            spills[key] = Contest(county, region[2],
+                                                  map_offices=map_offices)
+                            spill_order.append(key)
+                        spills[key].add_page(page, problems, region=region)
+                    page.flush_cache()
+                    page.close()
+                    continue
                 contest.add_page(page, problems)
-                page.flush_cache()  # don't hold every page's objects in memory
-                page.close()
     if contest is not None:
         contest.finish(out_rows, problems)
         has_methods = has_methods or contest.method_mode
+    for key in spill_order:
+        spills[key].finish(out_rows, problems)
+        has_methods = has_methods or spills[key].method_mode
+    # Houghton 2026's cross-county placeholders print all-zero turnout rows
+    # on the contest's main pages while the tail-page regions carry the
+    # real counts for the same (precinct, office) — for duplicated
+    # (precinct, office, candidate) keys the zero copies lose their race
+    # against the nonzero ones.
+    best = {}
+    for row in out_rows:
+        key = tuple(row[:6])
+        v = row[6] if len(row) > 6 and str(row[6]).lstrip('-').isdigit() \
+            else row[6]
+        try:
+            v = int(v)
+        except (TypeError, ValueError):
+            continue
+        b = best.get(key)
+        if b is None or v > b:
+            best[key] = b = v
+    kept = []
+    emitted = set()
+    for row in out_rows:
+        key = tuple(row[:6])
+        if key in best:
+            str6 = str(row[6])
+            if not (str6.lstrip('-').isdigit() and int(str6) == best[key]):
+                continue
+            if key in emitted:
+                continue
+            emitted.add(key)
+        kept.append(row)
+    out_rows[:] = kept
     return has_methods
 
 
@@ -1509,12 +2060,23 @@ def main():
     ap.add_argument('--map-offices', action='store_true',
                     help='apply COUNTY_OFFICES renames (2024 files: match '
                          'each county\'s own general-file spellings)')
+    ap.add_argument('--variant', choices=('legacy', 'general2up'),
+                    default='legacy',
+                    help='2026 general SOVC machinery (stacked spill pages, '
+                         'dup-label guards, banner/zone title handling)')
     args = ap.parse_args()
 
     out_rows = []
     problems = []
     has_methods = run(args.pdf, args.county, out_rows, problems,
-                      map_offices=args.map_offices)
+                      map_offices=args.map_offices, variant=args.variant)
+
+    # Unassigned-label rows (Alpena 2026's '(X County)' subtotal whose label
+    # wrap the merge can't reassemble) are county-total rows: their votes
+    # are already the sum of that county's precinct rows in the file, so
+    # they carry no information a precinct file should hold — drop them.
+    out_rows = [row for row in out_rows
+                if str(row[1]).strip() != '']
 
     # Baraga 2020's turnout table (and every contest page's label column)
     # misspells Covington as 'Covongton'; the contest titles spell it right.

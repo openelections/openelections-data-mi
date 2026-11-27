@@ -1953,6 +1953,7 @@ class Contest:
 # these counties so every previously committed file keeps byte-identical.
 GENERAL2UP_COUNTIES = {
     'Alpena', 'Allegan', 'Calhoun', 'Livingston', 'Houghton', 'Alger',
+    'Jackson',
 }
 _ACTIVE = {'g2up': False}  # set by run()
 

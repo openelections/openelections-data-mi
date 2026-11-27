@@ -247,16 +247,25 @@ class Contest:
                                 f'{summed}')
 
 
+METHODS3 = False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('pdf')
     ap.add_argument('--county', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--methods3', action='store_true',
+                    help="3-method pages (Ottawa): Early/Absentee/Election "
+                         "Day ballots cast as separate columns; the "
+                         "breakdown = early_voting/absentee/election_day")
     args = ap.parse_args()
 
     out_rows = []
     problems = []
     contest = None
+    global METHODS3
+    METHODS3 = args.methods3
     with pdfplumber.open(args.pdf) as pdf:
         for page in pdf.pages:
             text = page.extract_text(x_tolerance=2) or ''
@@ -352,7 +361,9 @@ def main():
     with open(args.out, 'w', newline='') as fh:
         w = csv.writer(fh)
         w.writerow(['county', 'precinct', 'office', 'district', 'party',
-                    'candidate', 'votes', 'early_voting', 'election_day'])
+                    'candidate', 'votes'] + (['early_voting', 'absentee',
+                                              'election_day'] if METHODS3
+                             else ['early_voting', 'election_day']))
         for row in out_rows:
             w.writerow(['' if v is None else v for v in row])
     print(f'Wrote {len(out_rows)} rows to {args.out}')

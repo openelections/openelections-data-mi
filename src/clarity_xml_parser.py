@@ -183,6 +183,48 @@ COUNTY_CONFIG = {
                 'Renewal Proposal',
         },
     },
+    # Macomb 2026 general: same structure as the primary; the general XML
+    # keeps party on the Choice elements and full ticket names on choices.
+    'Cass general': {
+        'county_name': 'Cass',
+        'style': 'choice_party',
+        'per_choice_party': True,   # one contest, all parties, party on Choice
+        'methods': {
+            'AV Counting Boards': 'absentee',
+            'Early Voting': 'early_voting',
+            'Election Day': 'election_day',
+        },
+        'breakdown_order': ['absentee', 'early_voting', 'election_day'],
+    },
+    'Eaton general': {
+        'county_name': 'Eaton',
+        'style': 'choice_party',
+        'per_choice_party': True,
+        'methods': {
+            'Absentee': 'absentee',
+            'Early Voting': 'early_voting',
+            'Election': 'election',
+        },
+        'breakdown_order': ['election', 'early_voting', 'absentee'],
+    },
+    'Emmet general': {
+        'county_name': 'Emmet',
+        'style': 'prefix',
+        'per_choice_party': True,
+        'methods': {
+            'Absentee': 'absentee',
+            'Early Voting': 'early_voting',
+            'Election Day': 'election_day',
+        },
+        'breakdown_order': ['election_day', 'absentee', 'early_voting'],
+        'title_map': {
+            'Governor and Lt. Governor': 'Governor',
+            'State Board of Education': 'State Board of Education',
+            'U of M Regent': 'Regent of the University of Michigan',
+            'MSU Trustee': 'Trustee of Michigan State University',
+            'Wayne State Gov': 'Governor of Wayne State University',
+        },
+    },
     # Macomb: prefix style with numbered districts, XML-style precinct labels
     # kept verbatim ("Armada Twp, Pct 1" — same as its 2024 file), write-in
     # choices printed as "Unofficial Write-in", judge title
@@ -205,9 +247,9 @@ WRITE_IN_ROWS = {'unassigned write-ins', 'rejected write-ins', 'write-in',
                  'unofficial write-in'}
 NAMED_WRITE_IN = re.compile(r'(?: \((?:Write-in|Write-In)\)| - (?:Write-in|Write-In))$')
 DISTRICT_PATTERNS = [
-    (re.compile(r'^Representative in Congress (?:(\d+)(?:st|nd|rd|th) District|District (\d+))$'), 'U.S. House'),
-    (re.compile(r'^State Senator (?:(\d+)(?:st|nd|rd|th) District|District (\d+))$'), 'State Senate'),
-    (re.compile(r'^Representative in State Legislature (?:(\d+)(?:st|nd|rd|th) District|District (\d+))$'), 'State House'),
+    (re.compile(r'^Representative in Congress,? (?:(\d+)(?:st|nd|rd|th) District|District (\d+))$'), 'U.S. House'),
+    (re.compile(r'^State Senator,? (?:(\d+)(?:st|nd|rd|th) District|District (\d+))$'), 'State Senate'),
+    (re.compile(r'^Representative in State Legislature,? (?:(\d+)(?:st|nd|rd|th) District|District (\d+))$'), 'State House'),
 ]
 # District offices printed without a district number; fill from CENR.
 DISTRICT_OFFICES = {
@@ -218,6 +260,13 @@ DISTRICT_OFFICES = {
 OFFICE_EXACT = {
     'Governor': 'Governor',
     'United States Senator': 'U.S. Senate',
+    'Governor and Lieutenant Governor': 'Governor',
+    'Member of the State Board of Education': 'State Board of Education',
+    # These begin with an OFFICE_TYPES word ('Trustee') and must not be
+    # flipped jurisdiction-first.
+    'Trustee of Michigan State University': 'Trustee of Michigan State University',
+    'Regent of the University of Michigan': 'Regent of the University of Michigan',
+    'Governor of Wayne State University': 'Governor of Wayne State University',
 }
 # Judicial contests mapped to the SOS/CENR naming convention used in the
 # county-level consolidated file (e.g. "Circuit Court Judge", district "6";
@@ -286,6 +335,9 @@ def strip_party(text, style, choice_party=None):
 
 def map_office(title, config):
     """Map a party-stripped contest title to (office, district)."""
+    tm = config.get('title_map', {})
+    if title in tm:
+        title = tm[title]
     for pat, name in JUDGE_PATTERNS:
         m = pat.match(title)
         if m:
@@ -347,6 +399,8 @@ def map_contest(text, style, choice_party, config):
     title, party = strip_party(text, style, choice_party)
     title = re.sub(r'\s+', ' ', title).strip()
     office, district = map_office(title, config)
+    if office == 'Straight Party Ticket':
+        office = 'Straight Party'
     return office, district, party
 
 
@@ -476,40 +530,71 @@ def parse(path, county, registered_voters=False):
             if agg != per_prec:
                 problems.append(f'{contest.text} / {choice.text}: totalVotes {agg} != precinct sum {per_prec}')
 
-        def emit(candidate, tally):
+        # Per-choice party (general-election exports print one contest with
+        # all parties, each Choice carrying party="DEM" / "REP" / ...).
+        per_choice_party = config.get('per_choice_party', False)
+
+        def emit(candidate, tally, row_party=None):
             vals = []
             for col in breakdown_order:
                 total = sum(v for vt, v in tally.items() if methods[vt] == col)
                 vals.append(total)
-            out_rows.append([county, precinct, office, district, party, candidate,
-                             sum(tally.values()), *vals])
+            out_rows.append([county, precinct, office, district,
+                             row_party if row_party is not None else party,
+                             candidate, sum(tally.values()), *vals])
 
         for precinct in sorted(precinct_votes):
             cell = precinct_votes[precinct]
             # Named candidates.
             for choice in contest.choices:
                 name = choice.text
+                # Eaton choice texts wrap running mates on a newline and
+                # leave trailing spaces ('John Anthony \nLa Pietra').
+                name = ' '.join(name.split())
+                if per_choice_party:
+                    # Emmet prints the party token on the choice text too.
+                    name = re.sub(r'^(DEM|REP|LIB|GRN|UST|NP[A-Z]?)\s+', '', name)
                 if name.lower() in WRITE_IN_ROWS:
                     continue
                 m = NAMED_WRITE_IN.search(name)
                 if m:
                     name = name[:m.start()]
-                emit(name, cell.get(choice, {}))
-            # Merged write-ins.
+                emit(name, cell.get(choice, {}),
+                     (choice.party or '') if per_choice_party else None)
+            # Merged write-ins (straight-party rows carry none — its
+            # per-party rows already carry every count).
             wi_tally = {}
-            for choice in contest.choices:
-                if choice.text.lower() in WRITE_IN_ROWS:
-                    for vt, v in cell.get(choice, {}).items():
-                        wi_tally[vt] = wi_tally.get(vt, 0) + v
-            emit('Write-In', wi_tally)
+            if office != 'Straight Party':
+                for choice in contest.choices:
+                    if choice.text.lower() in WRITE_IN_ROWS:
+                        for vt, v in cell.get(choice, {}).items():
+                            wi_tally[vt] = wi_tally.get(vt, 0) + v
+                emit('Write-In', wi_tally, '' if per_choice_party else None)
             # Ballots Cast = candidate sum.
             bc_tally = {}
-            for choice, tally in cell.items():
-                if choice.text.lower() in WRITE_IN_ROWS:
-                    continue
-                for vt, v in tally.items():
-                    bc_tally[vt] = bc_tally.get(vt, 0) + v
-            emit('Ballots Cast', bc_tally)
+            bc_choice = next((c for c in contest.choices
+                              if c.text.lower() == 'ballots cast'), None)
+            if office == 'Straight Party' and bc_choice is not None:
+                # the SP contest prints its own Ballots Cast choice
+                bc_tally = cell.get(bc_choice, {})
+            else:
+                for choice, tally in cell.items():
+                    if choice.text.lower() in WRITE_IN_ROWS:
+                        continue
+                    if choice is bc_choice:
+                        continue
+                    for vt, v in tally.items():
+                        bc_tally[vt] = bc_tally.get(vt, 0) + v
+            if office == 'Straight Party':
+                # pseudo-office row: blank candidate and party
+                out_rows.append([county, precinct, office, district, '',
+                                 'Ballots Cast',
+                                 sum(bc_tally.values())] +
+                                [sum(v for vt, v in bc_tally.items()
+                                     if methods[vt] == col)
+                                 for col in breakdown_order])
+            else:
+                emit('Ballots Cast', bc_tally)
 
     # Aggregate rows sharing a key (multi-seat delegate contests share a text).
     agg = {}

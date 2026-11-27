@@ -192,6 +192,16 @@ COUNTY_CONFIG = {
         'plain_title': True,
         'mate_pairs': True,
     },
+    # 2026 general: plain titles, mate pairs and one-line method headers
+    # (see 'Genesee'), Clinton's Election Day / Absentee / Early Voting
+    # method order.
+    'Clinton 2026': {
+        'methods': ['election_day', 'absentee', 'early_voting'],
+        'header': ['election_day', 'absentee', 'early_voting'],
+        'delegate_full': True,
+        'plain_title': True,
+        'mate_pairs': True,
+    },
     # 2022 primary: methods print Precinct (election day) / Absentee.
     'Muskegon 2022': {
         'methods': ['election_day', 'absentee'],

@@ -441,6 +441,8 @@ def body_titles(page):
         if buffer is not None:
             if 'Vote for' in text:
                 buffer += ' ' + text
+                if _ACTIVE['g2up']:
+                    buffer = re.sub(r'\*+ - Insufficient.*$', '', buffer).strip()
                 titles.append((buffer_top, buffer))
                 buffer = None
             elif text.startswith('Precinct'):
@@ -457,7 +459,8 @@ def body_titles(page):
                 buffer = None
                 continue
             continue
-        if 'Vote for' in text and top > 24:
+        if (('Vote for' in text
+             or (_ACTIVE['g2up'] and '(Vote' in text)) and top > 24):
             if _ACTIVE['g2up'] and '****' in text:
                 # Calhoun 2026's masked school titles end in an
                 # '**** - Insufficient…' banner on the SAME line — the

@@ -182,6 +182,16 @@ COUNTY_CONFIG = {
         'plain_title': True,
         'mate_pairs': True,
     },
+    # 2026 general: plain titles, mate pairs and one-line method headers
+    # (see 'Genesee'), Hillsdale's Early Voting / AVCB / Election Day
+    # method order.
+    'Hillsdale 2026': {
+        'methods': ['early_voting', 'av_counting_boards', 'election_day'],
+        'header': ['early_voting', 'av_counting_boards', 'election_day'],
+        'delegate_full': False,
+        'plain_title': True,
+        'mate_pairs': True,
+    },
     # 2022 primary: methods print Precinct (election day) / Absentee.
     'Muskegon 2022': {
         'methods': ['election_day', 'absentee'],

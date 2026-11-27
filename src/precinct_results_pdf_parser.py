@@ -44,11 +44,16 @@ ZERO_ROW = re.compile(r'^(?:(?:\d[\d,]* [\d.]+% )+)\d[\d,]* [\d.]+%$')
 # Muskegon 2024 reports split precincts as "Precinct 1 - A" / "- B" (each a
 # full report), so the label may end in a " - <letter>" suffix.
 PRECINCT = re.compile(
-    # Ionia 2024 writes split precincts without spaces ("Danby 1-A").
-    r'^(.+ \d+(?: ?- ?[A-Z])?) (\d[\d,]*) of ([\d,]+) registered voters')
+    # Ionia 2024 writes split precincts without spaces ("Danby 1-A");
+    # Genesee 2026's ballot-style splits carry letter+digit suffixes
+    # ("Argentine Township, Precinct 2 - B7").
+    r'^(.+ \d+(?: ?- ?[A-Z][A-Z0-9]{0,2})?) (\d[\d,]*) of ([\d,]+) registered voters')
 TITLE_DONE = re.compile(
     r' - (?:Democratic|Republican|Nonpartisan)(?: Party)? - '
     r'Vote?r? for not more than \d+$', re.I)
+# Genesee 2026's titles carry no party word; the vote-for tail alone ends a
+# title.
+TITLE_DONE_PLAIN = re.compile(r' - Vote?r? for not more than \d+$', re.I)
 PAGE_NOISE = re.compile(
     r'^(Precinct Results.*|Official Results|Official Election Results.*|'
     r'Unofficial Results|Cumulative Results|'
@@ -172,6 +177,19 @@ COUNTY_CONFIG = {
         'delegate_full': True,
         'unresolved_writeins': True,
     },
+    # 2026 general: methods print Absentee / Early / Election Day (the
+    # column header is one 'Choice Party ... Total' line), every contest
+    # title carries no party word ('Governor and Lieutenant Governor -
+    # Vote for not more than 1'), and running mates print as a bare name
+    # line under the vote-carrying row ('Jocelyn Benson DEM 346 ...' +
+    # 'Winnie Brinks' -> 'A/B', the 2026-general convention).
+    'Genesee': {
+        'methods': ['absentee', 'early_voting', 'election_day'],
+        'header': ['absentee', 'early_voting', 'election_day'],
+        'delegate_full': True,
+        'plain_title': True,
+        'mate_pairs': True,
+    },
 }
 DISTRICT_PATTERNS = [
     # 'In' is title-cased in Hillsdale's 2022 report
@@ -228,7 +246,9 @@ class Contest:
             problems.append(f'{self.precinct} / {self.title}: candidate sum '
                             f'{cand_total} != Cast Votes {total}')
         for tag, (name, *_), in zip(self.tags, self.rows):
-            if tag and tag != party:
+            # Genesee's general rows print party codes next to a blank
+            # contest party; only a non-blank contest party is a conflict.
+            if tag and party and tag != party:
                 problems.append(f'{self.precinct} / {self.title}: row party tag '
                                 f'{tag} != contest party {party!r}')
         for name, *cells in self.rows:
@@ -266,6 +286,7 @@ def expand_abbrev(text):
 
 def map_office(title, precinct, cfg, problems, township=False):
     party = ''
+    title = re.sub(r' - Vote?r? for not more than \d+$', '', title, flags=re.I)
     m = re.search(r' - (' + '|'.join(PARTY_WORDS) + r')(?: Party)?(?: - |$)',
                   title, re.I)   # Clinton 2020 prints DEMOCRATIC in caps
     if m:
@@ -281,7 +302,7 @@ def map_office(title, precinct, cfg, problems, township=False):
     jurisdiction = re.sub(r', (?:Ward [IVX]+, )?Precinct \d+$', '', precinct)
     # Ionia 2024 writes precinct numbers without a comma ("Boston 1",
     # "Lyons 2-B"); a jurisdiction never ends in its precinct number.
-    jurisdiction = re.sub(r' \d+(?: ?- ?[A-Z])?$', '', jurisdiction)
+    jurisdiction = re.sub(r' \d+(?: ?- ?[A-Z][A-Z0-9]{0,2})?$', '', jurisdiction)
     if township and title == 'Treasurer':
         # Township block: same bare title as the county Treasurer contest.
         title = f'{jurisdiction} {title}'
@@ -297,11 +318,13 @@ def map_office(title, precinct, cfg, problems, township=False):
         if cfg['delegate_full']:
             return f'{precinct} Delegate to County Convention', '', party
         return f'{precinct} Delegate', '', party
-    if title.startswith(NEEDS_JURISDICTION) and (township or
-                                                 not cfg.get('township_block')):
+    if (re.match(r'^(Supervisor|Trustee|Clerk|Treasurer)\b(?! of )', title)
+            and (township or not cfg.get('township_block'))):
         # Counties with a township block print bare titles for both the
         # county and the township contest ("Clerk", "Treasurer"); only the
-        # township one takes the jurisdiction.
+        # township one takes the jurisdiction.  Genesee 2026's statewide
+        # 'Trustee of Michigan State University' is not a township office
+        # ('Office of' immediately following the word is rejected).
         title = f'{jurisdiction} {title}'
     for pat, name in DISTRICT_PATTERNS:
         m = pat.match(title)
@@ -332,6 +355,14 @@ def main():
     precinct = None
     township = False  # inside the precinct's township contest block (Clinton)
     noise = re.compile(PAGE_NOISE.pattern.format(county=re.escape(args.county)))
+    if COUNTY_CONFIG[cfg_key].get('plain_title'):
+        # Genesee: the 'Choice Party ... Total' column header is one line,
+        # and the banner wraps 'Official' / 'Results' across two lines.
+        noise = re.compile(
+            PAGE_NOISE.pattern.format(county=re.escape(args.county))
+            .rstrip(')')
+            + r'|Choice Party .+ Voting Total$|Results$)')
+    last_kind = None  # the previous accepted line: 'row' / 'cast' / 'precinct'
     with pdfplumber.open(args.pdf) as pdf:
         # x_tolerance 2: Clinton 2024's text layer omits inter-word spaces,
         # and the default tolerance 3 welds every word together.
@@ -362,12 +393,14 @@ def main():
                 contest.cast = PAIR.findall(m.group(1))
                 contest.finish(out_rows, problems)
                 contest = None
+                last_kind = 'cast'
                 continue
             m = ROW.match(line)
             if m and contest is not None:
                 # Ottawa prints a party code after the candidate name.
                 name, tag = m.group(1), ''
-                mt = re.search(r' (DEM|REP|LIB|UST|GRN|NPA)$', name)
+                mt = re.search(r' (DEM|REP|LIB|UST|TAX|GRN|WCP|NLP|NPA|WC|'
+                               r'NL)$', name)
                 if mt:
                     tag = mt.group(1)
                     name = name[:mt.start()]
@@ -376,6 +409,7 @@ def main():
                 contest.rows.append(
                     [name] + [int(v.replace(',', ''))
                               for v in PAIR.findall(m.group(2))])
+                last_kind = 'row'
                 continue
             m = PRECINCT.match(line)
             if m:
@@ -385,12 +419,24 @@ def main():
                         contest = None
                     precinct = m.group(1)
                     township = False
+                last_kind = 'precinct'
                 continue
             # Contest title line; wrapped titles continue on the next line.
-            if contest is not None and not TITLE_DONE.search(contest.title):
+            if contest is not None and not (
+                    (TITLE_DONE_PLAIN if COUNTY_CONFIG[cfg_key].get('plain_title')
+                     else TITLE_DONE).search(contest.title)):
                 contest.title += ' ' + line
             else:
                 if contest is not None:
+                    if COUNTY_CONFIG[cfg_key].get('mate_pairs') \
+                            and last_kind == 'row' \
+                            and not any(c.isdigit() for c in line) \
+                            and line[:1].isupper():
+                        # Genesee: a running mate prints as a bare name line
+                        # under the vote-carrying row ('Jocelyn Benson DEM
+                        # 346 ...' / 'Winnie Brinks' -> 'A/B').
+                        contest.rows[-1][0] = f'{contest.rows[-1][0]}/{line}'
+                        continue
                     contest.finish(out_rows, problems)
                 # Township-only offices announce the start of the township
                 # block; later bare "Treasurer" titles there are the

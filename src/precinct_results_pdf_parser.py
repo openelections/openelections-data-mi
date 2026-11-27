@@ -170,6 +170,18 @@ COUNTY_CONFIG = {
         'delegate_full': True,
         'unresolved_writeins': True,
     },
+    # 2026 general: plain titles, mate pairs and one-line method headers
+    # (see 'Genesee'), but Muskegon's 4-method columns (Election Day /
+    # Absentee / Early Voting - County / - Local) with the sum carried in
+    # 'early_voting'.
+    'Muskegon 2026': {
+        'methods': ['election_day', 'absentee', 'ev_county', 'ev_local'],
+        'header': ['election_day', 'absentee', 'early_voting', 'ev_county',
+                   'ev_local'],
+        'delegate_full': True,
+        'plain_title': True,
+        'mate_pairs': True,
+    },
     # 2022 primary: methods print Precinct (election day) / Absentee.
     'Muskegon 2022': {
         'methods': ['election_day', 'absentee'],

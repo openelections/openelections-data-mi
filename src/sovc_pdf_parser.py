@@ -826,6 +826,8 @@ class Contest:
         # precincts (Alpena 2026).
         self.cross_totals = {}
         self.cross_aux = {}
+        # '****' privacy-masked precincts: label -> the row's Times Cast
+        self.masked_tc = {}
 
     @staticmethod
     def _merge_continuations(county, rows, method_mode, no_main=False,
@@ -1407,6 +1409,12 @@ class Contest:
                     label = self.precinct_seq[self._seq_i]
                 self._seq_i += 1
             votes = self.votes.setdefault(label, {})
+            if self.general2up and missing and \
+                    self.aux.get(label, {}).get('Times Cast') is not None:
+                # '****' privacy-masked row (Calhoun 2026): the RV/TC print
+                # but every candidate cell is masked; the county totals
+                # include its unknowable votes — budget them for the check.
+                self.masked_tc[label] = self.aux[label]['Times Cast']
             # track the contest's precinct sequence: labeled data rows
             # append (in order); county/summary rows reset nothing.
             if self.general2up and cells \
@@ -1663,10 +1671,16 @@ class Contest:
                 out.append(v)
             return out
 
+        budget = (sum(self.masked_tc.values()) if self.general2up else 0)
         for name, expected in sorted(self.county_totals.items()):
             summed = sum(v.get(name, 0) for v in main_precincts(self.votes))
             adj = expected - self.county_cumulative.get(name, 0)
             if summed != adj:
+                # '****' privacy-masked precincts' unknowable votes: the
+                # county totals include them; accept residuals within the
+                # budget (Ingham/Lenawee-class source note)
+                if self.general2up and 0 <= adj - summed <= budget:
+                    continue
                 problems.append(f'{self.title} / {name}: precinct sum {summed} != '
                                 f'County - Total {expected}')
         # The no-'Total Votes' reports print their Times Cast county total in

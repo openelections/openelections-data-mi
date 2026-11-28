@@ -169,6 +169,7 @@ class Contest:
         self.totals = {}     # band name -> value (candidate/aux pages)
         self.method_totals = {}   # band name -> value (method pages)
         self.cand_names = []
+        self.seat_check = True
 
     def finish(self, county, out_rows, problems):
         office, district = map_office(self.title)
@@ -202,7 +203,12 @@ class Contest:
             rejected = num(cells, 'rejected') or 0
             unresolved = num(cells, 'unresolved') or 0
             early = num(meth, 'early voting')
+            # Ionia/Ottawa print 'Election Day Ballots Cast'; Montcalm's
+            # Dominion canvass names the same column 'Precinct Ballots
+            # Cast'
             combined = num(meth, 'election day')
+            if combined is None:
+                combined = num(meth, 'precinct ballots cast')
             absentee = num(meth, 'absentee') if METHODS3 else 0
             total = num(meth, 'total ballots cast')
             if cast is None or total is None:
@@ -220,7 +226,7 @@ class Contest:
             near_multiple = (total is not None and seats_sum == 0 and
                              total == 0) or any(
                 abs(seats_sum - k * total) <= 2 for k in (1, 2, 3, 4))
-            if vote_for == 1 and not near_multiple:
+            if self.seat_check and vote_for == 1 and not near_multiple:
                 # Single-seat rows hold exactly (MSU's 'Trustee' titled
                 # 'Vote for 1' holds at 2 x Total Ballots Cast, its
                 # Undervotes missing a seat or two); multi-seat contests'
@@ -304,6 +310,11 @@ def main():
                 # the candidate pages set (write-ins keep their printed
                 # ' (W)' tag; cf. the committed Ionia file).
                 contest.cand_names = pairs_to_candidates(cands)
+            if 'rejected' not in ' '.join(n for _, n in aux).lower():
+                # Montcalm's Dominion canvass prints no per-row
+                # Rejected column: cast+under+over+unresolved falls
+                # short of Total BC by the unprinted rejected count
+                contest.seat_check = False
             roles = aux_roles([n for _, n in aux])
             # non-turnout aux bands, i.e. the bands that carry a numeric
             # cell in each row
@@ -361,12 +372,18 @@ def main():
                         (w for w in label_words if abs(w['top'] - top) <=
                          8), key=lambda w: (w['top'], w['x0'])))
                 values = [w['text'] for w in cells]
-                if len(values) != len(cand_names) + len(aux_role_bands):
-                    problems.append(f'{contest.title} / {label!r}: '
-                                    f'{len(values)} cells for '
-                                    f'{len(cand_names) + len(aux_role_bands)} '
-                                    f'columns')
-                    continue
+                n_exp = len(cand_names) + len(aux_role_bands)
+                if len(values) != n_exp:
+                    if len(values) == n_exp + 1 and not cand_names:
+                        # Montcalm's no-candidate local contests print a
+                        # phantom leading blank-candidate column
+                        values = values[1:]
+                    else:
+                        problems.append(f'{contest.title} / {label!r}: '
+                                        f'{len(values)} cells for '
+                                        f'{len(cand_names) + len(aux_role_bands)} '
+                                        f'columns')
+                        continue
                 if any(w.lower().startswith('totals') for w in label.split()):
                     if not row_names and method_names:
                         contest.method_totals.update(

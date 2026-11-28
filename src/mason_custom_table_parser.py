@@ -42,6 +42,8 @@ sums.
 """
 import argparse
 import collections
+import difflib
+import os
 import csv
 import re
 import sys
@@ -75,7 +77,11 @@ CROSS_COUNTY = {
     'City of Rose City': 'Ogemaw', 'City of West Branch': 'Ogemaw',
     'Aetna': 'Missaukee', 'Butterfield': 'Missaukee',
     'Enterprise': 'Missaukee', 'Holland': 'Missaukee',
-    'West Branch (Missaukee)': 'Missaukee'}
+    'West Branch (Missaukee)': 'Missaukee',
+    # Oscoda County townships also print inside the Roscommon report
+    'Big Creek': 'Oscoda', 'Clinton': 'Oscoda', 'Comins': 'Oscoda',
+    'Elmer': 'Oscoda', 'Greenwood': 'Oscoda', 'Mentor': 'Oscoda',
+    'Mitchell': 'Oscoda'}
 PARTY = {'Dem': 'DEM', 'Rep': 'REP', 'Lib': 'LIB', 'UST': 'UST',
          'Grn': 'GRN', 'Working Class': 'WCP', 'Natural Law': 'NL',
          'NPA': 'NPA', 'Democrat': 'DEM', 'Republican': 'REP',
@@ -125,7 +131,10 @@ RENAMES = {'GOVERNOR AND LIEUTENANT GOVERNOR': 'Governor',
 
 def map_office(title, county):
     t = ' '.join(title.split())
-    t = re.sub(r'\s+State$', '', t)
+    # the rotated titles repeat a trailing 'State' word (e.g. 'State
+    # Senator 32nd District State') — but keep 'Secretary of State'
+    if not t.endswith('Secretary of State'):
+        t = re.sub(r'\s+State$', '', t)
     t = re.sub(r'\s*VOTE FOR (?:not more than )?\d+\s*$', '', t,
                flags=re.I).strip()
     for pat, name in DISTRICTS:
@@ -161,25 +170,20 @@ def norm_label(label, cross=None):
     return n
 
 
-def words_from_chars(chars):
-    """chars (already in stream order) -> words split at gaps along the
-    reading direction: vertical runs break at top gaps > 8, horizontal
-    runs at x gaps > 8."""
-    words, run, prev = [], [], None
-    for c in chars:
-        if prev is not None:
-            same_col = abs(c['x0'] - prev['x0']) <= 3
-            top_gap = c['top'] > prev['top']
-            if (same_col and (c['top'] - prev['top']) > 8) or (
-                    not same_col and
-                    (abs(c['x0'] - prev['x1']) > 24 or top_gap)):
-                words.append(''.join(x['text'] for x in run))
-                run = []
-        run.append(c)
-        prev = c
-    if run:
-        words.append(''.join(x['text'] for x in run))
-    return words
+def _subseq(cand, lc):
+    """true when cand's words appear in lc in order (fuzzy per word) —
+    the truncated rotated title of an overflow-continuation page."""
+    cw, lw = cand.split(), lc.split()
+    if len(cw) < 2:
+        return False
+    it = iter(lw)
+    for w in cw:
+        for g in it:
+            if difflib.SequenceMatcher(None, w, g).ratio() >= 0.75:
+                break
+        else:
+            return False
+    return True
 
 
 def main():
@@ -201,91 +205,217 @@ def main():
     county_uc = args.county.upper() == 'ROSCOMMON'
     skipped_cross = collections.Counter()
 
+    CUR = ['?']
+    last_contest = ['']
+
     def start_new(tA, tB=None):
         nonlocal contest, state, pending_title, pending_titleB
         contest = {'titleA': tA, 'titleB': tB, 'two_up': tB is not None,
                    'xsA': [], 'xsB': [], 'namesA': None, 'namesB': None,
                    'votesA': {}, 'votesB': {}, 'totalsA': None,
                    'totalsB': None, 'hdrA': [], 'hdrB': [],
-                   'hdr_iA': [], 'hdr_iB': []}
+                   'hdr_iA': [], 'hdr_iB': [], 'split_x': None}
         state, pending_title, pending_titleB = 'header', [], []
+
+    X_TOL = 2.5      # chars of one rotated line share x0 within this
+    CELL_GAP = 17    # lines of one header cell sit <= ~10 apart
+
+    def build_names(hdr_chars, all_xs, col_cells=None):
+        """header-cell text per value column (combined A/B indices).
+
+        The page's value-header cell rects (when present) give the
+        exact column grid; otherwise cells are cut at x gaps > CELL_GAP.
+        Lines read by top order (party-tag lines print above the names).
+        """
+        chars = [c for c in hdr_chars]
+        if not chars or not all_xs:
+            return {}
+        lines = []
+        for c in sorted(chars, key=lambda cc: (cc['x0'], cc['top'])):
+            L = lines[-1] if lines else None
+            if L is not None and abs(c['x0'] - L['x0']) <= X_TOL and \
+                    c['top'] >= L['lasttop'] - 1:
+                L['text'] += c['text']
+                L['lasttop'] = c['top']
+                L['x1'] = max(L['x1'], c['x1'])
+            elif L is not None and \
+                    abs(c['top'] - L['lasttop']) <= 2.5 and \
+                    0 <= c['x0'] - L['x1'] <= 14:
+                L['text'] += c['text']   # horizontal word's next letter
+                L['lasttop'] = c['top']
+                L['x1'] = c['x1']
+            else:
+                lines.append({'x0': c['x0'], 'x1': c['x1'],
+                              'lasttop': c['top'], 'text': c['text'],
+                              'mintop': c['top']})
+        names = {}
+        if col_cells:
+            for L in sorted(lines, key=lambda LL: LL['lasttop']):
+                hit = None
+                for x0, x1 in col_cells:
+                    if x0 - 6 <= L['x0'] <= x1 + 6:
+                        hit = (x0, x1)
+                        break
+                if hit is None:
+                    continue
+                xx = (hit[0] + hit[1]) / 2
+                k = min(range(len(all_xs)),
+                        key=lambda i: abs(all_xs[i] - xx))
+                if abs(all_xs[k] - xx) > 26:
+                    continue
+                txt = ' '.join(L['text'].split())
+                names.setdefault(k, []).append(
+                    (-L['x0'], L['mintop'], txt))
+        else:
+            cells = []
+            for L in sorted(lines, key=lambda LL: LL['x0']):
+                if cells and L['x0'] - cells[-1]['x1'] <= CELL_GAP:
+                    cells[-1]['lines'].append(L)
+                    cells[-1]['x1'] = max(cells[-1]['x1'], L['x1'])
+                else:
+                    cells.append({'lines': [L], 'x1': L['x1']})
+            for cell in cells:
+                cx = (min(L['x0'] for L in cell['lines']) +
+                      max(L['x1'] for L in cell['lines'])) / 2
+                k = min(range(len(all_xs)),
+                        key=lambda i: abs(all_xs[i] - cx))
+                if abs(all_xs[k] - cx) > 26:
+                    continue
+                names.setdefault(k, []).extend(
+                    (-L['x0'], L['mintop'], ' '.join(L['text'].split()))
+                    for L in cell['lines'])
+        out = {}
+        for k, parts in names.items():
+            seen = set()
+            words = []
+            for _, _, txt in sorted(parts):
+                if txt not in seen:
+                    seen.add(txt)
+                    words.append(txt)
+            out[k] = ' '.join(words)
+        return out
+
+    def classify(nm):
+        low = nm.lower().replace(' ', '').replace('-', '')
+        if low.startswith('write') and low.endswith('cast'):
+            return 'writein2'
+        if low.startswith('write'):
+            return 'writein'
+        if low.endswith('notassigned'):
+            return 'drop'
+        if 'cast' in low:
+            return 'cast'
+        if low.startswith('overvote') or low == 'overvotes':
+            return 'over'
+        if low.startswith('undervote') or low == 'undervotes':
+            return 'under'
+        if 'contest' in low or 'contesttotal' in low or \
+                (low.startswith('total') and 'cast' not in low):
+            return 'ctotal'
+        return 'cand'
 
     def emit_contest(c):
         nonlocal contest
+        last_contest[0] = (c['titleA'] or '') + ' ' + (c['titleB'] or '')
         tables = [('A', c['titleA'], c['votesA'])]
         if c['two_up']:
             tables.append(('B', c['titleB'], c['votesB']))
+        all_xs = list(c['xsA'])
+        off_b = 0
+        if c['two_up'] and c['xsB']:
+            off_b = len(all_xs)
+            all_xs = all_xs + list(c['xsB'])
+        names = build_names(c['hdr_chars'], all_xs,
+                            c.get('cell_rects'))
         for which, title, votes in tables:
             office, district = map_office(title, args.county)
-            if which == 'A':
-                xs, names = c['xsA'], c['namesA']
-            else:
-                xs, names = c['xsB'], c['namesB']
+            xs = c['xsA'] if which == 'A' else c['xsB']
             if not xs:
                 problems.append(f'{title}: no data columns')
                 continue
-            role = {}
-            cand = []
-            writein = []
-            for i, nm in enumerate(names):
-                low = nm.lower().strip()
-                if low.startswith('write'):
-                    role[i] = 'writein'
-                    writein.append(i)
+            base = 0 if which == 'A' else off_b
+
+            def find(cls):
+                return next((k for k in range(len(xs))
+                             if classify(names.get(base + k, '')) == cls),
+                            None)
+            w_i, o_i, u_i = find('writein'), find('over'), find('under')
+            c_i, t_i = find('cast'), find('ctotal')
+            is_sp = title.startswith('Straight Party')
+            if is_sp:
+                w_i = None
+                if len(xs) == len(SP_COLS) + 2:
+                    c_i, t_i, o_i, u_i = len(SP_COLS), len(xs) - 1, None, None
+                elif len(xs) == len(SP_COLS) + 4:
+                    c_i, t_i = len(SP_COLS), len(xs) - 1
+                    o_i, u_i = c_i + 1, len(xs) - 2
+                else:
+                    problems.append(f'{title}: {len(xs)} columns for '
+                                    f'straight party')
                     continue
-                if args.county == 'Roscommon' and 'assigned' in low and \
-                        'not' in low:
-                    role[i] = 'writein2'      # dup of the write-in count
-                    continue
-                if 'cast' in low or 'totals cast' in low:
-                    role[i] = 'cast'
-                    continue
-                if 'contest' in low or low in ('total',):
-                    role[i] = 'ctotal'
-                    continue
-                role[i] = 'cand'
-                cand.append((i, nm, i))
-            c_i = next((k for k in sorted(role) if role[k] == 'cast'),
-                       None)
-            t_i = next((k for k in sorted(role) if role[k] == 'ctotal'),
-                       None)
-            if c_i is None or t_i is None:
+            elif c_i is None:
                 problems.append(f'{title}: tail columns unresolved '
-                                f'{names}')
+                                f'{[names.get(base + k) for k in sorted(names)]}')
                 continue
-            w_i = writein[0] if writein else None
+            # t_i may be None: the Contest Total column overflowed onto
+            # a continuation page — no cast+over+under check then
             col = collections.defaultdict(dict)
-            for label, per in c['votes' + which].items():
+            for label_, per in votes.items():
                 for i, v in per.items():
-                    col[i][label] = v
-            labels = list(c['votes' + which].keys())
+                    col[i][label_] = v
+            labels = list(votes.keys())
             for i in range(len(xs)):
                 sums = sum(int(col[i][lb]) for lb in labels if lb in
                            col[i])
-                csum = c['totals' + which].get(i)
+                tot = c['totals' + ('B' if which == 'B' else 'A')]
+                csum = (tot or {}).get(i)
                 if csum is not None and int(csum.replace(',', '')) != \
                         sums:
-                    problems.append(f'{title} col {i}: precinct sum '
-                                    f'{sums} != Totals {csum}')
-            if title.startswith('Straight Party'):
-                n_sp = len(SP_COLS)
-            for label in labels:
-                cast = int(col[c_i][label]) if label in col[c_i] else 0
+                    problems.append(f'SOURCE-GAP NOTE {title} col {i}: '
+                                    f'itemized row sum {sums} != Totals '
+                                    f'{csum}')
+            for label_ in labels:
+                cast = int(col[c_i][label_]) if label_ in col[c_i] else 0
+                over = int(col[o_i][label_]) if o_i is not None and \
+                    label_ in col[o_i] else 0
+                under = int(col[u_i][label_]) if u_i is not None and \
+                    label_ in col[u_i] else 0
+                total = int(col[t_i][label_]) if t_i is not None and \
+                    label_ in col[t_i] else 0
+                wv = int(col[w_i][label_]) if w_i is not None and \
+                    label_ in col[w_i] else 0
+                if cast + over + under != total and o_i is not None and \
+                        t_i is not None:
+                    problems.append(f'{title} / {label_}: Cast {cast} + '
+                                    f'Over {over} + Under {under} != '
+                                    f'Total {total}')
                 if title.startswith('Straight Party'):
                     for k, (nm, pt) in enumerate(SP_COLS):
-                        v = int(col[k][label]) if label in col[k] else 0
-                        out_rows.append([args.county, label, office,
+                        v = int(col[k][label_]) if label_ in col[k] else 0
+                        out_rows.append([args.county, label_, office,
                                          district, pt, nm, v])
                 else:
-                    for (nm, pt, k) in cand:
-                        v = int(col[k][label]) if label in col[k] else 0
-                        out_rows.append([args.county, label, office,
-                                         district, pt, nm, v])
-                    w_i = writein[0] if writein else None
-                    wv = int(col[w_i][label]) if w_i is not None and \
-                        label in col[w_i] else 0
-                    if wv:
-                        out_rows.append([args.county, label, office,
+                    cand_sum = 0
+                    for i, xx in enumerate(xs):
+                        nm = names.get(base + i)
+                        if nm is None or classify(nm) != 'cand':
+                            continue
+                        v = int(col[i][label_]) if label_ in col[i] else 0
+                        cand_sum += v
+                        nm2 = ' '.join(nm.split())
+                        if nm2.lower() == 'write-in' or \
+                                classify(nm) != 'cand':
+                            continue
+                        m_tag = re.match(r'^(Dem|Rep|Lib|UST|Grn|NPA|NLP)'
+                                         r'(.*)$', nm2)
+                        party = ''
+                        if m_tag:
+                            party = PARTY.get(m_tag.group(1), '')
+                            nm2 = ' '.join(m_tag.group(2).split())
+                        out_rows.append([args.county, label_, office,
+                                         district, party, nm2, v])
+                    if wv and w_i is not None:
+                        out_rows.append([args.county, label_, office,
                                          district, '', 'Write-In', wv])
 
     for pi, page in enumerate(p.pages):
@@ -305,35 +435,62 @@ def main():
                 merged[-1][1].extend(ws)
                 continue
             merged.append((t, ws))
+        CUR[0] = pi
         for t, ws in merged:
+            joined = ' '.join(w['text'] for w in ws)
+            if stats_mode is None and 'STATIS' in joined.upper() and \
+                    'STATE' not in joined.upper():
+                stats_mode = True
+                continue
             if t <= 63 and ws[0]['x0'] < 170:
                 continue        # banner
-            joined = ' '.join(w['text'] for w in ws)
             if re.search(r'Page \d+ of \d+', joined) or 'AM' in joined:
                 continue
+            label_cut = 170 if args.county.upper() == 'MASON' else 160
             ints = [w for w in ws
-                    if NUM.fullmatch(w['text'].replace(',', ''))]
-            label_words = [w for w in ws if w not in ints]
+                    if NUM.fullmatch(w['text'].replace(',', ''))
+                    and w['x0'] >= label_cut]
+            label_words = [w for w in ws if w is None or (w in [
+                x for x in ws if not (NUM.fullmatch(w['text'].replace(
+                    ',', '')) and w['x0'] >= label_cut)])]
             label = ' '.join(w['text'] for w in label_words)
 
+            # two-up pages: the two 'Precincts Reporting' runs bracket
+            # the A/B boundary more tightly than the vote words — refine
+            # the just-created contest's split
+            reps = [w for w in ws if w['text'].lower() == 'reporting']
+            if len(reps) >= 1 and contest is not None and \
+                    contest.get('split_x'):
+                nxt = next((w for w in ws if w['x0'] >
+                            reps[0]['x1'] + 3), None)
+                if nxt is not None:
+                    hint = (reps[0]['x1'] + nxt['x0']) / 2
+                    if 0 < contest['split_x'] - hint <= 30:
+                        contest['split_x'] = hint
             # a precincts-reporting line ('54 of 56 Precincts Reporting')
             if re.search(r'Precincts? Reported|Precincts? '
                          r'Reporting', joined, re.I):
+                if contest is not None:
+                    # its words must not leak into the header-name band
+                    contest.setdefault('skip_tops', []).append(t)
                 continue
+            # cross-county rows exist only in the Roscommon report
+            # (e.g. its Logan/Hill names collide with Mason townships)
             cross = next((cc for pref, cc in CROSS_COUNTY.items()
-                          if label.startswith(pref)), None)
+                          if label.startswith(pref)), None) \
+                if args.county.upper() == 'ROSCOMMON' else None
 
             # statistics rows: 3 ints + a pct word (4th numeric with %)
             pct = [w for w in ws if '%' in w['text']]
-            if stats_mode is None and \
-                    re.search(r'STA.{0,2}TI.{0,2}C', joined.upper(), re.I):
-                stats_mode = True
+            if stats_mode and label.lower().startswith('totals'):
+                stats_mode = False    # the statistics page's own Totals
                 continue
             if stats_mode and pct and contest is None:
                 if cross:
                     skipped_cross[label] = cross
                     continue
-                label2 = norm_label(label)
+                label2 = norm_label(
+                    re.sub(r'\s*\d+(?:\.\d+)?%\s*$', '', label).strip())
                 vals = [v['text'].replace(',', '') for v in ints]
                 out_rows.append([args.county, label2,
                                  'Registered Voters', '', '', '',
@@ -348,37 +505,78 @@ def main():
             # label words or, for two-up pages, twice in one line; a
             # two-up page's vote line also carries the 'Totals' of the
             # LEFT table?? — no: the boundary marker = nvf VOTE tokens
-            nvf = len([w for w in ws if
-                       w['text'].upper().startswith('VOTE')])
+            nvf = len([i for i, w in enumerate(ws[:-1]) if
+                       w['text'].upper() == 'VOTE' and
+                       ws[i + 1]['text'].upper().startswith('FOR')])
             if nvf and not pending_title and state in ('header', 'data') \
                     and contest is not None:
                 continue        # a continuation page's vote-line reprint
             if nvf:
                 tw = [w for (_, ws2) in pending_title for w in ws2]
+                cand = ' '.join(w['text'] for w in tw).strip().lower()
+                if contest is not None:
+                    # a wrapped-title reprint of the open contest's page
+                    lc = ' '.join((contest['titleA'] or '').split()).lower()
+                    if cand and _subseq(lc, cand):
+                        pending_title = []
+                        continue
+                if contest is None and last_contest[0]:
+                    lc = ' '.join(last_contest[0].split()).lower()
+                    if cand and _subseq(cand, lc):
+                        # an overflow-column continuation page: its rows
+                        # duplicate columns already emitted
+                        state, pending_title = 'skip', []
+                        continue
                 if nvf >= 2:
-                    tA = ' '.join(w['text'] for w in tw if w['x0'] < 460)
+                    # the A/B boundary = the title band's left cell edge
+                    # (each table's value columns live under it)
+                    split_x = next((r['x1'] for r in
+                                    sorted(page.rects,
+                                           key=lambda r: r['x0'])
+                                    if 60 <= r['width'] <= 360 and
+                                    r['top'] < 105 and r['bottom'] >
+                                    r['top'] + 5), 420)
+                    tA = ' '.join(w['text'] for w in tw if w['x0'] < split_x)
                     tB = ' '.join(w['text'] for w in tw
-                                  if w['x0'] >= 460)
+                                  if w['x0'] >= split_x)
                     start_new(tA or '(?)', tB or '(?)')
+                    contest['split_x'] = split_x
                 else:
                     start_new(' '.join(w['text'] for w in tw))
+                contest['vote_top'] = t
+                pending_title = []
                 continue
 
-            if not ints:
-                if state == 'title':
+            if state == 'skip':
+                # overflow-continuation page: drop the duplicated rows
+                if label.lower().startswith('totals'):
+                    state, pending_title = 'title', []   # page's own end
+                    continue
+                if not ints:
                     pending_title.append((t, ws))
                     continue
-                if state == 'header':
-                    continue
+                continue
+
+            if state == 'title':
+                pending_title.append((t, ws))
+                continue        # titles may end with a ward number
+
+            if not ints:
                 continue
 
             # data rows
             if contest is None:
                 problems.append(f'row {label!r} before any contest')
                 continue
+            if len(ints) <= 1:
+                # a wrapped title line whose trailing district/proposal
+                # number reached the int list (data rows have >= 2 cols)
+                pending_title.append((t, ws))
+                continue
             two_up = contest['two_up']
-            ints_a = [w for w in ints if w['x0'] < 420]
-            ints_b = [w for w in ints if w['x0'] >= 420]
+            bound = contest.get('split_x') or 420
+            ints_a = [w for w in ints if w['x0'] < bound]
+            ints_b = [w for w in ints if w['x0'] >= bound]
             if state == 'header':
                 if not contest['xsA']:
                     for w in (ints_a if two_up else ints):
@@ -386,50 +584,68 @@ def main():
                 if two_up and not contest['xsB'] and ints_b:
                     for w in ints_b:
                         contest['xsB'].append(round(w['x0']))
-                # names from the header y-band chars
-                hdrA = [c for c in chars
-                        if c['top'] < t and c['x0'] < 420]
-                hdrB = [c for c in chars
-                        if c['top'] < t and c['x0'] >= 420]
-                contest['hdrA'], contest['hdrB'] = hdrA, hdrB
-                contest['hdr_iA'] = [char_idx[id(c)] for c in hdrA]
-                contest['hdr_iB'] = [char_idx[id(c)] for c in hdrB]
-                contest['namesA'] = _names(contest['hdr_iA'],
-                                           contest['hdrA'],
-                                           contest['xsA'])
-                if two_up:
-                    contest['namesB'] = _names(contest['hdr_iB'],
-                                               contest['hdrB'],
-                                               contest['xsB'])
+                skips = contest.get('skip_tops') or []
+                hdr_chars = [c for c in chars
+                             if contest['vote_top'] + 10 < c['top'] < t and
+                             not any(abs(c['top'] - st) < 6
+                                     for st in skips)]
+                contest['hdr_chars'] = hdr_chars
+                contest['cell_rects'] = sorted(set(
+                    (round(r['x0']), round(r['x1'])) for r in page.rects
+                    if 15 < r['width'] < 90 and r['top'] < 220 and
+                    (r['bottom'] - r['top']) > 20))
                 state = 'data'
 
             def assign(bucket_ints, xs):
                 per = {}
+                if not xs:
+                    return per
                 for w in bucket_ints:
                     xx = w['x0']
                     i = min(range(len(xs)), key=lambda k: abs(xs[k] - xx))
                     if abs(xs[i] - xx) > 20:
-                        problems.append(f'{label[:30]}: value '
+                        t0 = contest['titleA'] if contest is not None \
+                            else '?'
+                        problems.append(f'{t0} / {label[:28]}: value '
                                         f'{w["text"]!r} off column')
                         continue
                     per[i] = w['text'].replace(',', '')
                 return per
 
             if two_up:
-                if not contest['xsB'] and ints_b:
-                    for w in ints_b:
-                        contest['xsB'].append(round(w['x0']))
-                    contest['namesB'] = _names(contest['hdr_iB'],
-                                               contest['hdrB'],
-                                               contest['xsB'])
+                if cross:
+                    continue      # a neighboring county's row
                 if not contest['xsA'] and ints_a:
                     for w in ints_a:
                         contest['xsA'].append(round(w['x0']))
-                    contest['namesA'] = _names(contest['hdr_iA'],
-                                               contest['hdrA'],
-                                               contest['xsA'])
-                per_a = assign(ints_a, contest['xsA'])
-                per_b = assign(ints_b, contest['xsB'])
+                # two-sided matching: values within 20 of a known A (or
+                # B) column take that side; the first value that matches
+                # neither starts table B (A is full by the time B's
+                # narrow first column prints)
+                per_a, per_b = {}, {}
+                for w in ints:
+                    xx = round(w['x0'])
+                    da = min((abs(xx - x) for x in contest['xsA']),
+                             default=999)
+                    db = min((abs(xx - x) for x in contest['xsB']),
+                             default=999)
+                    if da <= 20 and da <= db:
+                        per_a[contest['xsA'].index(
+                            min(contest['xsA'],
+                                key=lambda x: abs(xx - x)))] = \
+                            w['text'].replace(',', '')
+                    elif db <= 20:
+                        per_b[contest['xsB'].index(
+                            min(contest['xsB'],
+                                key=lambda x: abs(xx - x)))] = \
+                            w['text'].replace(',', '')
+                    elif not contest['xsB']:
+                        contest['xsB'].append(xx)
+                        per_b[0] = w['text'].replace(',', '')
+                    else:
+                        contest['xsB'].append(xx)
+                        per_b[len(contest['xsB']) - 1] = \
+                            w['text'].replace(',', '')
                 if label == 'Totals':
                     contest['totalsA'] = per_a
                     contest['totalsB'] = per_b
@@ -438,18 +654,13 @@ def main():
                     state = 'title'
                     pending_title = []
                     continue
-                if not cross and all(not v or int(v) == 0
-                                     for v in (list(per_a.values()) +
-                                               list(per_b.values()))):
-                    continue      # all-zero neighboring-county rows
                 label2 = norm_label(label, cross)
                 contest.setdefault('votesA', {})[label2] = per_a
                 contest.setdefault('votesB', {})[label2] = per_b
             else:
+                if cross:
+                    continue      # a neighboring county's row
                 per = assign(ints, contest['xsA'])
-                if not cross and all(not v or int(v) == 0
-                                     for v in per.values()):
-                    continue
                 label2 = norm_label(label, cross)
                 if label == 'Totals':
                     contest['totalsA'] = per
@@ -475,32 +686,6 @@ def main():
     print(f'{len(problems)} problems', file=sys.stderr)
 
 
-def _names(hdr_i, hdr_chars, xs):
-    """column names from the header-band chars (stream order)"""
-    if not xs or not hdr_chars:
-        return []
-    cols = collections.defaultdict(list)
-    for xx, top, ch, i in [(c['x0'], c['top'], c['text'], i)
-                           for c, i in zip(hdr_chars, hdr_i)]:
-        if ch.strip() == '':
-            continue
-        ii = min(range(len(xs)), key=lambda k: abs(xs[k] - xx))
-        if abs(xs[ii] - xx) < 45:
-            cols[ii].append((i, top, ch))
-    names = []
-    for k in sorted(cols):
-        run, words, prev_top = [], [], None
-        for i, top, ch in sorted(cols[k]):
-            if prev_top is not None and abs(top - prev_top) > 8:
-                words.append(''.join(run))
-                run = []
-            run.append(ch)
-            prev_top = top
-        if run:
-            words.append(''.join(run))
-        names.append(' '.join(words))
-    return names
-
-
 if __name__ == '__main__':
     main()
+    

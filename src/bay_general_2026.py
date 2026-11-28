@@ -136,11 +136,14 @@ def main():
                         problems.append(f'{precinct} / {contest["title"]}: '
                                         f'{name}: ED {ed} + AB {ab} + EV '
                                         f'{ev} != {total}')
+                    # the row regex ate the party prefix (non-capturing);
+                    # recover it from the line
                     tag = ''
-                    mt = re.match(r'^(?:DEM|REP|LIB|UTP|GRN|NLP|WCP|NPA) '
-                                  r'(.*)$', name)
+                    mt = re.match(r'^(DEM|REP|LIB|UTP|GRN|NLP|WCP|NPA) (.+)$',
+                                  raw)
                     if mt:
-                        tag, name = name.split(' ', 1)
+                        tag = mt.group(1)
+                        name = mt.group(2)
                     contest['rows'].append([name, total, ed, ab, ev, tag])
                     continue
                 # contest title

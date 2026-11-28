@@ -203,15 +203,22 @@ class Contest:
             unresolved = num(cells, 'unresolved') or 0
             early = num(meth, 'early voting')
             combined = num(meth, 'election day')
+            absentee = num(meth, 'absentee') if METHODS3 else 0
             total = num(meth, 'total ballots cast')
             if cast is None or total is None:
                 problems.append(f'{self.title} / {precinct}: cells {cells} '
                                 f'/ {meth}')
                 continue
-            if early is None or combined is None:
+            if METHODS3:
+                if None in (early, combined, absentee):
+                    early = combined = absentee = 0
+            elif early is None or combined is None:
                 early = combined = 0
             seats_sum = cast + under + over + rejected + unresolved
-            near_multiple = total and any(
+            # total==0 rows are real (a school-district precinct slice
+            # with registered voters but no ballots casts all-zeros)
+            near_multiple = (total is not None and seats_sum == 0 and
+                             total == 0) or any(
                 abs(seats_sum - k * total) <= 2 for k in (1, 2, 3, 4))
             if vote_for == 1 and not near_multiple:
                 # Single-seat rows hold exactly (MSU's 'Trustee' titled
@@ -223,18 +230,27 @@ class Contest:
                                 f'under {under} + over {over} + rejected '
                                 f'{rejected} + unresolved {unresolved} != '
                                 f'total {total}')
-            if early + combined != total:
+            if METHODS3:
+                if early + absentee + combined != total:
+                    problems.append(f'{self.title} / {precinct}: early '
+                                    f'{early} + absentee {absentee} + ED '
+                                    f'{combined} != total {total}')
+            elif early + combined != total:
                 problems.append(f'{self.title} / {precinct}: early {early} '
                                 f'+ combined {combined} != total {total}')
 
-            def emit(name, votes, b=('', '')):
+            def emit(name, votes, b=None):
+                if b is None:
+                    b = ('', '', '') if METHODS3 else ('', '')
                 out_rows.append([county, precinct, office, district, '',
                                  name, votes] + list(b))
             for name in cand_names:
                 emit(name, int(str(cells.get(name, 0)).replace(',', '')))
             if unresolved > 0:
                 emit('Write-In', unresolved)
-            emit('Ballots Cast', total, (early, combined))
+            emit('Ballots Cast', total,
+                 (early, absentee, combined) if METHODS3
+                 else (early, combined))
         # per-contest county verification against the Totals row
         for name in cand_names:
             if name not in self.totals:
@@ -285,7 +301,8 @@ def main():
             cands, aux = classify(bands)
             if cands:
                 # Method pages carry no candidate bands; keep the ones
-                # the candidate pages set.
+                # the candidate pages set (write-ins keep their printed
+                # ' (W)' tag; cf. the committed Ionia file).
                 contest.cand_names = pairs_to_candidates(cands)
             roles = aux_roles([n for _, n in aux])
             # non-turnout aux bands, i.e. the bands that carry a numeric
@@ -308,6 +325,11 @@ def main():
             prec_top = min((w['top'] for w in words
                             if w['text'] == 'Precinct' and w['x1'] < 105),
                            default=0)
+            if METHODS3:
+                label_words = [w for w in label_words
+                               if w['top'] > prec_top + 3]
+            row_tops = [sum(g) / len(g) for g in merged] if METHODS3 \
+                else None
             cand_names = pairs_to_candidates(cands)
             aux_role_bands = [(n, r) for (x, n), r in
                               zip(aux, roles) if r != 'turnout']
@@ -323,9 +345,21 @@ def main():
                 if len(cells) < 3:
                     continue  # banner noise rows
                 top = sum(group) / len(group)
-                label = ' '.join(w['text'] for w in sorted(
-                    (w for w in label_words if abs(w['top'] - top) <= 8),
-                    key=lambda w: (w['top'], w['x0'])))
+                if METHODS3:
+                    # Ottawa labels: 1- or 2-line, sandwiched before/after
+                    # the value line, with the NEXT row's label line as
+                    # close as 6-9pt — a fixed window fuses neighbors.
+                    # Each label word belongs to its nearest row.
+                    label = ' '.join(w['text'] for w in sorted(
+                        (w for w in label_words
+                         if min(range(len(row_tops)),
+                                key=lambda i: abs(row_tops[i] - w['top']))
+                         == row_tops.index(top)),
+                        key=lambda w: (w['top'], w['x0'])))
+                else:
+                    label = ' '.join(w['text'] for w in sorted(
+                        (w for w in label_words if abs(w['top'] - top) <=
+                         8), key=lambda w: (w['top'], w['x0'])))
                 values = [w['text'] for w in cells]
                 if len(values) != len(cand_names) + len(aux_role_bands):
                     problems.append(f'{contest.title} / {label!r}: '
@@ -333,7 +367,7 @@ def main():
                                     f'{len(cand_names) + len(aux_role_bands)} '
                                     f'columns')
                     continue
-                if label.startswith('Totals'):
+                if any(w.lower().startswith('totals') for w in label.split()):
                     if not row_names and method_names:
                         contest.method_totals.update(
                             zip(method_names, values))

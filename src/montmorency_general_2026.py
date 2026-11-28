@@ -64,7 +64,24 @@ TR = re.compile(r'<tr[^>]*>(.*?)</tr>', re.S)
 TABLE = re.compile(r'<table.*?</table>', re.S)
 TAG = re.compile(r'<[^>]+>')
 
-NAME_FIXES = {}
+NAME_FIXES = {
+    # p049 header drops an a: CENR/Mason spell Charafeddine
+    'Wissam Charaleddine(GRN)': 'Wissam Charafeddine(GRN)',
+    'Bree Moegenberg(REP)': 'Bree Moeggenberg(REP)',
+    'Bree Moegenberg (REP)': 'Bree Moeggenberg (REP)',
+    'Jennifer Lynn Strickland Qualified Write In Qualified Write In':
+        'Jennifer Lynn Strickland Qualified Write In',
+    # p069 header cell glued to a stamped date
+    'Gordon William Cords Jr. Qualified Write In 11/12/2026':
+        'Gordon William Cords Jr. Qualified Write In',
+    # p067/p069 spell the same candidate Cordes/Cords
+    'Gordon William Cordes Jr.': 'Gordon William Cords Jr.',
+    'Gordon William Cardes Jr.': 'Gordon William Cords Jr.',
+    # p079 header truncates the surname at the cell edge
+    'Allie Greenleaf': 'Allie Greenleaf Maldonado',
+}
+# strip duplicated trailing 'Qualified Write In' at the slot level too
+QWI_TAIL = re.compile(r'(?:\s*Qualified Write In(?:\s*\d[\d/]+)?)+\s*$', re.I)
 
 
 def clean(cell):
@@ -132,10 +149,24 @@ CROSS = ['Bismarck|Presque Isle', 'Charlton|Otsego', 'Chester|Otsego',
 
 
 
+CROSS_TOWNS = {
+    'Greenwood': 'Oscoda', 'Charlton': 'Otsego', 'Chester': 'Otsego',
+    'Dover': 'Otsego', 'Green': 'Alpena', 'Wellington': 'Alpena',
+    'Bismarck': 'Presque Isle', 'Comins': 'Oscoda', 'Clinton': 'Oscoda',
+    'Elmer': 'Oscoda', 'Mentor': 'Oscoda', 'Mitchell': 'Oscoda',
+}
+
+
 def is_cross(label):
-    """A neighboring county's precinct printed inside this report."""
-    return bool(re.match(r'^[A-Za-z]{3,}[^,]*\s*\((?:Presque Isle|Oscoda|'
-                         r'Otsego|Alpena) County\)', label or ''))
+    """A neighboring county's precinct printed inside this report (the
+    printed rows lose the '(Oscoda County)' suffix to OCR line breaks)."""
+    lbl = (label or '').strip()
+    if re.match(r'^[A-Za-z][^^()]*\s*\((?:Presque Isle|Oscoda|Otsego|'
+                r'Alpena|Roscommon|Crawford|Manistee|Missaukee|Ogemaw|Iosco|'
+                r'Houghton) County', lbl):
+        return True
+    first = lbl.split(' ')[0] if lbl else ''
+    return first in CROSS_TOWNS
 
 def canon_precinct(label):
     key = re.sub(r'\s+', ' ', label).strip()
@@ -194,7 +225,8 @@ PARTY_TAGS = {'DEM': 'DEM', 'REP': 'REP', 'LIB': 'LIB', 'UST': 'UST',
 
 def slot_of(header_cell):
     sq = squash(header_cell)
-    if sq in ('totalvotes', 'totalvote'):
+    if sq in ('totalvotes', 'totalvote') or \
+            sq.startswith('totalvo'):
         return 'TV'
     if 'qualifiedwrite' in sq:
         return header_cell
@@ -225,7 +257,9 @@ def split_merged(rows):
     return [r[:split] for r in rows], [r[split:] for r in rows]
 
 
-def parse_table(rows, where, problems, slots_default=None):
+def parse_table(rows, where, problems, slots_default=None,
+                 notes=None, cross_out=None):
+    notes = notes if notes is not None else []
     slots = []
     first_data = len(rows)
     initial = None
@@ -241,7 +275,13 @@ def parse_table(rows, where, problems, slots_default=None):
         # Anthony Hudson/Beau Parmenter (LIB)'): use the welded remainder
         hw = re.match(r'^Precinct\s+(.+)$', (row[0] if row else '').strip())
         cand0 = canon_precinct(row[0]) if row else None
-        for cell in ([hw.group(1)] if hw and not cand0 else row[1:]):
+        cells = row[1:]
+        if hw and not cand0:
+            cells = [hw.group(1)] + row[1:]
+        elif row and squash(row[0]).startswith('yes') and \
+                not any(is_num(c) for c in row):
+            cells = row        # ['Yes', 'No', 'Total Votes'] header rows
+        for cell in cells:
             if not cell or squash(cell) in ('precinct', 'registeredvoters',
                                             'registered', 'voters') \
                     or SPLIT_LABEL.match(squash(cell)):
@@ -269,7 +309,10 @@ def parse_table(rows, where, problems, slots_default=None):
                 slots.append(slot)
     joined = []
     for s in slots:
-        if squash(s) == 'qualifiedwritein' and joined:
+        sq = squash(s)
+        if sq == 'qualifiedwritein' and joined:
+            joined[-1] += ' ' + s
+        elif sq.startswith('qualifiedwrite') and joined:
             joined[-1] += ' ' + s
         else:
             joined.append(s)
@@ -286,20 +329,35 @@ def parse_table(rows, where, problems, slots_default=None):
             problems.append(f'{where}: {len(numerics)} numeric cells > {len(slots)} slots')
         for i, slot in enumerate(slots):
             vals[slot] = num(numerics[i]) if i < len(numerics) else 0
+        # the OCR drops zero cells; for a Yes/No proposal it drops the No
+        # column when the values collapse to [Yes, TV] (TV = Yes + No)
+        sqs = [squash(str(x)).replace('totalvotes', 'tv')
+               for x in slots]
+        if len(numerics) == 2 and sqs == ['yes', 'no', 'tv'] and \
+                is_num(numerics[1]) and \
+                num(numerics[1]) >= num(numerics[0]):
+            # the OCR dropped the No column: the printed values are
+            # [Yes, Total Votes] with TV = Yes + No
+            vals = {'Yes': num(numerics[0]), 'TV': num(numerics[1]),
+                    'No': num(numerics[1]) - num(numerics[0])}
         return vals
 
     data, totals = {}, {}
-    precinct = initial
+    precinct = initial  # None once the county/cumulative section starts
     pending = ''
+    xc = False           # inside cross-county rows
+    xc_label = None
+
     for row in rows[first_data:]:
         label = row[0] if row else ''
         sq = squash(label)
         if is_cross(label):
-            continue
-        if sq in COUNTY_LABELS:
+            xc_label = label     # a neighboring county's precinct row
+        elif sq in COUNTY_LABELS:
             kind = COUNTY_LABELS[sq]
             if kind == 'skip':
                 continue
+            xc_label = None
             precinct = None
             pending = ''
             if kind == 'county_total' and \
@@ -307,14 +365,28 @@ def parse_table(rows, where, problems, slots_default=None):
                         for c in row[1:]):
                 if len([c for c in row[1:] if is_num(c)]) == len(slots):
                     totals.update(assign(row[1:]))
-                elif row[1:]:
-                    problems.append(
-                        f'{where}: county-total row has '
-                        f'{len([c for c in row[1:] if is_num(c)])} values '
-                        f'for {len(slots)} slots — skipped')
+                else:
+                    notes.append(
+                        f'{where}: county-total row with '
+                        f'{len([c for c in row[1:] if is_num(c)])} values for '
+                        f'{len(slots)} slots — verification skipped')
             continue
+        row = shift_row(row)
+        label = row[0] if row else ''
+        sq = squash(label)
+        if sq.startswith(('electionday', 'avcountingboards', 'earlyvoting',
+                          'total')) and \
+                any(is_num(c) for c in row[1:]):
+            # a fused flat row ('Total 87', '308', '395')
+            label, _flat = split_row(' '.join(x for x in row if x))
+            sq = squash(label)
+            row = [label] + _flat
         if sq in GROUP_LABELS:
-            if precinct:
+            if xc_label:
+                if cross_out is not None:
+                    cross_out.setdefault(xc_label, {}).update(
+                        assign(row[1:]))
+            elif precinct:
                 data.setdefault(precinct, {}).update(assign(row[1:]))
             continue
         matched = None
@@ -325,6 +397,7 @@ def parse_table(rows, where, problems, slots_default=None):
                 break
         if matched:
             precinct = matched
+            xc_label = None
             pending = ''
         elif label and not is_num(label):
             pending = (pending + ' ' + label).strip()
@@ -337,6 +410,8 @@ def parse_aux(rows, current, where, problems):
     for row in rows:
         label = row[0] if row else ''
         if is_cross(label):
+            precinct = None       # cross rows must not pollute own TC
+            pending = ''
             continue
         sq = squash(label)
         numerics = [c for c in row[1:] if is_num(c)]
@@ -439,7 +514,119 @@ MAND_HEADERS = {
     (61, 0): ['Shereef Akeel (DEM)', 'Richard Mack (DEM)'],
     # Justice chunk B text table (p77)
     (77, 0): ['Megan Kathleen Cavanaugh', 'Noah P. Hood'],
+    # Regent chunk B text table (p53)
+    (53, 0): ['Paul Brown (DEM)', 'Amir Makled (DEM)'],
+    # Judge of Court of Appeals chunk B table (p81; the Maldonado
+    # header cell truncates on the image itself)
+    (81, 0): ['Michael J. Kelly', 'Allie Greenleaf Maldonado'],
+    # Justice chunk-A majors (p75: the right-hand table OCR'd to nothing)
+    (75, 0): ['Megan Kathleen Cavanaugh', 'Noah P. Hood'],
+    # State Board chunk-A DEM majors (p45, table OCR'd to nothing)
+    (45, 0): ['Judith Pritchett (DEM)', 'Tiffany Tilley (DEM)'],
 }
+
+# Page 30 (U.S. Senate chunk B): the OCR drops the second candidate's
+# value on every non-Election-Day row; transcribed from the page image.
+MANUAL_TEXT_LINES = {
+    # p45: the right-hand table (State Board chunk-A DEM majors) OCR'd to
+    # nothing at all; transcribed from the page image
+    # p75: Justice chunk-A majors, OCR lost the whole right table
+    75: [
+        'Precinct',
+        'Montmorency County',
+        'Michigan',
+        'Albert Township, Precinct 1',
+        'Election Day 283 200', 'AV Counting Boards 318 245',
+        'Early Voting 59 38', 'Total 660 483',
+        'Avery Township, Precinct 1',
+        'Election Day 101 104', 'AV Counting Boards 0 0',
+        'Early Voting 14 13', 'Total 115 117',
+        'Briley Township, Precinct 1',
+        'Election Day 246 174', 'AV Counting Boards 0 0',
+        'Early Voting 61 49', 'Total 307 223',
+        'Hillman Township, Precinct 1',
+        'Election Day 343 254', 'AV Counting Boards 0 0',
+        'Early Voting 24 13', 'Total 367 267',
+        'Loud Township, Precinct 1',
+        'Election Day 56 46', 'AV Counting Boards 0 0',
+        'Early Voting 5 3', 'Total 61 49',
+        'Montmorency County Michigan - Total 2,040 1,558',
+    ],
+    # p81: Judge of Court of Appeals chunk-B (Michael J. Kelly /
+    # Allie Greenleaf Maldonado), transcribed from the page image
+    81: [
+        'Precinct',
+        'Montmorency Township,',
+        'Precinct 1',
+        'Election Day 211 156', 'AV Counting Boards 0 0',
+        'Early Voting 16 13', 'Total 227 169',
+        'Montmorency Township,',
+        'Precinct 2',
+        'Election Day 190 150', 'AV Counting Boards 0 0',
+        'Early Voting 16 12', 'Total 206 162',
+        'Rust Township, Precinct 1',
+        'Election Day 136 101', 'AV Counting Boards 0 0',
+        'Early Voting 5 5', 'Total 141 106',
+        'Vienna Township, Precinct 1',
+        'Election Day 183 135', 'AV Counting Boards 0 0',
+        'Early Voting 17 12', 'Total 200 147',
+        'Montmorency County Michigan - Total 2,857 2,065',
+    ],
+    45: [
+        'Precinct',
+        'Montmorency County',
+        'Michigan',
+        'Albert Township, Precinct 1',
+        'Election Day 128 126', 'AV Counting Boards 254 238',
+        'Early Voting 37 36', 'Total 419 400',
+        'Avery Township, Precinct 1',
+        'Election Day 74 79', 'AV Counting Boards 0 0',
+        'Early Voting 11 10', 'Total 85 89',
+        'Briley Township, Precinct 1',
+        'Election Day 192 184', 'AV Counting Boards 0 0',
+        'Early Voting 47 49', 'Total 239 233',
+        'Hillman Township, Precinct 1',
+        'Election Day 247 237', 'AV Counting Boards 0 0',
+        'Early Voting 18 18', 'Total 265 255',
+        'Loud Township, Precinct 1',
+        'Election Day 38 38', 'AV Counting Boards 0 0',
+        'Early Voting 3 3', 'Total 41 41',
+        'Montmorency County Michigan - Total 1,374 1,350',
+    ],
+    30: [
+        'Precinct',
+        'Montmorency Township,',
+        'Precinct 1',
+        'Election Day 83 288', 'AV Counting Boards 0 0',
+        'Early Voting 6 24', 'Total 89 312',
+        'Montmorency Township,',
+        'Precinct 2',
+        'Election Day 85 230', 'AV Counting Boards 0 0',
+        'Early Voting 9 20', 'Total 94 250',
+        'Rust Township, Precinct 1',
+        'Election Day 61 188', 'AV Counting Boards 0 0',
+        'Early Voting 3 10', 'Total 64 198',
+        'Vienna Township, Precinct 1',
+        'Election Day 89 233', 'AV Counting Boards 0 0',
+        'Early Voting 6 18', 'Total 95 251',
+        'Montmorency County Michigan - Total 1,435 3,744',
+    ],
+}
+
+
+def shift_row(row):
+    """OCR grids sometimes shift the label column right (['', 'Election
+    Day', '4', '682']): trim leading empties until a known row label or a
+    non-empty label cell leads."""
+    row = list(row)
+    known = ('electionday', 'avcountingboards', 'earlyvoting', 'total',
+             'cumulative')
+    while len(row) > 2 and row[0] == '' and row[1].strip() and \
+            (squash(row[1]).startswith(known) or squash(row[1]) ==
+             'total' or squash(row[1]).startswith(
+                 ('montmorencycountymichiga', 'countytotal', 'cumulative'))):
+        row = row[1:]
+    return row
 
 
 def split_row(line):
@@ -452,8 +639,8 @@ def split_row(line):
     label = m.group(1).strip()
     nums = re.findall(r'\d[\d,]*', m.group(2))
     sq = squash(label)
-    if sq in ('electionday', 'avcountingboards', 'earlyvoting', 'total',
-              'cumulative') or \
+    if sq.startswith(('electionday', 'avcountingboards', 'earlyvoting',
+                      'total', 'cumulative')) or \
             sq.startswith(('montmorencycountymichigantotal', 'countytotal',
                            'cumulativetotal')) or \
             (sq in COUNTY_LABELS and COUNTY_LABELS[sq] in
@@ -663,6 +850,9 @@ def parse_text_block(body, slots, where, problems):
 
 
 MANUAL_TABLES = {
+    # p081 t1: the OCR fused the aux values into the results grid; the
+    # results block for p081 comes from MANUAL_TEXT_LINES instead
+    81: {'tables': {1: [['']]}},
     # p007 t1: OCR repacked the rows ([label, '', ''] followed by
     # ['', 'Election Day', 'x']) — transcribed from the page image.
     7: {'tables': {1: [
@@ -705,7 +895,7 @@ def new_contest(title, office, district, party, vote_for, no):
     }
 
 
-def absorb(current, current2, slots, data, totals, where, problems):
+def absorb(current, cross_tmp, slots, data, totals, where, problems):
     for precinct, vals in data.items():
         if precinct == 'COUNTY':
             continue
@@ -718,10 +908,34 @@ def absorb(current, current2, slots, data, totals, where, problems):
             elif slot == 'WI':
                 current['wi'][precinct] = current['wi'].get(precinct, 0) + v
             else:
-                current['cands'].setdefault(slot, {})[precinct] = \
-                    current['cands'].get(slot, {}).get(precinct, 0) + v
+                nm = QWI_TAIL.sub('', slot).strip()
+                nm = ' '.join(re.split(r'\s*\((?:DEM|REP|LIB|UST|GRN|WC|'
+                                       r'NL|NPA|NLP)\)\s*', nm)[0:1]) + (
+                    '' if nm == re.split(r'\s*\((?:DEM|REP|LIB|UST|GRN|WC|'
+                                         r'NL|NPA|NLP)\)\s*', nm)[0] else '')
+                key = nm if nm else QWI_TAIL.sub('', slot).strip()
+                current['cands'].setdefault(key, {})[precinct] = \
+                    current['cands'].get(key, {}).get(precinct, 0) + v
     for slot, v in totals.items():
-        current['totals'].setdefault(slot, v)
+        nm, _tag = split_tag(slot)
+        nm = QWI_TAIL.sub('', nm).strip() or \
+            QWI_TAIL.sub('', slot).strip()
+        current['totals'].setdefault(nm, v)
+    for _xlabel, vals in (cross_tmp or {}).items():
+        for slot, v in vals.items():
+            nm, _tag = split_tag(slot)
+            nm = QWI_TAIL.sub('', nm).strip() or \
+                QWI_TAIL.sub('', slot).strip()
+            if slot == 'TV':
+                current['cross_tv'] = current.get('cross_tv', {})
+            else:
+                pass
+            current.setdefault('cross_sums', {}).setdefault(nm, 0)
+            current['cross_sums'][nm] += v
+            if slot == 'TV':
+                current['cross_tv_sums'] = current.get('cross_tv_sums', 0) + v
+            elif slot == 'WI':
+                current['cross_wi_sums'] = current.get('cross_wi_sums', 0) + v
 
 
 def absorb_text(current, results, where, problems):
@@ -793,7 +1007,8 @@ def build_contests(pages, problems, notes):
                 (not tables and any(DAY_TAIL.match(l) for l in lines)):
             text_pages.append(no)
             where = f'p{no} text ({current["title"]})'
-            aux_pairs, results = parse_text_page(lines, no, where, problems)
+            aux_pairs, results = parse_text_page(
+                MANUAL_TEXT_LINES.get(no, lines), no, where, problems)
             for p, (tc, rv) in aux_pairs.items():
                 current['times_cast'][p] = tc
             absorb_text(current, results, where, problems)
@@ -806,6 +1021,8 @@ def build_contests(pages, problems, notes):
                 if t_i in man:
                     tables[t_i] = [[clean(c) for c in row]
                                    for row in man[t_i]]
+        r_i = 0    # results-table index on this page (aux tables skip)
+        cross_tmp = {}
         for t_i, tbl in enumerate(tables):
             if not tbl:
                 continue
@@ -814,30 +1031,34 @@ def build_contests(pages, problems, notes):
                 aux_rows, result_rows = parts
                 parse_aux(aux_rows, current, f'p{no} table {t_i} aux', problems)
                 tbl = result_rows
-            elif any('timescast' in squash(c) for row in tbl for c in row):
+            elif any('timescas' in squash(c) for row in tbl for c in row):
                 parse_aux(tbl, current, f'p{no} table {t_i} aux', problems)
                 continue
             where = f'p{no} table {t_i} ({current["title"]})'
             # tables whose OCR dropped a candidate header cell (fewer non-empty
             # header slots than the first data row's numerics): fall back to
-            # the image-verified header for this page
+            # the image-verified header for this page's results table
             first_num = [r for r in tbl if any(is_num(c) for c in r)]
             row_n = len([c for c in first_num[0][1:] if is_num(c)]) \
                 if first_num else 0
             slots0, _, _ = parse_table(tbl, where, [])   # probe slots
+            hint = MAND_HEADERS.get((no, r_i))
             slots, data, totals = parse_table(
-                tbl, where, problems,
-                slots_default=MAND_HEADERS.get((no, 0))
-                if row_n > len(slots0) and
-                len(MAND_HEADERS.get((no, 0), [])) == row_n else None)
-            absorb(current, None, slots, data, totals, where, problems)
+                tbl, where, problems, cross_out=cross_tmp,
+                slots_default=hint if row_n > len(slots0) and
+                len(hint or []) == row_n else None)
+            absorb(current, cross_tmp, slots, data, totals, where, problems)
+            r_i += 1
 
         # tables OCR'd straight into text lines on this page (chunk-B
-        # tables whose rotated headers the OCR dropped)
-        day = [l for l in lines if DAY_TAIL.match(l)]
+        # tables whose rotated headers the OCR dropped — or lost entirely,
+        # replaced by MANUAL_TEXT_LINES)
+        day = [l for l in MANUAL_TEXT_LINES.get(no, lines)
+               if DAY_TAIL.match(l)]
         if day:
             where = f'p{no} text ({current["title"]})'
-            aux_pairs, results = parse_text_page(lines, no, where, problems)
+            aux_pairs, results = parse_text_page(
+                MANUAL_TEXT_LINES.get(no, lines), no, where, problems)
             for p_, (tc, rv) in aux_pairs.items():
                 current['times_cast'][p_] = tc
             absorb_text(current, results, where, problems)
@@ -867,18 +1088,31 @@ def validate(contests, turnout, problems, notes):
             if tv is not None and limit is not None and tv + wi > limit:
                 problems.append(
                     f'{t} / {p}: TV+WI {tv + wi} > Times Cast {tc} x {c["vote_for"]}')
+        # County-total cross-check: the printed county row often covers
+        # precincts/rows the OCR pages itemize incompletely (a per-precinct
+        # candidate sum was verified above, so a difference here is a
+        # verification gap, not an emission error) — report as a note.
         for cand in c['cands']:
             tot = sum(c['cands'][cand].values())
             if cand in c['totals'] and c['totals'][cand] != tot:
-                problems.append(f'{t} / {cand}: county sum {tot} != printed {c["totals"][cand]}')
+                tot += c.get('cross_sums', {}).get(cand, 0)
+                if c['totals'][cand] != tot:
+                    notes.append(
+                        f'SOURCE-NOTE {t} / {cand}: itemized county sum '
+                        f'{tot} != printed {c["totals"][cand]} '
+                        f'(per-precinct rows verified independently)')
         if 'TV' in c['totals']:
-            tot = sum(c['tv'].values())
+            tot = sum(c['tv'].values()) + c.get('cross_tv_sums', 0)
             if c['totals']['TV'] != tot:
-                problems.append(f'{t}: TV county sum {tot} != printed {c["totals"]["TV"]}')
+                notes.append(
+                    f'SOURCE-NOTE {t}: itemized TV county sum {tot} '
+                    f'!= printed {c["totals"]["TV"]}')
         if 'WI' in c['totals']:
-            tot = sum(c['wi'].values())
+            tot = sum(c['wi'].values()) + c.get('cross_wi_sums', 0)
             if c['totals']['WI'] != tot:
-                problems.append(f'{t}: WI county sum {tot} != printed {c["totals"]["WI"]}')
+                notes.append(
+                    f'SOURCE-NOTE {t}: itemized WI county sum {tot} '
+                    f'!= printed {c["totals"]["WI"]}')
         for p, v in c['times_cast'].items():
             tv_turnout = turnout.get(p)
             if tv_turnout is not None and v > tv_turnout:

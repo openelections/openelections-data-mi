@@ -23,6 +23,7 @@ import csv
 import re
 import sys
 
+import os
 import pdfplumber
 
 NUM = re.compile(r'^\d[\d,]*$')
@@ -107,6 +108,7 @@ class Contest:
         self.title = title
         self.rows = {}        # precinct -> [values]
         self.columns = []  # candidate names from the header block
+        self.centers = []  # value-column x centers (rows are centered)
         self.totals = None
         self.header_parsed = False
 
@@ -160,6 +162,9 @@ def main():
     anchor_line = None
     queue = []            # label-only lines since the last value line
     last_value_top = None
+    pending_title = None  # a title seen while the previous contest is
+                          # still open (its Total row prints BELOW the
+                          # next title on shared pages)
 
     def parse_header(header_lines, title, problems, first_cells=None):
         """The candidate columns from the header zone's label lines.
@@ -206,11 +211,40 @@ def main():
                      and not re.fullmatch(r'\d+/\d+', w['text'])]
             if not words:
                 continue
+            # cross-page fragments: everything queued on the previous
+            # page is that page's last row's trailing label ('Precinct 1'
+            # tails, '(X County)' suffixes); Huron never wraps a label
+            # onto the NEXT page, so drain them backward
+            if queue and rows_seq:
+                for q in queue:
+                    if q['text']:
+                        rows_seq[-1][0] = (rows_seq[-1][0] + ' '
+                                           + q['text']).strip()
+                queue[:] = []
+            last_value_top = None
             groups = collections.defaultdict(list)
             for w in words:
                 groups[round(w['top'])].append(w)
             for t in sorted(groups):
                 ws = sorted(groups[t], key=lambda w: (w['top'], w['x0']))
+                fulltext = ' '.join(' '.join(w['text'].split())
+                                    for w in ws)
+                if TITLE_RE.search(fulltext):
+                    tt = ' '.join(fulltext.split())
+                    if contest is None:
+                        contest = Contest(tt)
+                        pending_title = None
+                    elif contest.totals is None:
+                        pending_title = tt
+                    else:
+                        flush()
+                        contest = Contest(tt)
+                        pending_title = None
+                    zone[:] = []
+                    anchor_done = False
+                    anchor_line = None
+                    queue[:] = []
+                    continue
                 # a numeric word left of LABEL_X is a label's precinct
                 # number only when the line also carries label words
                 # (a values-only line owns all its numerals)
@@ -225,15 +259,19 @@ def main():
                     precinct_x = max((w['x1'] for w in label_words
                                       if w['text'] == 'Precinct'),
                                      default=None)
-                    tail_num = next((w for w in ws
-                                     if NUM.fullmatch(w['text'])
-                                     and w['x0'] >= (precinct_x or 10 ** 9)
-                                     and w['x0'] <= (precinct_x or 10 ** 9)
-                                     + 12), None)
+                    tail_num = min((w for w in ws
+                                    if NUM.fullmatch(w['text'])
+                                    and w['x0'] >= (precinct_x or 10 ** 9)),
+                                   key=lambda w: w['x0'], default=None)
                     if tail_num is not None:
                         label_words.append(tail_num)
                     label_words.sort(key=lambda w: (w['top'], w['x0']))
                     values = [w for w in ws if w not in label_words]
+                elif all(w['x0'] <= 100 for w in ws):
+                    # a lone precinct-number tail ('1' below a 'Precinct'
+                    # word) — a label-only line, not values
+                    values = []
+                    label_words = list(ws)
                 else:
                     values = ws
                     label_words = []
@@ -241,15 +279,40 @@ def main():
                 text = ' '.join(text.split())
                 line = {'top': t, 'values': values, 'text': text, 'ws': ws}
 
-                if (not text or 'Results per Precinct' in text
-                        or 'Huron November' in text or text == 'Official'
-                        or text.startswith('2026-')
-                        or re.match(r'^\d\d/\d\d/\d\d,', text)):
+                if not values:
+                    if (not text or 'Results per Precinct' in text
+                            or 'Huron November' in text or text == 'Official'
+                            or text.startswith('2026-')
+                            or re.match(r'^\d\d/\d\d/\d\d,', text)):
+                        continue
+                elif not text:
+                    # a pure-values line (the SP's cross-county rows and
+                    # table rows whose label prints above/below): its
+                    # label comes from the queued label-only lines; keep
+                    # the banner filter for label-bearing lines only
+                    pass
+                elif ('Results per Precinct' in text
+                      or 'Huron November' in text or text == 'Official'
+                      or text.startswith('2026-')
+                      or re.match(r'^\d\d/\d\d/\d\d,', text)):
                     continue
                 if TITLE_RE.search(text) and not values:
-                    if contest is not None:
+                    if os.environ.get('DBG'):
+                        print(f'DBG p{page.page_number} TITLE {text!r} '
+                              f'contest={contest and contest.title!r} '
+                              f'pending={pending_title!r} totals={contest and contest.totals}')
+                    if contest is None:
+                        contest = Contest(text)
+                        pending_title = None
+                    elif contest.totals is None:
+                        # the next contest's title printed above the
+                        # open contest's trailing Total row: hold the
+                        # title until that Total arrives
+                        pending_title = text
+                    else:   # the previous Total already arrived
                         flush()
-                    contest = Contest(text)
+                        contest = Contest(text)
+                        pending_title = None
                     zone[:] = []
                     anchor_done = False
                     anchor_line = None
@@ -260,9 +323,11 @@ def main():
                     # anchor line; after it, a row leading/trailing
                     # label fragment
                     line['text'] = ' '.join(line['text'].split())
-                    if not anchor_line and text.startswith('Precinct'):
+                    if not anchor_line and text.startswith('Precinct') \
+                            and pending_title is None:
                         anchor_line = line
-                    if contest is not None and not anchor_done:
+                    if contest is not None and not anchor_done \
+                            and pending_title is None:
                         zone.append(line)
                         # only zone lines up to (and including) the
                         # anchor line; later label-only lines are row
@@ -271,11 +336,17 @@ def main():
                             pass
                         queue.append(line)
                         continue
+                    if os.environ.get('DBG'):
+                        print(f'DBG p{page.page_number} Q {t} que={text[:35]!r}')
                     if contest is not None:
                         queue.append(line)
                         continue
                     continue
                 # a value line
+                if os.environ.get('DBG'):
+                    print(f'DBG p{page.page_number} VAL {round(line["top"])} '
+                          f'{text[:40]!r} zone={len(zone)} anchor_done={anchor_done} '
+                          f'values={len(values)} contest={contest and contest.title!r}')
                 if contest is None:
                     problems.append(f'row {text!r} with no contest')
                     continue
@@ -312,12 +383,10 @@ def main():
                         if not q['text']:
                             continue
                         j += 1
-                    # rows only see label-only lines queued after the
-                    # anchor line was seen
-                    label_queue = [q for q in queue if q is not anchor_line
-                                   and q['top'] > (anchor_line['top']
-                                                   if anchor_line else -1)]
-                    queue[:] = label_queue
+                    # the header zone is fully consumed here; anything
+                    # still queued was part of it (wrapped candidate
+                    # names), not a row's label fragment
+                    queue[:] = []
                 # label fragments queued since the previous value line:
                 # each attaches to the closer value line
                 my_prev = max((q['top'] for q in value_tops
@@ -338,18 +407,32 @@ def main():
                             rows_seq[-1][0] = \
                                 f"{rows_seq[-1][0]} {q['text']}".strip()
                 label = ' '.join(' '.join(label_leading + [text]).split())
+                if os.environ.get('DBG'):
+                    is_tot = label[:5] == 'Total'
+                    print(f'DBG p{page.page_number} LAB {round(line["top"])} '
+                          f'label={label[:45]!r} match={is_tot}')
                 if re.match(r'^Total\b', label):
                     contest.totals = [w['text'] for w in values]
                     last_value_top = line['top']
                     queue[:] = []
+                    if pending_title is not None:
+                        flush()
+                        contest = Contest(pending_title)
+                        pending_title = None
                     continue
                 if label.startswith('Multi-precinct'):
                     rows_seq.append(['Multi-precinct Collection',
                                      [w['text'] for w in values]])
                     last_value_top = line['top']
                     queue[:] = []
+                    if pending_title is not None:
+                        flush()
+                        contest = Contest(pending_title)
+                        pending_title = None
                     continue
                 if not label:
+                    problems.append(f'{contest.title}: row with empty '
+                                    f'label, values {values[:2]}')
                     queue[:] = []
                     continue
                 if label in dict(rows_seq):
@@ -357,6 +440,8 @@ def main():
                                     f'{label!r}')
                     queue[:] = []
                     continue
+                if os.environ.get('DBG'):
+                    print(f'DBG p{page.page_number} ROW {t} lab={label[:45]!r} v={len(values)}')
                 rows_seq.append([label, [w['text'] for w in values]])
                 last_value_top = line['top']
                 queue[:] = []

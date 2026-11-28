@@ -399,40 +399,9 @@ def parse_text_page(lines, page, where, problems):
         if not body:
             continue
         glued = any(split_flat(l)[1] for l in body)
-        if not glued and body[0].strip() == 'Precinct':
-            # a bare header fragment between table sides
-            continue
-        is_aux = any('timescas' in squash(l) or
-                     squash(l).startswith('timescas') for l in body) or \
-            (not glued and False)
-        if not glued and body[0].strip() == 'Precinct':
-            continue
-        if is_aux:
-            precinct = None
-            for line in body:
-                sq = squash(line)
-                lbl, nums = split_flat(line)
-                if sq in COUNTY_LABELS:
-                    precinct = None
-                    continue
-                p = canon_precinct(lbl)
-                if p:
-                    precinct = p
-                    continue
-                mm = re.match(r'^(\d[\d,]*)\s+(\d[\d,]*)$', line.strip())
-                if not mm:
-                    mm = re.match(r'^(\d[\d,]*)$', line.strip())
-                if mm and precinct:
-                    if mm.group(1) and mm.group(2) if mm.lastindex == 2 \
-                            else False:
-                        pass
-                if mm and precinct:
-                    try:
-                        a, b = mm.group(1), mm.group(2)
-                    except (AttributeError, IndexError):
-                        continue
-                    aux_pairs[precinct] = (num(a), num(b))
-            continue
+        # pages that OCR'd to nothing but label rows: if the page is in
+        # MANUAL_TEXT_LINES, the substitute lines are used upstream; here
+        # the block is just counted
         slots = MAND_HEADERS.get((page, r_i))
         data, totals = {}, {}
         precinct = None
@@ -580,10 +549,6 @@ def build_contests(pages, problems, notes):
                 absorb(current, slots, data, totals,
                        f'p{no} text ({current["title"]})', problems)
             continue
-            for _b, slots, data, totals in results:
-                absorb(current, slots, data, totals,
-                       f'p{no} text ({current["title"]})', problems)
-            continue
 
         for t_i, tbl in enumerate(tables):
             if not tbl:
@@ -601,6 +566,15 @@ def build_contests(pages, problems, notes):
             where = f'p{no} table {t_i} ({current["title"]})'
             slots, data, totals = parse_table(tbl, where, problems)
             absorb(current, slots, data, totals, where, problems)
+
+        # pages with an aux <table> whose candidate columns render as text
+        # lines (chunk-A pages)
+        results = parse_text_page(lines_for_text, no,
+                                  f'p{no} text ({current["title"]})',
+                                  problems)
+        for _b, slots, data, totals in results:
+            absorb(current, slots, data, totals,
+                   f'p{no} text ({current["title"]})', problems)
     return contests, turnout
 
 

@@ -378,7 +378,7 @@ MAND_HEADERS = {
     # Gogebic-Ontonagon ISD Board Member (p48): [cand, cand, TV]
     (48, 0): ['Bill Steiger', 'Carol A. Yakovich', 'TV'],
     # Judge of Court of Appeals chunk B (p46): third candidate + TV + WI
-    (46, 0): ['Michelle M. Risk', 'TV', 'WI'],
+    (46, 0): ['Michelle M. Rick', 'TV', 'WI'],
     # Governor of Wayne State University chunk A (p27): DEM pair
     (27, 0): ['Shereef Akeel (DEM)', 'Richard Mack (DEM)'],
     # Governor of WSU chunk C (p29): Kathleen Oakford (NL) + TV + WI
